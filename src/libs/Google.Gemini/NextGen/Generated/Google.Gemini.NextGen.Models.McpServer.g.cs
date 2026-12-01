@@ -47,6 +47,12 @@ namespace Google.Gemini.NextGen
         public bool? DeferLoading { get; set; }
 
         /// <summary>
+        /// Optional reference to a server-managed Credential resource by ID.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("credential")]
+        public string? Credential { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -72,6 +78,9 @@ namespace Google.Gemini.NextGen
         /// <param name="deferLoading">
         /// If true, loading of tools on this MCP server is deferred.
         /// </param>
+        /// <param name="credential">
+        /// Optional reference to a server-managed Credential resource by ID.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -81,7 +90,8 @@ namespace Google.Gemini.NextGen
             string? url,
             global::System.Collections.Generic.Dictionary<string, string>? headers,
             global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AllowedTools>? allowedTools,
-            bool? deferLoading)
+            bool? deferLoading,
+            string? credential)
         {
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
             this.Name = name;
@@ -89,6 +99,7 @@ namespace Google.Gemini.NextGen
             this.Headers = headers;
             this.AllowedTools = allowedTools;
             this.DeferLoading = deferLoading;
+            this.Credential = credential;
         }
 
         /// <summary>

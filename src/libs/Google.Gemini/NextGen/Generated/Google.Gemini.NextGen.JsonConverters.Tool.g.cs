@@ -57,6 +57,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             if (__jsonProps.Contains("type")) __score5++;
             var __score6 = 0;
             if (__jsonProps.Contains("allowed_tools")) __score6++;
+            if (__jsonProps.Contains("credential")) __score6++;
             if (__jsonProps.Contains("defer_loading")) __score6++;
             if (__jsonProps.Contains("headers")) __score6++;
             if (__jsonProps.Contains("name")) __score6++;
