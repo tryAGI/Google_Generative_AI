@@ -4,7 +4,7 @@
 namespace Google.Gemini
 {
     /// <summary>
-    /// The tokenization quality used for given media. for Gemini API support .
+    /// The tokenization quality used for given media.
     /// </summary>
     public enum V1mainMediaResolutionLevel
     {

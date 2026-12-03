@@ -9,7 +9,7 @@ namespace Google.Gemini
     public sealed partial class V1mainMediaResolution
     {
         /// <summary>
-        /// The tokenization quality used for given media. for Gemini API support .
+        /// The tokenization quality used for given media.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("level")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.V1mainMediaResolutionLevelJsonConverter))]
@@ -25,7 +25,7 @@ namespace Google.Gemini
         /// Initializes a new instance of the <see cref="V1mainMediaResolution" /> class.
         /// </summary>
         /// <param name="level">
-        /// The tokenization quality used for given media. for Gemini API support .
+        /// The tokenization quality used for given media.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
