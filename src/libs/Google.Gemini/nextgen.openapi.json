@@ -9247,6 +9247,9 @@
             "$ref": "#/components/schemas/ProcessingResultStep"
           },
           {
+            "$ref": "#/components/schemas/SystemInputStep"
+          },
+          {
             "$ref": "#/components/schemas/ThoughtStep"
           },
           {
@@ -9478,6 +9481,56 @@
               "value": {
                 "event_type": "step.stop",
                 "index": 0
+              }
+            }
+          }
+        ],
+        "x-speakeasy-model-namespace": "interactions"
+      },
+      "SystemInputStep": {
+        "description": "A step representing mid-conversation developer instructions.",
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "system_input"
+          },
+          "content": {
+            "description": "The content of the system input step.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Content"
+            }
+          },
+          "added_tools": {
+            "description": "Optional. Tools dynamically added at this point in the conversation.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            }
+          },
+          "removed_tools": {
+            "description": "Optional. Tools dynamically removed at this point in the conversation.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            }
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "examples": [
+          {
+            "system_input": {
+              "summary": "SystemInputStep",
+              "value": {
+                "type": "system_input",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Respond in French."
+                  }
+                ]
               }
             }
           }

@@ -566,6 +566,43 @@ namespace Google.Gemini.NextGen
             : throw new global::System.InvalidOperationException($"Expected union variant 'ProcessingResult' but the value was {ToString()}.");
 
         /// <summary>
+        /// A step representing mid-conversation developer instructions.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Google.Gemini.NextGen.SystemInputStep? SystemInput { get; init; }
+#else
+        public global::Google.Gemini.NextGen.SystemInputStep? SystemInput { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(SystemInput))]
+#endif
+        public bool IsSystemInput => SystemInput != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickSystemInput(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Google.Gemini.NextGen.SystemInputStep? value)
+        {
+            value = SystemInput;
+            return IsSystemInput;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Google.Gemini.NextGen.SystemInputStep PickSystemInput() => SystemInput is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'SystemInput' but the value was {ToString()}.");
+
+        /// <summary>
         /// A thought step.
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -1134,6 +1171,29 @@ namespace Google.Gemini.NextGen
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Step(global::Google.Gemini.NextGen.SystemInputStep value) => new Step((global::Google.Gemini.NextGen.SystemInputStep?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Google.Gemini.NextGen.SystemInputStep?(Step @this) => @this.SystemInput;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Step(global::Google.Gemini.NextGen.SystemInputStep? value)
+        {
+            SystemInput = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Step FromSystemInput(global::Google.Gemini.NextGen.SystemInputStep? value) => new Step(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Step(global::Google.Gemini.NextGen.ThoughtStep value) => new Step((global::Google.Gemini.NextGen.ThoughtStep?)value);
 
         /// <summary>
@@ -1288,6 +1348,7 @@ namespace Google.Gemini.NextGen
             global::Google.Gemini.NextGen.ModelOutputStep? modelOutput,
             global::Google.Gemini.NextGen.ProcessingCallStep? processingCall,
             global::Google.Gemini.NextGen.ProcessingResultStep? processingResult,
+            global::Google.Gemini.NextGen.SystemInputStep? systemInput,
             global::Google.Gemini.NextGen.ThoughtStep? thought,
             global::Google.Gemini.NextGen.ToolSearchCallStep? toolSearchCall,
             global::Google.Gemini.NextGen.ToolSearchResultStep? toolSearchResult,
@@ -1311,6 +1372,7 @@ namespace Google.Gemini.NextGen
             ModelOutput = modelOutput;
             ProcessingCall = processingCall;
             ProcessingResult = processingResult;
+            SystemInput = systemInput;
             Thought = thought;
             ToolSearchCall = toolSearchCall;
             ToolSearchResult = toolSearchResult;
@@ -1329,6 +1391,7 @@ namespace Google.Gemini.NextGen
             ToolSearchResult as object ??
             ToolSearchCall as object ??
             Thought as object ??
+            SystemInput as object ??
             ProcessingResult as object ??
             ProcessingCall as object ??
             ModelOutput as object ??
@@ -1365,6 +1428,7 @@ namespace Google.Gemini.NextGen
             ModelOutput?.ToString() ??
             ProcessingCall?.ToString() ??
             ProcessingResult?.ToString() ??
+            SystemInput?.ToString() ??
             Thought?.ToString() ??
             ToolSearchCall?.ToString() ??
             ToolSearchResult?.ToString() ??
@@ -1378,7 +1442,7 @@ namespace Google.Gemini.NextGen
         /// </summary>
         public bool Validate()
         {
-            return IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && IsUserInput;
+            return IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && IsURLContextCall && !IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && IsURLContextResult && !IsUserInput || !IsCodeExecutionCall && !IsCodeExecutionResult && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionCall && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsModelOutput && !IsProcessingCall && !IsProcessingResult && !IsSystemInput && !IsThought && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && IsUserInput;
         }
 
         /// <summary>
@@ -1400,6 +1464,7 @@ namespace Google.Gemini.NextGen
             global::System.Func<global::Google.Gemini.NextGen.ModelOutputStep, TResult>? modelOutput = null,
             global::System.Func<global::Google.Gemini.NextGen.ProcessingCallStep, TResult>? processingCall = null,
             global::System.Func<global::Google.Gemini.NextGen.ProcessingResultStep, TResult>? processingResult = null,
+            global::System.Func<global::Google.Gemini.NextGen.SystemInputStep, TResult>? systemInput = null,
             global::System.Func<global::Google.Gemini.NextGen.ThoughtStep, TResult>? thought = null,
             global::System.Func<global::Google.Gemini.NextGen.ToolSearchCallStep, TResult>? toolSearchCall = null,
             global::System.Func<global::Google.Gemini.NextGen.ToolSearchResultStep, TResult>? toolSearchResult = null,
@@ -1473,29 +1538,33 @@ namespace Google.Gemini.NextGen
             {
                 return processingResult(__value14);
             }
-            else if (Thought is { } __value15 && thought != null)
+            else if (SystemInput is { } __value15 && systemInput != null)
             {
-                return thought(__value15);
+                return systemInput(__value15);
             }
-            else if (ToolSearchCall is { } __value16 && toolSearchCall != null)
+            else if (Thought is { } __value16 && thought != null)
             {
-                return toolSearchCall(__value16);
+                return thought(__value16);
             }
-            else if (ToolSearchResult is { } __value17 && toolSearchResult != null)
+            else if (ToolSearchCall is { } __value17 && toolSearchCall != null)
             {
-                return toolSearchResult(__value17);
+                return toolSearchCall(__value17);
             }
-            else if (URLContextCall is { } __value18 && uRLContextCall != null)
+            else if (ToolSearchResult is { } __value18 && toolSearchResult != null)
             {
-                return uRLContextCall(__value18);
+                return toolSearchResult(__value18);
             }
-            else if (URLContextResult is { } __value19 && uRLContextResult != null)
+            else if (URLContextCall is { } __value19 && uRLContextCall != null)
             {
-                return uRLContextResult(__value19);
+                return uRLContextCall(__value19);
             }
-            else if (UserInput is { } __value20 && userInput != null)
+            else if (URLContextResult is { } __value20 && uRLContextResult != null)
             {
-                return userInput(__value20);
+                return uRLContextResult(__value20);
+            }
+            else if (UserInput is { } __value21 && userInput != null)
+            {
+                return userInput(__value21);
             }
 
             return default(TResult);
@@ -1535,6 +1604,8 @@ namespace Google.Gemini.NextGen
 
             global::System.Action<global::Google.Gemini.NextGen.ProcessingResultStep>? processingResult = null,
 
+            global::System.Action<global::Google.Gemini.NextGen.SystemInputStep>? systemInput = null,
+
             global::System.Action<global::Google.Gemini.NextGen.ThoughtStep>? thought = null,
 
             global::System.Action<global::Google.Gemini.NextGen.ToolSearchCallStep>? toolSearchCall = null,
@@ -1613,29 +1684,33 @@ namespace Google.Gemini.NextGen
             {
                 processingResult?.Invoke(__value14);
             }
-            else if (Thought is { } __value15)
+            else if (SystemInput is { } __value15)
             {
-                thought?.Invoke(__value15);
+                systemInput?.Invoke(__value15);
             }
-            else if (ToolSearchCall is { } __value16)
+            else if (Thought is { } __value16)
             {
-                toolSearchCall?.Invoke(__value16);
+                thought?.Invoke(__value16);
             }
-            else if (ToolSearchResult is { } __value17)
+            else if (ToolSearchCall is { } __value17)
             {
-                toolSearchResult?.Invoke(__value17);
+                toolSearchCall?.Invoke(__value17);
             }
-            else if (URLContextCall is { } __value18)
+            else if (ToolSearchResult is { } __value18)
             {
-                uRLContextCall?.Invoke(__value18);
+                toolSearchResult?.Invoke(__value18);
             }
-            else if (URLContextResult is { } __value19)
+            else if (URLContextCall is { } __value19)
             {
-                uRLContextResult?.Invoke(__value19);
+                uRLContextCall?.Invoke(__value19);
             }
-            else if (UserInput is { } __value20)
+            else if (URLContextResult is { } __value20)
             {
-                userInput?.Invoke(__value20);
+                uRLContextResult?.Invoke(__value20);
+            }
+            else if (UserInput is { } __value21)
+            {
+                userInput?.Invoke(__value21);
             }
         }
 
@@ -1658,6 +1733,7 @@ namespace Google.Gemini.NextGen
             global::System.Action<global::Google.Gemini.NextGen.ModelOutputStep>? modelOutput = null,
             global::System.Action<global::Google.Gemini.NextGen.ProcessingCallStep>? processingCall = null,
             global::System.Action<global::Google.Gemini.NextGen.ProcessingResultStep>? processingResult = null,
+            global::System.Action<global::Google.Gemini.NextGen.SystemInputStep>? systemInput = null,
             global::System.Action<global::Google.Gemini.NextGen.ThoughtStep>? thought = null,
             global::System.Action<global::Google.Gemini.NextGen.ToolSearchCallStep>? toolSearchCall = null,
             global::System.Action<global::Google.Gemini.NextGen.ToolSearchResultStep>? toolSearchResult = null,
@@ -1731,29 +1807,33 @@ namespace Google.Gemini.NextGen
             {
                 processingResult?.Invoke(__value14);
             }
-            else if (Thought is { } __value15)
+            else if (SystemInput is { } __value15)
             {
-                thought?.Invoke(__value15);
+                systemInput?.Invoke(__value15);
             }
-            else if (ToolSearchCall is { } __value16)
+            else if (Thought is { } __value16)
             {
-                toolSearchCall?.Invoke(__value16);
+                thought?.Invoke(__value16);
             }
-            else if (ToolSearchResult is { } __value17)
+            else if (ToolSearchCall is { } __value17)
             {
-                toolSearchResult?.Invoke(__value17);
+                toolSearchCall?.Invoke(__value17);
             }
-            else if (URLContextCall is { } __value18)
+            else if (ToolSearchResult is { } __value18)
             {
-                uRLContextCall?.Invoke(__value18);
+                toolSearchResult?.Invoke(__value18);
             }
-            else if (URLContextResult is { } __value19)
+            else if (URLContextCall is { } __value19)
             {
-                uRLContextResult?.Invoke(__value19);
+                uRLContextCall?.Invoke(__value19);
             }
-            else if (UserInput is { } __value20)
+            else if (URLContextResult is { } __value20)
             {
-                userInput?.Invoke(__value20);
+                uRLContextResult?.Invoke(__value20);
+            }
+            else if (UserInput is { } __value21)
+            {
+                userInput?.Invoke(__value21);
             }
         }
 
@@ -1794,6 +1874,8 @@ namespace Google.Gemini.NextGen
                 typeof(global::Google.Gemini.NextGen.ProcessingCallStep),
                 ProcessingResult,
                 typeof(global::Google.Gemini.NextGen.ProcessingResultStep),
+                SystemInput,
+                typeof(global::Google.Gemini.NextGen.SystemInputStep),
                 Thought,
                 typeof(global::Google.Gemini.NextGen.ThoughtStep),
                 ToolSearchCall,
@@ -1837,6 +1919,7 @@ namespace Google.Gemini.NextGen
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ModelOutputStep?>.Default.Equals(ModelOutput, other.ModelOutput) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ProcessingCallStep?>.Default.Equals(ProcessingCall, other.ProcessingCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ProcessingResultStep?>.Default.Equals(ProcessingResult, other.ProcessingResult) &&
+                global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.SystemInputStep?>.Default.Equals(SystemInput, other.SystemInput) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ThoughtStep?>.Default.Equals(Thought, other.Thought) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ToolSearchCallStep?>.Default.Equals(ToolSearchCall, other.ToolSearchCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ToolSearchResultStep?>.Default.Equals(ToolSearchResult, other.ToolSearchResult) &&

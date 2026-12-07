@@ -1226,251 +1226,255 @@ namespace Google.Gemini.NextGen
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ThoughtStep? Type297 { get; set; }
+        public global::Google.Gemini.NextGen.SystemInputStep? Type297 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearchCallStep? Type298 { get; set; }
+        public global::Google.Gemini.NextGen.ThoughtStep? Type298 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearchResultStep? Type299 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearchCallStep? Type299 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextCallStep? Type300 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearchResultStep? Type300 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextResultStep? Type301 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextCallStep? Type301 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.UserInputStep? Type302 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextResultStep? Type302 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.StepDeltaData? Type303 { get; set; }
+        public global::Google.Gemini.NextGen.UserInputStep? Type303 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.StepDeltaMetadata? Type304 { get; set; }
+        public global::Google.Gemini.NextGen.StepDeltaData? Type304 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TextAnnotationDelta? Type305 { get; set; }
+        public global::Google.Gemini.NextGen.StepDeltaMetadata? Type305 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TextDelta? Type306 { get; set; }
+        public global::Google.Gemini.NextGen.TextAnnotationDelta? Type306 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ThoughtSignatureDelta? Type307 { get; set; }
+        public global::Google.Gemini.NextGen.TextDelta? Type307 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ThoughtSummaryDelta? Type308 { get; set; }
+        public global::Google.Gemini.NextGen.ThoughtSignatureDelta? Type308 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearchCallDelta? Type309 { get; set; }
+        public global::Google.Gemini.NextGen.ThoughtSummaryDelta? Type309 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearchResultDelta? Type310 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearchCallDelta? Type310 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextCallDelta? Type311 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearchResultDelta? Type311 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextResultDelta? Type312 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextCallDelta? Type312 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoDelta? Type313 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextResultDelta? Type313 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.Annotation>? Type314 { get; set; }
+        public global::Google.Gemini.NextGen.VideoDelta? Type314 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TextResponseFormatMimeType? Type315 { get; set; }
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.Annotation>? Type315 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ThoughtSummaryContent? Type316 { get; set; }
+        public global::Google.Gemini.NextGen.TextResponseFormatMimeType? Type316 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearch? Type317 { get; set; }
+        public global::Google.Gemini.NextGen.ThoughtSummaryContent? Type317 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearchExecution? Type318 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearch? Type318 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ToolSearchCallStepArguments? Type319 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearchExecution? Type319 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.Function>? Type320 { get; set; }
+        public global::Google.Gemini.NextGen.ToolSearchCallStepArguments? Type320 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.TranscriptionMode?, global::Google.Gemini.NextGen.TranscriptionConfigMode?>? Type321 { get; set; }
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.Function>? Type321 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TranscriptionMode? Type322 { get; set; }
+        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.TranscriptionMode?, global::Google.Gemini.NextGen.TranscriptionConfigMode?>? Type322 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TranscriptionConfigMode? Type323 { get; set; }
+        public global::Google.Gemini.NextGen.TranscriptionMode? Type323 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VerbatimTranscriptionMode? Type324 { get; set; }
+        public global::Google.Gemini.NextGen.TranscriptionConfigMode? Type324 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TriggerStatus? Type325 { get; set; }
+        public global::Google.Gemini.NextGen.VerbatimTranscriptionMode? Type325 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TriggerExecutionStatus? Type326 { get; set; }
+        public global::Google.Gemini.NextGen.TriggerStatus? Type326 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TriggerUpdate? Type327 { get; set; }
+        public global::Google.Gemini.NextGen.TriggerExecutionStatus? Type327 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.TriggerUpdateStatus? Type328 { get; set; }
+        public global::Google.Gemini.NextGen.TriggerUpdate? Type328 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.UpdateTriggerRequest? Type329 { get; set; }
+        public global::Google.Gemini.NextGen.TriggerUpdateStatus? Type329 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.UpdateWebhookRequest? Type330 { get; set; }
+        public global::Google.Gemini.NextGen.UpdateTriggerRequest? Type330 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.WebhookUpdate? Type331 { get; set; }
+        public global::Google.Gemini.NextGen.UpdateWebhookRequest? Type331 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.UploadEnvironmentFileRequest? Type332 { get; set; }
+        public global::Google.Gemini.NextGen.WebhookUpdate? Type332 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.UploadEnvironmentFileResponse? Type333 { get; set; }
+        public global::Google.Gemini.NextGen.UploadEnvironmentFileRequest? Type333 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextCallArguments? Type334 { get; set; }
+        public global::Google.Gemini.NextGen.UploadEnvironmentFileResponse? Type334 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextResult? Type335 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextCallArguments? Type335 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.URLContextResultStatus? Type336 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextResult? Type336 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.URLContextResult>? Type337 { get; set; }
+        public global::Google.Gemini.NextGen.URLContextResultStatus? Type337 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.ModalityTokens>? Type338 { get; set; }
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.URLContextResult>? Type338 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.GroundingToolCount>? Type339 { get; set; }
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.ModalityTokens>? Type339 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoConfigTask? Type340 { get; set; }
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.GroundingToolCount>? Type340 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.MediaProcessing?, global::Google.Gemini.NextGen.VideoContentProcessing?>? Type341 { get; set; }
+        public global::Google.Gemini.NextGen.VideoConfigTask? Type341 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoContentProcessing? Type342 { get; set; }
+        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.MediaProcessing?, global::Google.Gemini.NextGen.VideoContentProcessing?>? Type342 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoContentMimeType? Type343 { get; set; }
+        public global::Google.Gemini.NextGen.VideoContentProcessing? Type343 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoDeltaMimeType? Type344 { get; set; }
+        public global::Google.Gemini.NextGen.VideoContentMimeType? Type344 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoResponseFormatDelivery? Type345 { get; set; }
+        public global::Google.Gemini.NextGen.VideoDeltaMimeType? Type345 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoResponseFormatAspectRatio? Type346 { get; set; }
+        public global::Google.Gemini.NextGen.VideoResponseFormatDelivery? Type346 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VideoResponseFormatResolution? Type347 { get; set; }
+        public global::Google.Gemini.NextGen.VideoResponseFormatAspectRatio? Type347 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.VoiceType? Type348 { get; set; }
+        public global::Google.Gemini.NextGen.VideoResponseFormatResolution? Type348 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.SigningSecret>? Type349 { get; set; }
+        public global::Google.Gemini.NextGen.VoiceType? Type349 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.WebhookState? Type350 { get; set; }
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.SigningSecret>? Type350 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.WebhookUpdateState? Type351 { get; set; }
+        public global::Google.Gemini.NextGen.WebhookState? Type351 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.CreateAgentInteraction, global::Google.Gemini.NextGen.CreateModelInteraction>? Type352 { get; set; }
+        public global::Google.Gemini.NextGen.WebhookUpdateState? Type352 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public long? Type353 { get; set; }
+        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.CreateAgentInteraction, global::Google.Gemini.NextGen.CreateModelInteraction>? Type353 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.ListEnvironmentsMode? Type354 { get; set; }
+        public long? Type354 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.CreateInteractionResponse? Type355 { get; set; }
+        public global::Google.Gemini.NextGen.ListEnvironmentsMode? Type355 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.DeleteInteractionResponse? Type356 { get; set; }
+        public global::Google.Gemini.NextGen.CreateInteractionResponse? Type356 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.GetInteractionByIdResponse? Type357 { get; set; }
+        public global::Google.Gemini.NextGen.DeleteInteractionResponse? Type357 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Google.Gemini.NextGen.CancelInteractionByIdResponse? Type358 { get; set; }
+        public global::Google.Gemini.NextGen.GetInteractionByIdResponse? Type358 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Google.Gemini.NextGen.CancelInteractionByIdResponse? Type359 { get; set; }
 
         /// <summary>
         ///
