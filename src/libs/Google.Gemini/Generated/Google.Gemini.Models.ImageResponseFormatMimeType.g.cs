@@ -13,6 +13,10 @@ namespace Google.Gemini
         /// </summary>
         ImageJpeg,
         /// <summary>
+        /// PNG image format.
+        /// </summary>
+        ImagePng,
+        /// <summary>
         /// Default value. This value is unused.
         /// </summary>
         MimeTypeUnspecified,
@@ -31,6 +35,7 @@ namespace Google.Gemini
             return value switch
             {
                 ImageResponseFormatMimeType.ImageJpeg => "IMAGE_JPEG",
+                ImageResponseFormatMimeType.ImagePng => "IMAGE_PNG",
                 ImageResponseFormatMimeType.MimeTypeUnspecified => "MIME_TYPE_UNSPECIFIED",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -43,6 +48,7 @@ namespace Google.Gemini
             return value switch
             {
                 "IMAGE_JPEG" => ImageResponseFormatMimeType.ImageJpeg,
+                "IMAGE_PNG" => ImageResponseFormatMimeType.ImagePng,
                 "MIME_TYPE_UNSPECIFIED" => ImageResponseFormatMimeType.MimeTypeUnspecified,
                 _ => null,
             };
