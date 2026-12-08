@@ -9,6 +9,12 @@ namespace Google.Gemini
     public sealed partial class FileData
     {
         /// <summary>
+        /// Optional. Specifies the name used to refer to this file to the model (e.g. "my_file.pdf"). Used as the file reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
+        public string? DisplayName { get; set; }
+
+        /// <summary>
         /// Optional. The IANA standard MIME type of the source data.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mimeType")]
@@ -21,12 +27,6 @@ namespace Google.Gemini
         public string? FileUri { get; set; }
 
         /// <summary>
-        /// Optional. Specifies the name used to refer to this file to the model (e.g. "my_file.pdf"). Used as the file reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("displayName")]
-        public string? DisplayName { get; set; }
-
-        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -35,26 +35,26 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="FileData" /> class.
         /// </summary>
+        /// <param name="displayName">
+        /// Optional. Specifies the name used to refer to this file to the model (e.g. "my_file.pdf"). Used as the file reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
+        /// </param>
         /// <param name="mimeType">
         /// Optional. The IANA standard MIME type of the source data.
         /// </param>
         /// <param name="fileUri">
         /// Required. URI.
         /// </param>
-        /// <param name="displayName">
-        /// Optional. Specifies the name used to refer to this file to the model (e.g. "my_file.pdf"). Used as the file reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public FileData(
+            string? displayName,
             string? mimeType,
-            string? fileUri,
-            string? displayName)
+            string? fileUri)
         {
+            this.DisplayName = displayName;
             this.MimeType = mimeType;
             this.FileUri = fileUri;
-            this.DisplayName = displayName;
         }
 
         /// <summary>

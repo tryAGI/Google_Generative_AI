@@ -9,6 +9,12 @@ namespace Google.Gemini
     public sealed partial class Source
     {
         /// <summary>
+        /// The inline content if `type` is `INLINE`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("content")]
+        public string? Content { get; set; }
+
+        /// <summary>
         /// The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("source")]
@@ -19,12 +25,6 @@ namespace Google.Gemini
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("target")]
         public string? Target { get; set; }
-
-        /// <summary>
-        /// The inline content if `type` is `INLINE`.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("content")]
-        public string? Content { get; set; }
 
         /// <summary>
         /// Optional encoding for inline content (e.g. `base64`).
@@ -48,14 +48,14 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="Source" /> class.
         /// </summary>
+        /// <param name="content">
+        /// The inline content if `type` is `INLINE`.
+        /// </param>
         /// <param name="source1">
         /// The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
         /// </param>
         /// <param name="target">
         /// Where the source should appear in the environment.
-        /// </param>
-        /// <param name="content">
-        /// The inline content if `type` is `INLINE`.
         /// </param>
         /// <param name="encoding">
         /// Optional encoding for inline content (e.g. `base64`).
@@ -65,15 +65,15 @@ namespace Google.Gemini
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public Source(
+            string? content,
             string? source1,
             string? target,
-            string? content,
             string? encoding,
             global::Google.Gemini.SourceType? type)
         {
+            this.Content = content;
             this.Source1 = source1;
             this.Target = target;
-            this.Content = content;
             this.Encoding = encoding;
             this.Type = type;
         }
