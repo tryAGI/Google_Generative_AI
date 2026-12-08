@@ -15,10 +15,24 @@ namespace Google.Gemini
         public string? AspectRatio { get; set; }
 
         /// <summary>
+        /// Optional. Background transparency mode for generated images.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("background")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.ImageConfigBackgroundJsonConverter))]
+        public global::Google.Gemini.ImageConfigBackground? Background { get; set; }
+
+        /// <summary>
         /// Optional. Specifies the size of generated images. Supported values are `512`, `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("imageSize")]
         public string? ImageSize { get; set; }
+
+        /// <summary>
+        /// Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("task")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.ImageConfigTaskJsonConverter))]
+        public global::Google.Gemini.ImageConfigTask? Task { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -32,18 +46,28 @@ namespace Google.Gemini
         /// <param name="aspectRatio">
         /// Optional. The aspect ratio of the image to generate. Supported aspect ratios: `1:1`, `1:4`, `4:1`, `1:8`, `8:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, or `21:9`. If not specified, the model will choose a default aspect ratio based on any reference images provided.
         /// </param>
+        /// <param name="background">
+        /// Optional. Background transparency mode for generated images.
+        /// </param>
         /// <param name="imageSize">
         /// Optional. Specifies the size of generated images. Supported values are `512`, `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+        /// </param>
+        /// <param name="task">
+        /// Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ImageConfig(
             string? aspectRatio,
-            string? imageSize)
+            global::Google.Gemini.ImageConfigBackground? background,
+            string? imageSize,
+            global::Google.Gemini.ImageConfigTask? task)
         {
             this.AspectRatio = aspectRatio;
+            this.Background = background;
             this.ImageSize = imageSize;
+            this.Task = task;
         }
 
         /// <summary>

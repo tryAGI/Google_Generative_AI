@@ -9,12 +9,6 @@ namespace Google.Gemini
     public sealed partial class AutomaticActivityDetection
     {
         /// <summary>
-        /// Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("prefixPaddingMs")]
-        public int? PrefixPaddingMs { get; set; }
-
-        /// <summary>
         /// Optional. Determines how likely speech is to be detected.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("startOfSpeechSensitivity")]
@@ -41,6 +35,12 @@ namespace Google.Gemini
         public int? SilenceDurationMs { get; set; }
 
         /// <summary>
+        /// Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("prefixPaddingMs")]
+        public int? PrefixPaddingMs { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -49,9 +49,6 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="AutomaticActivityDetection" /> class.
         /// </summary>
-        /// <param name="prefixPaddingMs">
-        /// Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
-        /// </param>
         /// <param name="startOfSpeechSensitivity">
         /// Optional. Determines how likely speech is to be detected.
         /// </param>
@@ -64,21 +61,24 @@ namespace Google.Gemini
         /// <param name="silenceDurationMs">
         /// Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
         /// </param>
+        /// <param name="prefixPaddingMs">
+        /// Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AutomaticActivityDetection(
-            int? prefixPaddingMs,
             global::Google.Gemini.AutomaticActivityDetectionStartOfSpeechSensitivity? startOfSpeechSensitivity,
             bool? disabled,
             global::Google.Gemini.AutomaticActivityDetectionEndOfSpeechSensitivity? endOfSpeechSensitivity,
-            int? silenceDurationMs)
+            int? silenceDurationMs,
+            int? prefixPaddingMs)
         {
-            this.PrefixPaddingMs = prefixPaddingMs;
             this.StartOfSpeechSensitivity = startOfSpeechSensitivity;
             this.Disabled = disabled;
             this.EndOfSpeechSensitivity = endOfSpeechSensitivity;
             this.SilenceDurationMs = silenceDurationMs;
+            this.PrefixPaddingMs = prefixPaddingMs;
         }
 
         /// <summary>
