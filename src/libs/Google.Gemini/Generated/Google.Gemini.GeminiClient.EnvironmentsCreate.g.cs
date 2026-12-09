@@ -425,14 +425,17 @@ namespace Google.Gemini
         /// <summary>
         /// Creates an environment.
         /// </summary>
+        /// <param name="networkMode">
+        /// Network egress mode.
+        /// </param>
         /// <param name="networkAllowlist">
         /// Network egress configuration for the environment.
         /// </param>
+        /// <param name="env">
+        /// Environment variables to set in the sandbox environment.
+        /// </param>
         /// <param name="mode">
         /// The compute lifecycle mode for this environment.
-        /// </param>
-        /// <param name="customConfig">
-        /// Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
         /// </param>
         /// <param name="sources">
         /// Sources to be mounted into the environment.
@@ -440,40 +443,37 @@ namespace Google.Gemini
         /// <param name="systemInstruction">
         /// Optional. System instruction applied to interactions running in this environment. Only supported for `SELF_HOSTED` environments, where it is recommended.
         /// </param>
-        /// <param name="networkMode">
-        /// Network egress mode.
-        /// </param>
-        /// <param name="env">
-        /// Environment variables to set in the sandbox environment.
-        /// </param>
         /// <param name="fromEnvironment">
         /// Optional. The source environment to copy/fork from. Format: `environments/{environment_id}` or `{environment_id}`. When specified, `sources` and `env` must be empty.
+        /// </param>
+        /// <param name="customConfig">
+        /// Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.Environment> EnvironmentsCreateAsync(
+            global::Google.Gemini.CreateEnvironmentRequestNetworkMode? networkMode = default,
             global::Google.Gemini.EnvironmentNetworkEgressAllowlist? networkAllowlist = default,
+            global::System.Collections.Generic.Dictionary<string, global::Google.Gemini.EnvVar>? env = default,
             global::Google.Gemini.CreateEnvironmentRequestMode? mode = default,
-            object? customConfig = default,
             global::System.Collections.Generic.IList<global::Google.Gemini.Source>? sources = default,
             string? systemInstruction = default,
-            global::Google.Gemini.CreateEnvironmentRequestNetworkMode? networkMode = default,
-            global::System.Collections.Generic.Dictionary<string, global::Google.Gemini.EnvVar>? env = default,
             string? fromEnvironment = default,
+            object? customConfig = default,
             global::Google.Gemini.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __request = new global::Google.Gemini.CreateEnvironmentRequest
             {
+                NetworkMode = networkMode,
                 NetworkAllowlist = networkAllowlist,
+                Env = env,
                 Mode = mode,
-                CustomConfig = customConfig,
                 Sources = sources,
                 SystemInstruction = systemInstruction,
-                NetworkMode = networkMode,
-                Env = env,
                 FromEnvironment = fromEnvironment,
+                CustomConfig = customConfig,
             };
 
             return await EnvironmentsCreateAsync(
