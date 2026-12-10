@@ -9,7 +9,7 @@ namespace Google.Gemini.NextGen
     public sealed partial class StepStart
     {
         /// <summary>
-        ///
+        /// Required. The 0-based index of the step.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("index")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -46,7 +46,9 @@ namespace Google.Gemini.NextGen
         /// <summary>
         /// Initializes a new instance of the <see cref="StepStart" /> class.
         /// </summary>
-        /// <param name="index"></param>
+        /// <param name="index">
+        /// Required. The 0-based index of the step.
+        /// </param>
         /// <param name="step">
         /// A step in the interaction.
         /// </param>

@@ -531,6 +531,10 @@ namespace Google.Gemini.NextGen
         /// <param name="tools">
         /// The tools available to the agent.
         /// </param>
+        /// <param name="template">
+        /// Optional template version the agent is instantiated from<br/>
+        /// (e.g. "video-agent@v1" or "video-agent@latest").
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -543,6 +547,7 @@ namespace Google.Gemini.NextGen
             global::Google.Gemini.NextGen.AntigravityAgentConfig? agentConfig = default,
             global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? baseEnvironment = default,
             global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AgentTool>? tools = default,
+            string? template = default,
             global::Google.Gemini.NextGen.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -555,6 +560,7 @@ namespace Google.Gemini.NextGen
                 AgentConfig = agentConfig,
                 BaseEnvironment = baseEnvironment,
                 Tools = tools,
+                Template = template,
             };
 
             return await CreateAgentAsync(

@@ -12,6 +12,10 @@ namespace Google.Gemini.NextGen
         ///
         /// </summary>
         ImageJpeg,
+        /// <summary>
+        ///
+        /// </summary>
+        ImagePng,
     }
 
     /// <summary>
@@ -27,6 +31,7 @@ namespace Google.Gemini.NextGen
             return value switch
             {
                 ImageResponseFormatMimeType.ImageJpeg => "image/jpeg",
+                ImageResponseFormatMimeType.ImagePng => "image/png",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -38,6 +43,7 @@ namespace Google.Gemini.NextGen
             return value switch
             {
                 "image/jpeg" => ImageResponseFormatMimeType.ImageJpeg,
+                "image/png" => ImageResponseFormatMimeType.ImagePng,
                 _ => null,
             };
         }

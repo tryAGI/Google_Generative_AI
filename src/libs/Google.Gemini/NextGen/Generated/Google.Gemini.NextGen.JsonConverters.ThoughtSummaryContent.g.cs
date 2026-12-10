@@ -28,6 +28,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             }
 
             var __score0 = 0;
+            if (__jsonProps.Contains("annotations")) __score0++;
             if (__jsonProps.Contains("data")) __score0++;
             if (__jsonProps.Contains("mime_type")) __score0++;
             if (__jsonProps.Contains("resolution")) __score0++;

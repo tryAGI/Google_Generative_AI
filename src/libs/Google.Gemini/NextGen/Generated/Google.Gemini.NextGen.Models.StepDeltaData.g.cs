@@ -457,6 +457,43 @@ namespace Google.Gemini.NextGen
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
+        public global::Google.Gemini.NextGen.ImageAnnotationDelta? ImageAnnotation { get; init; }
+#else
+        public global::Google.Gemini.NextGen.ImageAnnotationDelta? ImageAnnotation { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ImageAnnotation))]
+#endif
+        public bool IsImageAnnotation => ImageAnnotation != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickImageAnnotation(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Google.Gemini.NextGen.ImageAnnotationDelta? value)
+        {
+            value = ImageAnnotation;
+            return IsImageAnnotation;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Google.Gemini.NextGen.ImageAnnotationDelta PickImageAnnotation() => ImageAnnotation is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ImageAnnotation' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
         public global::Google.Gemini.NextGen.ImageDelta? Image { get; init; }
 #else
         public global::Google.Gemini.NextGen.ImageDelta? Image { get; }
@@ -1249,6 +1286,29 @@ namespace Google.Gemini.NextGen
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator StepDeltaData(global::Google.Gemini.NextGen.ImageAnnotationDelta value) => new StepDeltaData((global::Google.Gemini.NextGen.ImageAnnotationDelta?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Google.Gemini.NextGen.ImageAnnotationDelta?(StepDeltaData @this) => @this.ImageAnnotation;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public StepDeltaData(global::Google.Gemini.NextGen.ImageAnnotationDelta? value)
+        {
+            ImageAnnotation = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static StepDeltaData FromImageAnnotation(global::Google.Gemini.NextGen.ImageAnnotationDelta? value) => new StepDeltaData(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator StepDeltaData(global::Google.Gemini.NextGen.ImageDelta value) => new StepDeltaData((global::Google.Gemini.NextGen.ImageDelta?)value);
 
         /// <summary>
@@ -1584,6 +1644,7 @@ namespace Google.Gemini.NextGen
             global::Google.Gemini.NextGen.GoogleMapsResultDelta? googleMapsResult,
             global::Google.Gemini.NextGen.GoogleSearchCallDelta? googleSearchCall,
             global::Google.Gemini.NextGen.GoogleSearchResultDelta? googleSearchResult,
+            global::Google.Gemini.NextGen.ImageAnnotationDelta? imageAnnotation,
             global::Google.Gemini.NextGen.ImageDelta? image,
             global::Google.Gemini.NextGen.McpServerToolCallDelta? mcpServerToolCall,
             global::Google.Gemini.NextGen.McpServerToolResultDelta? mcpServerToolResult,
@@ -1612,6 +1673,7 @@ namespace Google.Gemini.NextGen
             GoogleMapsResult = googleMapsResult;
             GoogleSearchCall = googleSearchCall;
             GoogleSearchResult = googleSearchResult;
+            ImageAnnotation = imageAnnotation;
             Image = image;
             McpServerToolCall = mcpServerToolCall;
             McpServerToolResult = mcpServerToolResult;
@@ -1646,6 +1708,7 @@ namespace Google.Gemini.NextGen
             McpServerToolResult as object ??
             McpServerToolCall as object ??
             Image as object ??
+            ImageAnnotation as object ??
             GoogleSearchResult as object ??
             GoogleSearchCall as object ??
             GoogleMapsResult as object ??
@@ -1676,6 +1739,7 @@ namespace Google.Gemini.NextGen
             GoogleMapsResult?.ToString() ??
             GoogleSearchCall?.ToString() ??
             GoogleSearchResult?.ToString() ??
+            ImageAnnotation?.ToString() ??
             Image?.ToString() ??
             McpServerToolCall?.ToString() ??
             McpServerToolResult?.ToString() ??
@@ -1697,7 +1761,7 @@ namespace Google.Gemini.NextGen
         /// </summary>
         public bool Validate()
         {
-            return IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && IsVideo;
+            return IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && IsURLContextCall && !IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && IsURLContextResult && !IsVideo || !IsArguments && !IsAudio && !IsCodeExecutionCall && !IsCodeExecutionResult && !IsDocument && !IsFileSearchCall && !IsFileSearchResult && !IsFunctionResult && !IsGoogleMapsCall && !IsGoogleMapsResult && !IsGoogleSearchCall && !IsGoogleSearchResult && !IsImageAnnotation && !IsImage && !IsMcpServerToolCall && !IsMcpServerToolResult && !IsProcessingCall && !IsProcessingResult && !IsTextAnnotation && !IsText && !IsThoughtSignature && !IsThoughtSummary && !IsToolSearchCall && !IsToolSearchResult && !IsURLContextCall && !IsURLContextResult && IsVideo;
         }
 
         /// <summary>
@@ -1716,6 +1780,7 @@ namespace Google.Gemini.NextGen
             global::System.Func<global::Google.Gemini.NextGen.GoogleMapsResultDelta, TResult>? googleMapsResult = null,
             global::System.Func<global::Google.Gemini.NextGen.GoogleSearchCallDelta, TResult>? googleSearchCall = null,
             global::System.Func<global::Google.Gemini.NextGen.GoogleSearchResultDelta, TResult>? googleSearchResult = null,
+            global::System.Func<global::Google.Gemini.NextGen.ImageAnnotationDelta, TResult>? imageAnnotation = null,
             global::System.Func<global::Google.Gemini.NextGen.ImageDelta, TResult>? image = null,
             global::System.Func<global::Google.Gemini.NextGen.McpServerToolCallDelta, TResult>? mcpServerToolCall = null,
             global::System.Func<global::Google.Gemini.NextGen.McpServerToolResultDelta, TResult>? mcpServerToolResult = null,
@@ -1785,61 +1850,65 @@ namespace Google.Gemini.NextGen
             {
                 return googleSearchResult(__value11);
             }
-            else if (Image is { } __value12 && image != null)
+            else if (ImageAnnotation is { } __value12 && imageAnnotation != null)
             {
-                return image(__value12);
+                return imageAnnotation(__value12);
             }
-            else if (McpServerToolCall is { } __value13 && mcpServerToolCall != null)
+            else if (Image is { } __value13 && image != null)
             {
-                return mcpServerToolCall(__value13);
+                return image(__value13);
             }
-            else if (McpServerToolResult is { } __value14 && mcpServerToolResult != null)
+            else if (McpServerToolCall is { } __value14 && mcpServerToolCall != null)
             {
-                return mcpServerToolResult(__value14);
+                return mcpServerToolCall(__value14);
             }
-            else if (ProcessingCall is { } __value15 && processingCall != null)
+            else if (McpServerToolResult is { } __value15 && mcpServerToolResult != null)
             {
-                return processingCall(__value15);
+                return mcpServerToolResult(__value15);
             }
-            else if (ProcessingResult is { } __value16 && processingResult != null)
+            else if (ProcessingCall is { } __value16 && processingCall != null)
             {
-                return processingResult(__value16);
+                return processingCall(__value16);
             }
-            else if (TextAnnotation is { } __value17 && textAnnotation != null)
+            else if (ProcessingResult is { } __value17 && processingResult != null)
             {
-                return textAnnotation(__value17);
+                return processingResult(__value17);
             }
-            else if (Text is { } __value18 && text != null)
+            else if (TextAnnotation is { } __value18 && textAnnotation != null)
             {
-                return text(__value18);
+                return textAnnotation(__value18);
             }
-            else if (ThoughtSignature is { } __value19 && thoughtSignature != null)
+            else if (Text is { } __value19 && text != null)
             {
-                return thoughtSignature(__value19);
+                return text(__value19);
             }
-            else if (ThoughtSummary is { } __value20 && thoughtSummary != null)
+            else if (ThoughtSignature is { } __value20 && thoughtSignature != null)
             {
-                return thoughtSummary(__value20);
+                return thoughtSignature(__value20);
             }
-            else if (ToolSearchCall is { } __value21 && toolSearchCall != null)
+            else if (ThoughtSummary is { } __value21 && thoughtSummary != null)
             {
-                return toolSearchCall(__value21);
+                return thoughtSummary(__value21);
             }
-            else if (ToolSearchResult is { } __value22 && toolSearchResult != null)
+            else if (ToolSearchCall is { } __value22 && toolSearchCall != null)
             {
-                return toolSearchResult(__value22);
+                return toolSearchCall(__value22);
             }
-            else if (URLContextCall is { } __value23 && uRLContextCall != null)
+            else if (ToolSearchResult is { } __value23 && toolSearchResult != null)
             {
-                return uRLContextCall(__value23);
+                return toolSearchResult(__value23);
             }
-            else if (URLContextResult is { } __value24 && uRLContextResult != null)
+            else if (URLContextCall is { } __value24 && uRLContextCall != null)
             {
-                return uRLContextResult(__value24);
+                return uRLContextCall(__value24);
             }
-            else if (Video is { } __value25 && video != null)
+            else if (URLContextResult is { } __value25 && uRLContextResult != null)
             {
-                return video(__value25);
+                return uRLContextResult(__value25);
+            }
+            else if (Video is { } __value26 && video != null)
+            {
+                return video(__value26);
             }
 
             return default(TResult);
@@ -1873,6 +1942,8 @@ namespace Google.Gemini.NextGen
 
             global::System.Action<global::Google.Gemini.NextGen.GoogleSearchResultDelta>? googleSearchResult = null,
 
+            global::System.Action<global::Google.Gemini.NextGen.ImageAnnotationDelta>? imageAnnotation = null,
+
             global::System.Action<global::Google.Gemini.NextGen.ImageDelta>? image = null,
 
             global::System.Action<global::Google.Gemini.NextGen.McpServerToolCallDelta>? mcpServerToolCall = null,
@@ -1955,61 +2026,65 @@ namespace Google.Gemini.NextGen
             {
                 googleSearchResult?.Invoke(__value11);
             }
-            else if (Image is { } __value12)
+            else if (ImageAnnotation is { } __value12)
             {
-                image?.Invoke(__value12);
+                imageAnnotation?.Invoke(__value12);
             }
-            else if (McpServerToolCall is { } __value13)
+            else if (Image is { } __value13)
             {
-                mcpServerToolCall?.Invoke(__value13);
+                image?.Invoke(__value13);
             }
-            else if (McpServerToolResult is { } __value14)
+            else if (McpServerToolCall is { } __value14)
             {
-                mcpServerToolResult?.Invoke(__value14);
+                mcpServerToolCall?.Invoke(__value14);
             }
-            else if (ProcessingCall is { } __value15)
+            else if (McpServerToolResult is { } __value15)
             {
-                processingCall?.Invoke(__value15);
+                mcpServerToolResult?.Invoke(__value15);
             }
-            else if (ProcessingResult is { } __value16)
+            else if (ProcessingCall is { } __value16)
             {
-                processingResult?.Invoke(__value16);
+                processingCall?.Invoke(__value16);
             }
-            else if (TextAnnotation is { } __value17)
+            else if (ProcessingResult is { } __value17)
             {
-                textAnnotation?.Invoke(__value17);
+                processingResult?.Invoke(__value17);
             }
-            else if (Text is { } __value18)
+            else if (TextAnnotation is { } __value18)
             {
-                text?.Invoke(__value18);
+                textAnnotation?.Invoke(__value18);
             }
-            else if (ThoughtSignature is { } __value19)
+            else if (Text is { } __value19)
             {
-                thoughtSignature?.Invoke(__value19);
+                text?.Invoke(__value19);
             }
-            else if (ThoughtSummary is { } __value20)
+            else if (ThoughtSignature is { } __value20)
             {
-                thoughtSummary?.Invoke(__value20);
+                thoughtSignature?.Invoke(__value20);
             }
-            else if (ToolSearchCall is { } __value21)
+            else if (ThoughtSummary is { } __value21)
             {
-                toolSearchCall?.Invoke(__value21);
+                thoughtSummary?.Invoke(__value21);
             }
-            else if (ToolSearchResult is { } __value22)
+            else if (ToolSearchCall is { } __value22)
             {
-                toolSearchResult?.Invoke(__value22);
+                toolSearchCall?.Invoke(__value22);
             }
-            else if (URLContextCall is { } __value23)
+            else if (ToolSearchResult is { } __value23)
             {
-                uRLContextCall?.Invoke(__value23);
+                toolSearchResult?.Invoke(__value23);
             }
-            else if (URLContextResult is { } __value24)
+            else if (URLContextCall is { } __value24)
             {
-                uRLContextResult?.Invoke(__value24);
+                uRLContextCall?.Invoke(__value24);
             }
-            else if (Video is { } __value25)
+            else if (URLContextResult is { } __value25)
             {
-                video?.Invoke(__value25);
+                uRLContextResult?.Invoke(__value25);
+            }
+            else if (Video is { } __value26)
+            {
+                video?.Invoke(__value26);
             }
         }
 
@@ -2029,6 +2104,7 @@ namespace Google.Gemini.NextGen
             global::System.Action<global::Google.Gemini.NextGen.GoogleMapsResultDelta>? googleMapsResult = null,
             global::System.Action<global::Google.Gemini.NextGen.GoogleSearchCallDelta>? googleSearchCall = null,
             global::System.Action<global::Google.Gemini.NextGen.GoogleSearchResultDelta>? googleSearchResult = null,
+            global::System.Action<global::Google.Gemini.NextGen.ImageAnnotationDelta>? imageAnnotation = null,
             global::System.Action<global::Google.Gemini.NextGen.ImageDelta>? image = null,
             global::System.Action<global::Google.Gemini.NextGen.McpServerToolCallDelta>? mcpServerToolCall = null,
             global::System.Action<global::Google.Gemini.NextGen.McpServerToolResultDelta>? mcpServerToolResult = null,
@@ -2098,61 +2174,65 @@ namespace Google.Gemini.NextGen
             {
                 googleSearchResult?.Invoke(__value11);
             }
-            else if (Image is { } __value12)
+            else if (ImageAnnotation is { } __value12)
             {
-                image?.Invoke(__value12);
+                imageAnnotation?.Invoke(__value12);
             }
-            else if (McpServerToolCall is { } __value13)
+            else if (Image is { } __value13)
             {
-                mcpServerToolCall?.Invoke(__value13);
+                image?.Invoke(__value13);
             }
-            else if (McpServerToolResult is { } __value14)
+            else if (McpServerToolCall is { } __value14)
             {
-                mcpServerToolResult?.Invoke(__value14);
+                mcpServerToolCall?.Invoke(__value14);
             }
-            else if (ProcessingCall is { } __value15)
+            else if (McpServerToolResult is { } __value15)
             {
-                processingCall?.Invoke(__value15);
+                mcpServerToolResult?.Invoke(__value15);
             }
-            else if (ProcessingResult is { } __value16)
+            else if (ProcessingCall is { } __value16)
             {
-                processingResult?.Invoke(__value16);
+                processingCall?.Invoke(__value16);
             }
-            else if (TextAnnotation is { } __value17)
+            else if (ProcessingResult is { } __value17)
             {
-                textAnnotation?.Invoke(__value17);
+                processingResult?.Invoke(__value17);
             }
-            else if (Text is { } __value18)
+            else if (TextAnnotation is { } __value18)
             {
-                text?.Invoke(__value18);
+                textAnnotation?.Invoke(__value18);
             }
-            else if (ThoughtSignature is { } __value19)
+            else if (Text is { } __value19)
             {
-                thoughtSignature?.Invoke(__value19);
+                text?.Invoke(__value19);
             }
-            else if (ThoughtSummary is { } __value20)
+            else if (ThoughtSignature is { } __value20)
             {
-                thoughtSummary?.Invoke(__value20);
+                thoughtSignature?.Invoke(__value20);
             }
-            else if (ToolSearchCall is { } __value21)
+            else if (ThoughtSummary is { } __value21)
             {
-                toolSearchCall?.Invoke(__value21);
+                thoughtSummary?.Invoke(__value21);
             }
-            else if (ToolSearchResult is { } __value22)
+            else if (ToolSearchCall is { } __value22)
             {
-                toolSearchResult?.Invoke(__value22);
+                toolSearchCall?.Invoke(__value22);
             }
-            else if (URLContextCall is { } __value23)
+            else if (ToolSearchResult is { } __value23)
             {
-                uRLContextCall?.Invoke(__value23);
+                toolSearchResult?.Invoke(__value23);
             }
-            else if (URLContextResult is { } __value24)
+            else if (URLContextCall is { } __value24)
             {
-                uRLContextResult?.Invoke(__value24);
+                uRLContextCall?.Invoke(__value24);
             }
-            else if (Video is { } __value25)
+            else if (URLContextResult is { } __value25)
             {
-                video?.Invoke(__value25);
+                uRLContextResult?.Invoke(__value25);
+            }
+            else if (Video is { } __value26)
+            {
+                video?.Invoke(__value26);
             }
         }
 
@@ -2187,6 +2267,8 @@ namespace Google.Gemini.NextGen
                 typeof(global::Google.Gemini.NextGen.GoogleSearchCallDelta),
                 GoogleSearchResult,
                 typeof(global::Google.Gemini.NextGen.GoogleSearchResultDelta),
+                ImageAnnotation,
+                typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta),
                 Image,
                 typeof(global::Google.Gemini.NextGen.ImageDelta),
                 McpServerToolCall,
@@ -2243,6 +2325,7 @@ namespace Google.Gemini.NextGen
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.GoogleMapsResultDelta?>.Default.Equals(GoogleMapsResult, other.GoogleMapsResult) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.GoogleSearchCallDelta?>.Default.Equals(GoogleSearchCall, other.GoogleSearchCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.GoogleSearchResultDelta?>.Default.Equals(GoogleSearchResult, other.GoogleSearchResult) &&
+                global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ImageAnnotationDelta?>.Default.Equals(ImageAnnotation, other.ImageAnnotation) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.ImageDelta?>.Default.Equals(Image, other.Image) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.McpServerToolCallDelta?>.Default.Equals(McpServerToolCall, other.McpServerToolCall) &&
                 global::System.Collections.Generic.EqualityComparer<global::Google.Gemini.NextGen.McpServerToolResultDelta?>.Default.Equals(McpServerToolResult, other.McpServerToolResult) &&

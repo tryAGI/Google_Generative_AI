@@ -9,7 +9,7 @@ namespace Google.Gemini.NextGen
     public sealed partial class StepDelta
     {
         /// <summary>
-        ///
+        /// Required. The 0-based index of the step to which this delta applies.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("index")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -52,7 +52,9 @@ namespace Google.Gemini.NextGen
         /// <summary>
         /// Initializes a new instance of the <see cref="StepDelta" /> class.
         /// </summary>
-        /// <param name="index"></param>
+        /// <param name="index">
+        /// Required. The 0-based index of the step to which this delta applies.
+        /// </param>
         /// <param name="delta"></param>
         /// <param name="eventType"></param>
         /// <param name="eventId">

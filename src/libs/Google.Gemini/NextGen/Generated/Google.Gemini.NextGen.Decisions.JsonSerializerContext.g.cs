@@ -71,7 +71,12 @@ namespace Google.Gemini.NextGen
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ReviewSnippet))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.GroundingToolCount))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.GroundingToolCountType), TypeInfoPropertyName = "GroundingToolCountType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageAnnotation), TypeInfoPropertyName = "ImageAnnotation2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageMetadata))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageUrlCitation))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.ImageAnnotation>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageContentMimeType), TypeInfoPropertyName = "ImageContentMimeType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageMetadataReferenceType), TypeInfoPropertyName = "ImageMetadataReferenceType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.MediaProcessing), TypeInfoPropertyName = "MediaProcessing2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.StaticMediaProcessing))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ModalityTokens))]
@@ -111,7 +116,9 @@ namespace Google.Gemini.NextGen
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.DocumentContentProcessing?), TypeInfoPropertyName = "NullableDocumentContentProcessing2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.DocumentContentMimeType?), TypeInfoPropertyName = "NullableDocumentContentMimeType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.GroundingToolCountType?), TypeInfoPropertyName = "NullableGroundingToolCountType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageAnnotation?), TypeInfoPropertyName = "NullableImageAnnotation2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageContentMimeType?), TypeInfoPropertyName = "NullableImageContentMimeType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.ImageMetadataReferenceType?), TypeInfoPropertyName = "NullableImageMetadataReferenceType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.MediaProcessing?), TypeInfoPropertyName = "NullableMediaProcessing2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.PageProcessingOptionsContentLayer?), TypeInfoPropertyName = "NullablePageProcessingOptionsContentLayer2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.PromptFeedbackBlockReason?), TypeInfoPropertyName = "NullablePromptFeedbackBlockReason2")]
@@ -126,6 +133,7 @@ namespace Google.Gemini.NextGen
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.DecisionInputContent?, global::System.Collections.Generic.List<global::Google.Gemini.NextGen.DecisionInputContent>, string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Google.Gemini.NextGen.DecisionInputContent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Google.Gemini.NextGen.ReviewSnippet>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Google.Gemini.NextGen.ImageAnnotation>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Google.Gemini.NextGen.PageProcessingOptionsContentLayer>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Google.Gemini.NextGen.SpreadsheetProcessingOptionsContentLayer>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Google.Gemini.NextGen.StaticMediaProcessingContentLayer>))]
@@ -185,6 +193,7 @@ namespace Google.Gemini.NextGen
             options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.DecisionInputContentJsonConverter());
             options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.DecisionInstructionContentJsonConverter());
             options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.DocumentMediaProcessingJsonConverter());
+            options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.ImageAnnotationJsonConverter());
             options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.MediaProcessingJsonConverter());
             options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.QuestionJsonConverter());
             options.Converters.Add(new global::Google.Gemini.NextGen.JsonConverters.OneOfJsonConverter<global::Google.Gemini.NextGen.AudioMediaProcessing?, global::Google.Gemini.NextGen.AudioContentProcessing?>());
@@ -243,6 +252,10 @@ namespace Google.Gemini.NextGen
                     || typeToConvert == typeof(global::Google.Gemini.NextGen.ImageContentMimeType)
 
                     || typeToConvert == typeof(global::Google.Gemini.NextGen.ImageContentMimeType?)
+
+                    || typeToConvert == typeof(global::Google.Gemini.NextGen.ImageMetadataReferenceType)
+
+                    || typeToConvert == typeof(global::Google.Gemini.NextGen.ImageMetadataReferenceType?)
 
                     || typeToConvert == typeof(global::Google.Gemini.NextGen.MediaResolution)
 
@@ -349,6 +362,16 @@ namespace Google.Gemini.NextGen
                 if (typeToConvert == typeof(global::Google.Gemini.NextGen.ImageContentMimeType?))
                 {
                     return new global::Google.Gemini.NextGen.JsonConverters.ImageContentMimeTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Google.Gemini.NextGen.ImageMetadataReferenceType))
+                {
+                    return new global::Google.Gemini.NextGen.JsonConverters.ImageMetadataReferenceTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Google.Gemini.NextGen.ImageMetadataReferenceType?))
+                {
+                    return new global::Google.Gemini.NextGen.JsonConverters.ImageMetadataReferenceTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Google.Gemini.NextGen.MediaResolution))

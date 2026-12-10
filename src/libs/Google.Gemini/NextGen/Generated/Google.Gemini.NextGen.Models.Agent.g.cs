@@ -61,6 +61,13 @@ namespace Google.Gemini.NextGen
         public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AgentTool>? Tools { get; set; }
 
         /// <summary>
+        /// Optional template version the agent is instantiated from<br/>
+        /// (e.g. "video-agent@v1" or "video-agent@latest").
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("template")]
+        public string? Template { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -90,6 +97,10 @@ namespace Google.Gemini.NextGen
         /// <param name="tools">
         /// The tools available to the agent.
         /// </param>
+        /// <param name="template">
+        /// Optional template version the agent is instantiated from<br/>
+        /// (e.g. "video-agent@v1" or "video-agent@latest").
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -100,7 +111,8 @@ namespace Google.Gemini.NextGen
             string? description,
             global::Google.Gemini.NextGen.AntigravityAgentConfig? agentConfig,
             global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? baseEnvironment,
-            global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AgentTool>? tools)
+            global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AgentTool>? tools,
+            string? template)
         {
             this.Id = id;
             this.BaseAgent = baseAgent;
@@ -109,6 +121,7 @@ namespace Google.Gemini.NextGen
             this.AgentConfig = agentConfig;
             this.BaseEnvironment = baseEnvironment;
             this.Tools = tools;
+            this.Template = template;
         }
 
         /// <summary>

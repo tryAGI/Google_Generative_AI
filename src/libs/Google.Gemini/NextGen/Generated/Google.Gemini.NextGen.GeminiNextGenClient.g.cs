@@ -59,6 +59,15 @@ namespace Google.Gemini.NextGen
         /// <summary>
         ///
         /// </summary>
+        public AgentsTemplatesClient AgentsTemplates => new AgentsTemplatesClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
+        ///
+        /// </summary>
         public CredentialsClient Credentials => new CredentialsClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
             ReadResponseAsString = ReadResponseAsString,

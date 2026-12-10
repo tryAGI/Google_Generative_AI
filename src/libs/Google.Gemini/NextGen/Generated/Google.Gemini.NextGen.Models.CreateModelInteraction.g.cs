@@ -25,6 +25,15 @@ namespace Google.Gemini.NextGen
         public global::Google.Gemini.NextGen.GenerationConfig? GenerationConfig { get; set; }
 
         /// <summary>
+        /// Input only. Request-level prefix caching controls for this turn. When omitted, the<br/>
+        /// project or platform default applies. Not stored or inherited across<br/>
+        /// `previous_interaction_id` turns.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cache_control")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.NextGen.JsonConverters.OneOfJsonConverter<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.CreateModelInteractionCacheControl?>))]
+        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.CreateModelInteractionCacheControl?>? CacheControl { get; set; }
+
+        /// <summary>
         /// Required. Output only. A unique identifier for the interaction completion.<br/>
         /// Included only in responses
         /// </summary>
@@ -193,6 +202,11 @@ namespace Google.Gemini.NextGen
         /// <param name="generationConfig">
         /// Configuration parameters for model interactions.
         /// </param>
+        /// <param name="cacheControl">
+        /// Input only. Request-level prefix caching controls for this turn. When omitted, the<br/>
+        /// project or platform default applies. Not stored or inherited across<br/>
+        /// `previous_interaction_id` turns.
+        /// </param>
         /// <param name="id">
         /// Required. Output only. A unique identifier for the interaction completion.<br/>
         /// Included only in responses
@@ -275,6 +289,7 @@ namespace Google.Gemini.NextGen
         public CreateModelInteraction(
             global::Google.Gemini.NextGen.Model model,
             global::Google.Gemini.NextGen.GenerationConfig? generationConfig,
+            global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.CreateModelInteractionCacheControl?>? cacheControl,
             string? id,
             global::Google.Gemini.NextGen.CreateModelInteractionStatus? status,
             string? created,
@@ -297,6 +312,7 @@ namespace Google.Gemini.NextGen
         {
             this.Model = model;
             this.GenerationConfig = generationConfig;
+            this.CacheControl = cacheControl;
             this.Id = id;
             this.Status = status;
             this.Created = created;

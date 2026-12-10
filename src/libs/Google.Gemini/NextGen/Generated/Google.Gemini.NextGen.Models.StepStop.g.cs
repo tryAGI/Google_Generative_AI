@@ -9,7 +9,7 @@ namespace Google.Gemini.NextGen
     public sealed partial class StepStop
     {
         /// <summary>
-        ///
+        /// Required. The 0-based index of the step that stopped.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("index")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -50,7 +50,9 @@ namespace Google.Gemini.NextGen
         /// <summary>
         /// Initializes a new instance of the <see cref="StepStop" /> class.
         /// </summary>
-        /// <param name="index"></param>
+        /// <param name="index">
+        /// Required. The 0-based index of the step that stopped.
+        /// </param>
         /// <param name="eventType"></param>
         /// <param name="usage">
         /// Statistics on the interaction request's token usage.
