@@ -44,6 +44,13 @@ namespace Google.Gemini.NextGen
         public global::Google.Gemini.NextGen.ImageResponseFormatImageSize? ImageSize { get; set; }
 
         /// <summary>
+        /// Background transparency mode for the image output.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("background")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.NextGen.JsonConverters.ImageResponseFormatBackgroundJsonConverter))]
+        public global::Google.Gemini.NextGen.ImageResponseFormatBackground? Background { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -65,6 +72,9 @@ namespace Google.Gemini.NextGen
         /// <param name="imageSize">
         /// The size of the image output.
         /// </param>
+        /// <param name="background">
+        /// Background transparency mode for the image output.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -73,13 +83,15 @@ namespace Google.Gemini.NextGen
             global::Google.Gemini.NextGen.ImageResponseFormatMimeType? mimeType,
             global::Google.Gemini.NextGen.ImageResponseFormatDelivery? delivery,
             global::Google.Gemini.NextGen.ImageResponseFormatAspectRatio? aspectRatio,
-            global::Google.Gemini.NextGen.ImageResponseFormatImageSize? imageSize)
+            global::Google.Gemini.NextGen.ImageResponseFormatImageSize? imageSize,
+            global::Google.Gemini.NextGen.ImageResponseFormatBackground? background)
         {
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
             this.MimeType = mimeType;
             this.Delivery = delivery;
             this.AspectRatio = aspectRatio;
             this.ImageSize = imageSize;
+            this.Background = background;
         }
 
         /// <summary>

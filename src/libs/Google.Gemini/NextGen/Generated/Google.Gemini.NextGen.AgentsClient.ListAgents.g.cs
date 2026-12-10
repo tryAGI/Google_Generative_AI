@@ -29,13 +29,15 @@ namespace Google.Gemini.NextGen
             global::System.Net.Http.HttpClient httpClient,
             ref int? pageSize,
             ref string? pageToken,
-            ref string parent);
+            ref string parent,
+            ref string? template);
         partial void PrepareListAgentsRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             int? pageSize,
             string? pageToken,
-            string parent);
+            string parent,
+            string? template);
         partial void ProcessListAgentsResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -51,6 +53,7 @@ namespace Google.Gemini.NextGen
         /// <param name="pageSize"></param>
         /// <param name="pageToken"></param>
         /// <param name="parent"></param>
+        /// <param name="template"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
@@ -62,6 +65,7 @@ namespace Google.Gemini.NextGen
             string parent,
             int? pageSize = default,
             string? pageToken = default,
+            string? template = default,
             global::Google.Gemini.NextGen.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -69,6 +73,7 @@ namespace Google.Gemini.NextGen
                 parent: parent,
                 pageSize: pageSize,
                 pageToken: pageToken,
+                template: template,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -81,6 +86,7 @@ namespace Google.Gemini.NextGen
         /// <param name="pageSize"></param>
         /// <param name="pageToken"></param>
         /// <param name="parent"></param>
+        /// <param name="template"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
@@ -92,6 +98,7 @@ namespace Google.Gemini.NextGen
             string parent,
             int? pageSize = default,
             string? pageToken = default,
+            string? template = default,
             global::Google.Gemini.NextGen.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -101,7 +108,8 @@ namespace Google.Gemini.NextGen
                 httpClient: HttpClient,
                 pageSize: ref pageSize,
                 pageToken: ref pageToken,
-                parent: ref parent);
+                parent: ref parent,
+                template: ref template);
 
 
             var __authorizations = global::Google.Gemini.NextGen.EndPointSecurityResolver.ResolveAuthorizations(
@@ -133,6 +141,7 @@ namespace Google.Gemini.NextGen
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddOptionalParameter("page_token", pageToken)
                                 .AddRequiredParameter("parent", parent)
+                                .AddOptionalParameter("template", template)
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Google.Gemini.NextGen.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -176,7 +185,8 @@ namespace Google.Gemini.NextGen
                     httpRequestMessage: __httpRequest,
                     pageSize: pageSize,
                     pageToken: pageToken,
-                    parent: parent);
+                    parent: parent,
+                    template: template);
 
                 return __httpRequest;
             }

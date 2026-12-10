@@ -53,6 +53,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             if (__jsonProps.Contains("type")) __score2++;
             var __score3 = 0;
             if (__jsonProps.Contains("end_index")) __score3++;
+            if (__jsonProps.Contains("image_url")) __score3++;
             if (__jsonProps.Contains("start_index")) __score3++;
             if (__jsonProps.Contains("title")) __score3++;
             if (__jsonProps.Contains("type")) __score3++;

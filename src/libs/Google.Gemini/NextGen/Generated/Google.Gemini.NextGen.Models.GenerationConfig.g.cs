@@ -44,6 +44,13 @@ namespace Google.Gemini.NextGen
         public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.ToolChoiceConfig, global::Google.Gemini.NextGen.GenerationConfigToolChoice?>? ToolChoice { get; set; }
 
         /// <summary>
+        /// When true, the arguments of a single function call stream out in multiple<br/>
+        /// `arguments_delta` pieces. Independent of the tool choice mode.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("stream_function_call_arguments")]
+        public bool? StreamFunctionCallArguments { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("thinking_level")]
@@ -107,6 +114,10 @@ namespace Google.Gemini.NextGen
         /// <param name="toolChoice">
         /// The tool choice configuration.
         /// </param>
+        /// <param name="streamFunctionCallArguments">
+        /// When true, the arguments of a single function call stream out in multiple<br/>
+        /// `arguments_delta` pieces. Independent of the tool choice mode.
+        /// </param>
         /// <param name="thinkingLevel"></param>
         /// <param name="thinkingSummaries"></param>
         /// <param name="maxOutputTokens">
@@ -128,6 +139,7 @@ namespace Google.Gemini.NextGen
             int? seed,
             global::System.Collections.Generic.IList<string>? stopSequences,
             global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.ToolChoiceConfig, global::Google.Gemini.NextGen.GenerationConfigToolChoice?>? toolChoice,
+            bool? streamFunctionCallArguments,
             global::Google.Gemini.NextGen.ThinkingLevel? thinkingLevel,
             global::Google.Gemini.NextGen.ThinkingSummaries? thinkingSummaries,
             int? maxOutputTokens,
@@ -138,6 +150,7 @@ namespace Google.Gemini.NextGen
             this.Seed = seed;
             this.StopSequences = stopSequences;
             this.ToolChoice = toolChoice;
+            this.StreamFunctionCallArguments = streamFunctionCallArguments;
             this.ThinkingLevel = thinkingLevel;
             this.ThinkingSummaries = thinkingSummaries;
             this.MaxOutputTokens = maxOutputTokens;

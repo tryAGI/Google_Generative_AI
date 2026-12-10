@@ -28,6 +28,12 @@ namespace Google.Gemini.NextGen
         public string? Title { get; set; }
 
         /// <summary>
+        /// The URL of the image from the source used for grounding.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_url")]
+        public string? ImageUrl { get; set; }
+
+        /// <summary>
         /// Start of segment of the response that is attributed to this source.<br/>
         /// Index indicates the start of the segment, measured in bytes.
         /// </summary>
@@ -56,6 +62,9 @@ namespace Google.Gemini.NextGen
         /// <param name="title">
         /// The title of the URL.
         /// </param>
+        /// <param name="imageUrl">
+        /// The URL of the image from the source used for grounding.
+        /// </param>
         /// <param name="startIndex">
         /// Start of segment of the response that is attributed to this source.<br/>
         /// Index indicates the start of the segment, measured in bytes.
@@ -70,12 +79,14 @@ namespace Google.Gemini.NextGen
             object type,
             string? url,
             string? title,
+            string? imageUrl,
             int? startIndex,
             int? endIndex)
         {
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
             this.Url = url;
             this.Title = title;
+            this.ImageUrl = imageUrl;
             this.StartIndex = startIndex;
             this.EndIndex = endIndex;
         }

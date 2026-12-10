@@ -24,6 +24,10 @@ namespace Google.Gemini.NextGen
         ///
         /// </summary>
         x512,
+        /// <summary>
+        ///
+        /// </summary>
+        x8k,
     }
 
     /// <summary>
@@ -42,6 +46,7 @@ namespace Google.Gemini.NextGen
                 ImageResponseFormatImageSize.x2k => "2K",
                 ImageResponseFormatImageSize.x4k => "4K",
                 ImageResponseFormatImageSize.x512 => "512",
+                ImageResponseFormatImageSize.x8k => "8K",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -56,6 +61,7 @@ namespace Google.Gemini.NextGen
                 "2K" => ImageResponseFormatImageSize.x2k,
                 "4K" => ImageResponseFormatImageSize.x4k,
                 "512" => ImageResponseFormatImageSize.x512,
+                "8K" => ImageResponseFormatImageSize.x8k,
                 _ => null,
             };
         }

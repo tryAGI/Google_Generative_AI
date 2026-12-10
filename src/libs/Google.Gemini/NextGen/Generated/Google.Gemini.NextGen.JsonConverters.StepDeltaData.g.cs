@@ -93,64 +93,67 @@ namespace Google.Gemini.NextGen.JsonConverters
             if (__jsonProps.Contains("signature")) __score11++;
             if (__jsonProps.Contains("type")) __score11++;
             var __score12 = 0;
-            if (__jsonProps.Contains("data")) __score12++;
-            if (__jsonProps.Contains("mime_type")) __score12++;
-            if (__jsonProps.Contains("resolution")) __score12++;
+            if (__jsonProps.Contains("annotations")) __score12++;
             if (__jsonProps.Contains("type")) __score12++;
-            if (__jsonProps.Contains("uri")) __score12++;
             var __score13 = 0;
-            if (__jsonProps.Contains("arguments")) __score13++;
-            if (__jsonProps.Contains("name")) __score13++;
-            if (__jsonProps.Contains("server_name")) __score13++;
+            if (__jsonProps.Contains("data")) __score13++;
+            if (__jsonProps.Contains("mime_type")) __score13++;
+            if (__jsonProps.Contains("resolution")) __score13++;
             if (__jsonProps.Contains("type")) __score13++;
+            if (__jsonProps.Contains("uri")) __score13++;
             var __score14 = 0;
+            if (__jsonProps.Contains("arguments")) __score14++;
             if (__jsonProps.Contains("name")) __score14++;
-            if (__jsonProps.Contains("result")) __score14++;
             if (__jsonProps.Contains("server_name")) __score14++;
             if (__jsonProps.Contains("type")) __score14++;
             var __score15 = 0;
-            if (__jsonProps.Contains("signature")) __score15++;
+            if (__jsonProps.Contains("name")) __score15++;
+            if (__jsonProps.Contains("result")) __score15++;
+            if (__jsonProps.Contains("server_name")) __score15++;
             if (__jsonProps.Contains("type")) __score15++;
             var __score16 = 0;
             if (__jsonProps.Contains("signature")) __score16++;
             if (__jsonProps.Contains("type")) __score16++;
             var __score17 = 0;
-            if (__jsonProps.Contains("annotations")) __score17++;
+            if (__jsonProps.Contains("signature")) __score17++;
             if (__jsonProps.Contains("type")) __score17++;
             var __score18 = 0;
-            if (__jsonProps.Contains("text")) __score18++;
+            if (__jsonProps.Contains("annotations")) __score18++;
             if (__jsonProps.Contains("type")) __score18++;
             var __score19 = 0;
-            if (__jsonProps.Contains("signature")) __score19++;
+            if (__jsonProps.Contains("text")) __score19++;
             if (__jsonProps.Contains("type")) __score19++;
             var __score20 = 0;
-            if (__jsonProps.Contains("content")) __score20++;
+            if (__jsonProps.Contains("signature")) __score20++;
             if (__jsonProps.Contains("type")) __score20++;
             var __score21 = 0;
-            if (__jsonProps.Contains("arguments")) __score21++;
-            if (__jsonProps.Contains("arguments.function_names")) __score21++;
-            if (__jsonProps.Contains("signature")) __score21++;
+            if (__jsonProps.Contains("content")) __score21++;
             if (__jsonProps.Contains("type")) __score21++;
             var __score22 = 0;
-            if (__jsonProps.Contains("result")) __score22++;
+            if (__jsonProps.Contains("arguments")) __score22++;
+            if (__jsonProps.Contains("arguments.function_names")) __score22++;
             if (__jsonProps.Contains("signature")) __score22++;
             if (__jsonProps.Contains("type")) __score22++;
             var __score23 = 0;
-            if (__jsonProps.Contains("arguments")) __score23++;
-            if (__jsonProps.Contains("arguments.urls")) __score23++;
+            if (__jsonProps.Contains("result")) __score23++;
             if (__jsonProps.Contains("signature")) __score23++;
             if (__jsonProps.Contains("type")) __score23++;
             var __score24 = 0;
-            if (__jsonProps.Contains("is_error")) __score24++;
-            if (__jsonProps.Contains("result")) __score24++;
+            if (__jsonProps.Contains("arguments")) __score24++;
+            if (__jsonProps.Contains("arguments.urls")) __score24++;
             if (__jsonProps.Contains("signature")) __score24++;
             if (__jsonProps.Contains("type")) __score24++;
             var __score25 = 0;
-            if (__jsonProps.Contains("data")) __score25++;
-            if (__jsonProps.Contains("mime_type")) __score25++;
-            if (__jsonProps.Contains("resolution")) __score25++;
+            if (__jsonProps.Contains("is_error")) __score25++;
+            if (__jsonProps.Contains("result")) __score25++;
+            if (__jsonProps.Contains("signature")) __score25++;
             if (__jsonProps.Contains("type")) __score25++;
-            if (__jsonProps.Contains("uri")) __score25++;
+            var __score26 = 0;
+            if (__jsonProps.Contains("data")) __score26++;
+            if (__jsonProps.Contains("mime_type")) __score26++;
+            if (__jsonProps.Contains("resolution")) __score26++;
+            if (__jsonProps.Contains("type")) __score26++;
+            if (__jsonProps.Contains("uri")) __score26++;
             var __bestScore = 0;
             var __bestIndex = -1;
             if (__score0 > __bestScore) { __bestScore = __score0; __bestIndex = 0; }
@@ -179,6 +182,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             if (__score23 > __bestScore) { __bestScore = __score23; __bestIndex = 23; }
             if (__score24 > __bestScore) { __bestScore = __score24; __bestIndex = 24; }
             if (__score25 > __bestScore) { __bestScore = __score25; __bestIndex = 25; }
+            if (__score26 > __bestScore) { __bestScore = __score26; __bestIndex = 26; }
 
             global::Google.Gemini.NextGen.ArgumentsDelta? arguments = default;
             global::Google.Gemini.NextGen.AudioDelta? audio = default;
@@ -192,6 +196,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             global::Google.Gemini.NextGen.GoogleMapsResultDelta? googleMapsResult = default;
             global::Google.Gemini.NextGen.GoogleSearchCallDelta? googleSearchCall = default;
             global::Google.Gemini.NextGen.GoogleSearchResultDelta? googleSearchResult = default;
+            global::Google.Gemini.NextGen.ImageAnnotationDelta? imageAnnotation = default;
             global::Google.Gemini.NextGen.ImageDelta? image = default;
             global::Google.Gemini.NextGen.McpServerToolCallDelta? mcpServerToolCall = default;
             global::Google.Gemini.NextGen.McpServerToolResultDelta? mcpServerToolResult = default;
@@ -440,6 +445,25 @@ namespace Google.Gemini.NextGen.JsonConverters
                 {
                     try
                     {
+                        var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Google.Gemini.NextGen.ImageAnnotationDelta> ??
+                                       throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta).Name}");
+                        imageAnnotation = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                    }
+                    catch (global::System.Text.Json.JsonException)
+                    {
+                    }
+                    catch (global::System.InvalidOperationException)
+                    {
+                    }
+                    catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                    {
+                        // Legacy enum converters signal an incompatible JSON token with this exception.
+                    }
+                }
+                else if (__bestIndex == 13)
+                {
+                    try
+                    {
                         var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Google.Gemini.NextGen.ImageDelta), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Google.Gemini.NextGen.ImageDelta> ??
                                        throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Google.Gemini.NextGen.ImageDelta).Name}");
                         image = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
@@ -455,7 +479,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 13)
+                else if (__bestIndex == 14)
                 {
                     try
                     {
@@ -474,7 +498,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 14)
+                else if (__bestIndex == 15)
                 {
                     try
                     {
@@ -493,7 +517,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 15)
+                else if (__bestIndex == 16)
                 {
                     try
                     {
@@ -512,7 +536,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 16)
+                else if (__bestIndex == 17)
                 {
                     try
                     {
@@ -531,7 +555,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 17)
+                else if (__bestIndex == 18)
                 {
                     try
                     {
@@ -550,7 +574,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 18)
+                else if (__bestIndex == 19)
                 {
                     try
                     {
@@ -569,7 +593,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 19)
+                else if (__bestIndex == 20)
                 {
                     try
                     {
@@ -588,7 +612,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 20)
+                else if (__bestIndex == 21)
                 {
                     try
                     {
@@ -607,7 +631,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 21)
+                else if (__bestIndex == 22)
                 {
                     try
                     {
@@ -626,7 +650,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 22)
+                else if (__bestIndex == 23)
                 {
                     try
                     {
@@ -645,7 +669,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 23)
+                else if (__bestIndex == 24)
                 {
                     try
                     {
@@ -664,7 +688,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 24)
+                else if (__bestIndex == 25)
                 {
                     try
                     {
@@ -683,7 +707,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                         // Legacy enum converters signal an incompatible JSON token with this exception.
                     }
                 }
-                else if (__bestIndex == 25)
+                else if (__bestIndex == 26)
                 {
                     try
                     {
@@ -704,7 +728,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -725,7 +749,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -746,7 +770,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -767,7 +791,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -788,7 +812,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -809,7 +833,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -830,7 +854,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -851,7 +875,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -872,7 +896,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -893,7 +917,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -914,7 +938,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -935,7 +959,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -956,7 +980,28 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            {
+                try
+                {
+
+                    var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Google.Gemini.NextGen.ImageAnnotationDelta> ??
+                                   throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta).Name}");
+                    imageAnnotation = global::System.Text.Json.JsonSerializer.Deserialize(__rawJson, typeInfo);
+                }
+                catch (global::System.Text.Json.JsonException)
+                {
+                }
+                catch (global::System.InvalidOperationException)
+                {
+                }
+                catch (global::System.ArgumentOutOfRangeException __enumTokenException) when (__enumTokenException.ParamName == "reader")
+                {
+                    // Legacy enum converters signal an incompatible JSON token with this exception.
+                }
+            }
+
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -977,7 +1022,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -998,7 +1043,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1019,7 +1064,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1040,7 +1085,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1061,7 +1106,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1082,7 +1127,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1103,7 +1148,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1124,7 +1169,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1145,7 +1190,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1166,7 +1211,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1187,7 +1232,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1208,7 +1253,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1229,7 +1274,7 @@ namespace Google.Gemini.NextGen.JsonConverters
                 }
             }
 
-            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
+            if (arguments == null && audio == null && codeExecutionCall == null && codeExecutionResult == null && document == null && fileSearchCall == null && fileSearchResult == null && functionResult == null && googleMapsCall == null && googleMapsResult == null && googleSearchCall == null && googleSearchResult == null && imageAnnotation == null && image == null && mcpServerToolCall == null && mcpServerToolResult == null && processingCall == null && processingResult == null && textAnnotation == null && text == null && thoughtSignature == null && thoughtSummary == null && toolSearchCall == null && toolSearchResult == null && uRLContextCall == null && uRLContextResult == null && video == null)
             {
                 try
                 {
@@ -1274,6 +1319,8 @@ namespace Google.Gemini.NextGen.JsonConverters
                 googleSearchCall,
 
                 googleSearchResult,
+
+                imageAnnotation,
 
                 image,
 
@@ -1387,6 +1434,12 @@ namespace Google.Gemini.NextGen.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Google.Gemini.NextGen.GoogleSearchResultDelta), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Google.Gemini.NextGen.GoogleSearchResultDelta?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Google.Gemini.NextGen.GoogleSearchResultDelta).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGoogleSearchResult(), typeInfo);
+            }
+            else if (value.IsImageAnnotation)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Google.Gemini.NextGen.ImageAnnotationDelta?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Google.Gemini.NextGen.ImageAnnotationDelta).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickImageAnnotation(), typeInfo);
             }
             else if (value.IsImage)
             {

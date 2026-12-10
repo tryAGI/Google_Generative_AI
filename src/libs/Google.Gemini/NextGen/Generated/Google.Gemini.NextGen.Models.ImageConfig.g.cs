@@ -28,6 +28,15 @@ namespace Google.Gemini.NextGen
         public string? ImageSize { get; set; }
 
         /// <summary>
+        /// Optional image task. If not specified, the model decides what to do from<br/>
+        /// the input prompt and images.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("task")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.NextGen.JsonConverters.ImageConfigTaskJsonConverter))]
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public global::Google.Gemini.NextGen.ImageConfigTask? Task { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -46,15 +55,21 @@ namespace Google.Gemini.NextGen
         /// Specifies the size of generated images. Supported values are `1K`, `2K`,<br/>
         /// `4K`. If not specified, the model will use default value `1K`.
         /// </param>
+        /// <param name="task">
+        /// Optional image task. If not specified, the model decides what to do from<br/>
+        /// the input prompt and images.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ImageConfig(
             string? aspectRatio,
-            string? imageSize)
+            string? imageSize,
+            global::Google.Gemini.NextGen.ImageConfigTask? task)
         {
             this.AspectRatio = aspectRatio;
             this.ImageSize = imageSize;
+            this.Task = task;
         }
 
         /// <summary>

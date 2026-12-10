@@ -53,6 +53,11 @@ namespace Google.Gemini.NextGen
         /// <summary>
         ///
         /// </summary>
+        public AgentsTemplatesClient AgentsTemplates { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public CredentialsClient Credentials { get; }
 
         /// <summary>

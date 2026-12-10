@@ -68,6 +68,15 @@ namespace Google.Gemini.NextGen
         public global::Google.Gemini.NextGen.GenerationConfig? GenerationConfig { get; set; }
 
         /// <summary>
+        /// Input only. Request-level prefix caching controls for this turn. When omitted, the<br/>
+        /// project or platform default applies. Not stored or inherited across<br/>
+        /// `previous_interaction_id` turns.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cache_control")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.NextGen.JsonConverters.OneOfJsonConverter<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.InteractionCacheControl?>))]
+        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.InteractionCacheControl?>? CacheControl { get; set; }
+
+        /// <summary>
         /// System instruction for the interaction.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("system_instruction")]
@@ -238,6 +247,11 @@ namespace Google.Gemini.NextGen
         /// <param name="generationConfig">
         /// Configuration parameters for model interactions.
         /// </param>
+        /// <param name="cacheControl">
+        /// Input only. Request-level prefix caching controls for this turn. When omitted, the<br/>
+        /// project or platform default applies. Not stored or inherited across<br/>
+        /// `previous_interaction_id` turns.
+        /// </param>
         /// <param name="systemInstruction">
         /// System instruction for the interaction.
         /// </param>
@@ -340,6 +354,7 @@ namespace Google.Gemini.NextGen
         public Interaction(
             global::Google.Gemini.NextGen.Model? model,
             global::Google.Gemini.NextGen.GenerationConfig? generationConfig,
+            global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.InteractionCacheControl?>? cacheControl,
             string? systemInstruction,
             global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.Tool>? tools,
             global::Google.Gemini.NextGen.InteractionsInput? input,
@@ -373,6 +388,7 @@ namespace Google.Gemini.NextGen
             this.Steps = steps;
             this.Model = model;
             this.GenerationConfig = generationConfig;
+            this.CacheControl = cacheControl;
             this.SystemInstruction = systemInstruction;
             this.Tools = tools;
             this.Input = input;

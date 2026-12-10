@@ -35,6 +35,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             if (__jsonProps.Contains("type")) __score0++;
             var __score1 = 0;
             if (__jsonProps.Contains("aspect_ratio")) __score1++;
+            if (__jsonProps.Contains("background")) __score1++;
             if (__jsonProps.Contains("delivery")) __score1++;
             if (__jsonProps.Contains("image_size")) __score1++;
             if (__jsonProps.Contains("mime_type")) __score1++;

@@ -35,6 +35,12 @@ namespace Google.Gemini.NextGen
         public global::Google.Gemini.NextGen.MediaResolution? Resolution { get; set; }
 
         /// <summary>
+        /// Metadata and annotations for this image.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("annotations")]
+        public global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.ImageAnnotation>? Annotations { get; set; }
+
+        /// <summary>
         /// The mime type of the image.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mime_type")]
@@ -58,6 +64,9 @@ namespace Google.Gemini.NextGen
         /// The URI of the image.
         /// </param>
         /// <param name="resolution"></param>
+        /// <param name="annotations">
+        /// Metadata and annotations for this image.
+        /// </param>
         /// <param name="mimeType">
         /// The mime type of the image.
         /// </param>
@@ -69,12 +78,14 @@ namespace Google.Gemini.NextGen
             byte[]? data,
             string? uri,
             global::Google.Gemini.NextGen.MediaResolution? resolution,
+            global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.ImageAnnotation>? annotations,
             global::Google.Gemini.NextGen.ImageContentMimeType? mimeType)
         {
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
             this.Data = data;
             this.Uri = uri;
             this.Resolution = resolution;
+            this.Annotations = annotations;
             this.MimeType = mimeType;
         }
 
