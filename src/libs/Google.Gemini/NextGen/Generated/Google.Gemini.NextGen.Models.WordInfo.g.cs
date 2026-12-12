@@ -44,6 +44,15 @@ namespace Google.Gemini.NextGen
         public string? Speaker { get; set; }
 
         /// <summary>
+        /// Optional. Represents the<br/>
+        /// [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language<br/>
+        /// code of the detected language for this word or segment (e.g. "en", "es").<br/>
+        /// Populated automatically in `verbatim` transcription mode.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("language_code")]
+        public string? LanguageCode { get; set; }
+
+        /// <summary>
         /// Start of segment of the response that is attributed to this source.<br/>
         /// Index indicates the start of the segment, measured in bytes.
         /// </summary>
@@ -81,6 +90,12 @@ namespace Google.Gemini.NextGen
         /// Optional. Speaker label for this word (e.g. "spk_1", "spk_2").<br/>
         /// Present when diarization_mode is set in TranscriptionConfig.
         /// </param>
+        /// <param name="languageCode">
+        /// Optional. Represents the<br/>
+        /// [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language<br/>
+        /// code of the detected language for this word or segment (e.g. "en", "es").<br/>
+        /// Populated automatically in `verbatim` transcription mode.
+        /// </param>
         /// <param name="startIndex">
         /// Start of segment of the response that is attributed to this source.<br/>
         /// Index indicates the start of the segment, measured in bytes.
@@ -97,6 +112,7 @@ namespace Google.Gemini.NextGen
             string? startOffset,
             string? endOffset,
             string? speaker,
+            string? languageCode,
             int? startIndex,
             int? endIndex)
         {
@@ -105,6 +121,7 @@ namespace Google.Gemini.NextGen
             this.StartOffset = startOffset;
             this.EndOffset = endOffset;
             this.Speaker = speaker;
+            this.LanguageCode = languageCode;
             this.StartIndex = startIndex;
             this.EndIndex = endIndex;
         }

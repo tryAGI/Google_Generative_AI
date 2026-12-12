@@ -61,6 +61,7 @@ namespace Google.Gemini.NextGen.JsonConverters
             var __score4 = 0;
             if (__jsonProps.Contains("end_index")) __score4++;
             if (__jsonProps.Contains("end_offset")) __score4++;
+            if (__jsonProps.Contains("language_code")) __score4++;
             if (__jsonProps.Contains("speaker")) __score4++;
             if (__jsonProps.Contains("start_index")) __score4++;
             if (__jsonProps.Contains("start_offset")) __score4++;

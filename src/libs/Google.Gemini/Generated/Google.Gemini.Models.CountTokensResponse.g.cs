@@ -9,16 +9,16 @@ namespace Google.Gemini
     public sealed partial class CountTokensResponse
     {
         /// <summary>
-        /// The number of tokens that the `Model` tokenizes the `prompt` into. Always non-negative.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("totalTokens")]
-        public int? TotalTokens { get; set; }
-
-        /// <summary>
         /// Number of tokens in the cached part of the prompt (the cached content).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cachedContentTokenCount")]
         public int? CachedContentTokenCount { get; set; }
+
+        /// <summary>
+        /// The number of tokens that the `Model` tokenizes the `prompt` into. Always non-negative.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("totalTokens")]
+        public int? TotalTokens { get; set; }
 
         /// <summary>
         /// Output only. List of modalities that were processed in the cached content.<br/>
@@ -43,11 +43,11 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="CountTokensResponse" /> class.
         /// </summary>
-        /// <param name="totalTokens">
-        /// The number of tokens that the `Model` tokenizes the `prompt` into. Always non-negative.
-        /// </param>
         /// <param name="cachedContentTokenCount">
         /// Number of tokens in the cached part of the prompt (the cached content).
+        /// </param>
+        /// <param name="totalTokens">
+        /// The number of tokens that the `Model` tokenizes the `prompt` into. Always non-negative.
         /// </param>
         /// <param name="cacheTokensDetails">
         /// Output only. List of modalities that were processed in the cached content.<br/>
@@ -61,13 +61,13 @@ namespace Google.Gemini
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public CountTokensResponse(
-            int? totalTokens,
             int? cachedContentTokenCount,
+            int? totalTokens,
             global::System.Collections.Generic.IList<global::Google.Gemini.ModalityTokenCount>? cacheTokensDetails,
             global::System.Collections.Generic.IList<global::Google.Gemini.ModalityTokenCount>? promptTokensDetails)
         {
-            this.TotalTokens = totalTokens;
             this.CachedContentTokenCount = cachedContentTokenCount;
+            this.TotalTokens = totalTokens;
             this.CacheTokensDetails = cacheTokensDetails;
             this.PromptTokensDetails = promptTokensDetails;
         }
