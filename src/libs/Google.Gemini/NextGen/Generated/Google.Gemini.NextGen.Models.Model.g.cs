@@ -157,6 +157,11 @@ namespace Google.Gemini.NextGen
         public static Model GeminiNanoBanana21 { get; } = new("gemini-nano-banana-2.1");
 
         /// <summary>
+        /// Gemini Nano Banana 3.
+        /// </summary>
+        public static Model GeminiNanoBanana3 { get; } = new("gemini-nano-banana-3");
+
+        /// <summary>
         /// Our high-performance multimodal model designed for fast, conversational video generation, editing, and cinematic control.
         /// </summary>
         public static Model GeminiOmni11Flash { get; } = new("gemini-omni-1.1-flash");
@@ -185,6 +190,11 @@ namespace Google.Gemini.NextGen
         /// Gemini Robotics Embodied Reasoning 2 Preview
         /// </summary>
         public static Model GeminiRoboticsEr2Preview { get; } = new("gemini-robotics-er-2-preview");
+
+        /// <summary>
+        /// Gemini Transcribe 1 - Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart transcription.
+        /// </summary>
+        public static Model GeminiTranscribe1 { get; } = new("gemini-transcribe-1");
 
         /// <summary>
         /// Gemma 4 26B A4B IT
@@ -251,12 +261,14 @@ namespace Google.Gemini.NextGen
                 "gemini-flash-latest" => GeminiFlashLatest,
                 "gemini-flash-lite-latest" => GeminiFlashLiteLatest,
                 "gemini-nano-banana-2.1" => GeminiNanoBanana21,
+                "gemini-nano-banana-3" => GeminiNanoBanana3,
                 "gemini-omni-1.1-flash" => GeminiOmni11Flash,
                 "gemini-omni-1.2-flash" => GeminiOmni12Flash,
                 "gemini-omni-flash-preview" => GeminiOmniFlashPreview,
                 "gemini-pro-latest" => GeminiProLatest,
                 "gemini-robotics-er-1.6-preview" => GeminiRoboticsEr16Preview,
                 "gemini-robotics-er-2-preview" => GeminiRoboticsEr2Preview,
+                "gemini-transcribe-1" => GeminiTranscribe1,
                 "gemma-4-26b-a4b-it" => Gemma426bA4bIt,
                 "gemma-4-31b-it" => Gemma431bIt,
                 "lyria-3-clip-preview" => Lyria3ClipPreview,
@@ -299,12 +311,14 @@ namespace Google.Gemini.NextGen
             "gemini-flash-latest" => true,
             "gemini-flash-lite-latest" => true,
             "gemini-nano-banana-2.1" => true,
+            "gemini-nano-banana-3" => true,
             "gemini-omni-1.1-flash" => true,
             "gemini-omni-1.2-flash" => true,
             "gemini-omni-flash-preview" => true,
             "gemini-pro-latest" => true,
             "gemini-robotics-er-1.6-preview" => true,
             "gemini-robotics-er-2-preview" => true,
+            "gemini-transcribe-1" => true,
             "gemma-4-26b-a4b-it" => true,
             "gemma-4-31b-it" => true,
             "lyria-3-clip-preview" => true,

@@ -512,6 +512,11 @@ namespace Google.Gemini.NextGen
         /// <param name="baseEnvironment">
         /// The environment configuration for the agent.
         /// </param>
+        /// <param name="environment">
+        /// Input only. The environment to provision for the agent (replaces<br/>
+        /// `base_environment`). The provisioned environment is returned in<br/>
+        /// `environment_id`.
+        /// </param>
         /// <param name="tools">
         /// The tools available to the agent.
         /// </param>
@@ -531,6 +536,7 @@ namespace Google.Gemini.NextGen
             string? description = default,
             global::Google.Gemini.NextGen.AntigravityAgentConfig? agentConfig = default,
             global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? baseEnvironment = default,
+            global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? environment = default,
             global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AgentTool>? tools = default,
             string? template = default,
             global::Google.Gemini.NextGen.AutoSDKRequestOptions? requestOptions = default,
@@ -544,6 +550,7 @@ namespace Google.Gemini.NextGen
                 Description = description,
                 AgentConfig = agentConfig,
                 BaseEnvironment = baseEnvironment,
+                Environment = environment,
                 Tools = tools,
                 Template = template,
             };

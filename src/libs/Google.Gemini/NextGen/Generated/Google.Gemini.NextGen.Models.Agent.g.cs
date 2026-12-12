@@ -55,6 +55,23 @@ namespace Google.Gemini.NextGen
         public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? BaseEnvironment { get; set; }
 
         /// <summary>
+        /// Input only. The environment to provision for the agent (replaces<br/>
+        /// `base_environment`). The provisioned environment is returned in<br/>
+        /// `environment_id`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.NextGen.JsonConverters.OneOfJsonConverter<global::Google.Gemini.NextGen.EnvironmentConfig, string>))]
+        public global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? Environment { get; set; }
+
+        /// <summary>
+        /// Output only. ID of the environment provisioned for this agent at create<br/>
+        /// time. Interactions with the agent run in this environment.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("environment_id")]
+        public string? EnvironmentId { get; set; }
+
+        /// <summary>
         /// The tools available to the agent.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
@@ -94,6 +111,16 @@ namespace Google.Gemini.NextGen
         /// <param name="baseEnvironment">
         /// The environment configuration for the agent.
         /// </param>
+        /// <param name="environment">
+        /// Input only. The environment to provision for the agent (replaces<br/>
+        /// `base_environment`). The provisioned environment is returned in<br/>
+        /// `environment_id`.
+        /// </param>
+        /// <param name="environmentId">
+        /// Output only. ID of the environment provisioned for this agent at create<br/>
+        /// time. Interactions with the agent run in this environment.<br/>
+        /// Included only in responses
+        /// </param>
         /// <param name="tools">
         /// The tools available to the agent.
         /// </param>
@@ -111,6 +138,8 @@ namespace Google.Gemini.NextGen
             string? description,
             global::Google.Gemini.NextGen.AntigravityAgentConfig? agentConfig,
             global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? baseEnvironment,
+            global::Google.Gemini.NextGen.OneOf<global::Google.Gemini.NextGen.EnvironmentConfig, string>? environment,
+            string? environmentId,
             global::System.Collections.Generic.IList<global::Google.Gemini.NextGen.AgentTool>? tools,
             string? template)
         {
@@ -120,6 +149,8 @@ namespace Google.Gemini.NextGen
             this.Description = description;
             this.AgentConfig = agentConfig;
             this.BaseEnvironment = baseEnvironment;
+            this.Environment = environment;
+            this.EnvironmentId = environmentId;
             this.Tools = tools;
             this.Template = template;
         }
