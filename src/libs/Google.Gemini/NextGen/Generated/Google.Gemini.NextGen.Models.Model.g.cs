@@ -217,9 +217,14 @@ namespace Google.Gemini.NextGen
         public static Model Lyria3ProPreview { get; } = new("lyria-3-pro-preview");
 
         /// <summary>
-        /// Our flagship music generation model, optimized for full-length songs with complex structural coherence.
+        /// Our previous-generation music generation model, optimized for full-length songs with complex structural coherence.
         /// </summary>
         public static Model Lyria35 { get; } = new("lyria-3.5");
+
+        /// <summary>
+        /// Our next-generation music generation model for full-length songs with instrumental audio references and multi-turn editing.
+        /// </summary>
+        public static Model Lyria4 { get; } = new("lyria-4");
 
         /// <summary>
         /// Gemini 3 Pro Image Preview
@@ -274,6 +279,7 @@ namespace Google.Gemini.NextGen
                 "lyria-3-clip-preview" => Lyria3ClipPreview,
                 "lyria-3-pro-preview" => Lyria3ProPreview,
                 "lyria-3.5" => Lyria35,
+                "lyria-4" => Lyria4,
                 "nano-banana-pro-preview" => NanoBananaProPreview,
                 _ => new Model(value),
             };
@@ -324,6 +330,7 @@ namespace Google.Gemini.NextGen
             "lyria-3-clip-preview" => true,
             "lyria-3-pro-preview" => true,
             "lyria-3.5" => true,
+            "lyria-4" => true,
             "nano-banana-pro-preview" => true,
             _ => false,
         };
