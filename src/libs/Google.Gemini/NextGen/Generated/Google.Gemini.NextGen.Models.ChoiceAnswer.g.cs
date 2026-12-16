@@ -25,11 +25,12 @@ namespace Google.Gemini.NextGen
         public global::System.Collections.Generic.Dictionary<string, double> Probabilities { get; set; } = default!;
 
         /// <summary>
-        /// Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated<br/>
-        /// probability of the winning outcome:<br/>
+        /// Required. Output only. Closed-world confidence score in `[0, 1]`:<br/>
         /// - `NoulAnswer`: `max(noul, 1 - noul)`<br/>
         /// - `ChoiceAnswer`: `p_max` (the probability of `choice`)<br/>
-        /// - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).<br/>
+        /// - `ScoreAnswer`: depending on the model, either how tightly predictions<br/>
+        ///   cluster around `score`, or `p_max` (the highest probability in<br/>
+        ///   `probabilities`).<br/>
         /// Included only in responses
         /// </summary>
         /// <default>default!</default>
@@ -62,11 +63,12 @@ namespace Google.Gemini.NextGen
         /// Included only in responses
         /// </param>
         /// <param name="confidence">
-        /// Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated<br/>
-        /// probability of the winning outcome:<br/>
+        /// Required. Output only. Closed-world confidence score in `[0, 1]`:<br/>
         /// - `NoulAnswer`: `max(noul, 1 - noul)`<br/>
         /// - `ChoiceAnswer`: `p_max` (the probability of `choice`)<br/>
-        /// - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).<br/>
+        /// - `ScoreAnswer`: depending on the model, either how tightly predictions<br/>
+        ///   cluster around `score`, or `p_max` (the highest probability in<br/>
+        ///   `probabilities`).<br/>
         /// Included only in responses
         /// </param>
 #if NET7_0_OR_GREATER
