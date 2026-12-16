@@ -9,13 +9,6 @@ namespace Google.Gemini
     public sealed partial class Candidate
     {
         /// <summary>
-        /// Output only. Attribution information for sources that contributed to a grounded answer. This field is populated for `GenerateAnswer` calls.<br/>
-        /// Included only in responses
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("groundingAttributions")]
-        public global::System.Collections.Generic.IList<global::Google.Gemini.GroundingAttribution>? GroundingAttributions { get; set; }
-
-        /// <summary>
         /// Output only. Token count for this candidate.<br/>
         /// Included only in responses
         /// </summary>
@@ -23,29 +16,17 @@ namespace Google.Gemini
         public int? TokenCount { get; set; }
 
         /// <summary>
-        /// An optional opaque continuation token returned when `finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent `GenerateContentRequest` to continue generation.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("continuationToken")]
-        public byte[]? ContinuationToken { get; set; }
-
-        /// <summary>
-        /// A collection of source attributions for a piece of content.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("citationMetadata")]
-        public global::Google.Gemini.CitationMetadata? CitationMetadata { get; set; }
-
-        /// <summary>
-        /// Logprobs Result
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("logprobsResult")]
-        public global::Google.Gemini.LogprobsResult? LogprobsResult { get; set; }
-
-        /// <summary>
         /// Output only. Average log probability score of the candidate.<br/>
         /// Included only in responses
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("avgLogprobs")]
         public double? AvgLogprobs { get; set; }
+
+        /// <summary>
+        /// List of ratings for the safety of a response candidate. There is at most one rating per category.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("safetyRatings")]
+        public global::System.Collections.Generic.IList<global::Google.Gemini.SafetyRating>? SafetyRatings { get; set; }
 
         /// <summary>
         /// Optional. Output only. The reason why the model stopped generating tokens. If empty, the model has not stopped generating tokens.<br/>
@@ -69,6 +50,37 @@ namespace Google.Gemini
         public int? Index { get; set; }
 
         /// <summary>
+        /// Output only. Attribution information for sources that contributed to a grounded answer. This field is populated for `GenerateAnswer` calls.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("groundingAttributions")]
+        public global::System.Collections.Generic.IList<global::Google.Gemini.GroundingAttribution>? GroundingAttributions { get; set; }
+
+        /// <summary>
+        /// Logprobs Result
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("logprobsResult")]
+        public global::Google.Gemini.LogprobsResult? LogprobsResult { get; set; }
+
+        /// <summary>
+        /// A collection of source attributions for a piece of content.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("citationMetadata")]
+        public global::Google.Gemini.CitationMetadata? CitationMetadata { get; set; }
+
+        /// <summary>
+        /// An optional opaque continuation token returned when `finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent `GenerateContentRequest` to continue generation.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("continuationToken")]
+        public byte[]? ContinuationToken { get; set; }
+
+        /// <summary>
+        /// The base structured datatype containing multi-part content of a message. A `Content` includes a `role` field designating the producer of the `Content` and a `parts` field containing multi-part data that contains the content of the message turn.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("content")]
+        public global::Google.Gemini.Content? Content { get; set; }
+
+        /// <summary>
         /// Optional. Output only. Details the reason why the model stopped generating tokens. This is populated only when `finish_reason` is set.<br/>
         /// Included only in responses
         /// </summary>
@@ -76,22 +88,10 @@ namespace Google.Gemini
         public string? FinishMessage { get; set; }
 
         /// <summary>
-        /// List of ratings for the safety of a response candidate. There is at most one rating per category.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("safetyRatings")]
-        public global::System.Collections.Generic.IList<global::Google.Gemini.SafetyRating>? SafetyRatings { get; set; }
-
-        /// <summary>
         /// Metadata returned to client when grounding is enabled.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("groundingMetadata")]
         public global::Google.Gemini.GroundingMetadata? GroundingMetadata { get; set; }
-
-        /// <summary>
-        /// The base structured datatype containing multi-part content of a message. A `Content` includes a `role` field designating the producer of the `Content` and a `parts` field containing multi-part data that contains the content of the message turn.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("content")]
-        public global::Google.Gemini.Content? Content { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -102,26 +102,16 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="Candidate" /> class.
         /// </summary>
-        /// <param name="groundingAttributions">
-        /// Output only. Attribution information for sources that contributed to a grounded answer. This field is populated for `GenerateAnswer` calls.<br/>
-        /// Included only in responses
-        /// </param>
         /// <param name="tokenCount">
         /// Output only. Token count for this candidate.<br/>
         /// Included only in responses
         /// </param>
-        /// <param name="continuationToken">
-        /// An optional opaque continuation token returned when `finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent `GenerateContentRequest` to continue generation.
-        /// </param>
-        /// <param name="citationMetadata">
-        /// A collection of source attributions for a piece of content.
-        /// </param>
-        /// <param name="logprobsResult">
-        /// Logprobs Result
-        /// </param>
         /// <param name="avgLogprobs">
         /// Output only. Average log probability score of the candidate.<br/>
         /// Included only in responses
+        /// </param>
+        /// <param name="safetyRatings">
+        /// List of ratings for the safety of a response candidate. There is at most one rating per category.
         /// </param>
         /// <param name="finishReason">
         /// Optional. Output only. The reason why the model stopped generating tokens. If empty, the model has not stopped generating tokens.<br/>
@@ -134,50 +124,60 @@ namespace Google.Gemini
         /// Output only. Index of the candidate in the list of response candidates.<br/>
         /// Included only in responses
         /// </param>
+        /// <param name="groundingAttributions">
+        /// Output only. Attribution information for sources that contributed to a grounded answer. This field is populated for `GenerateAnswer` calls.<br/>
+        /// Included only in responses
+        /// </param>
+        /// <param name="logprobsResult">
+        /// Logprobs Result
+        /// </param>
+        /// <param name="citationMetadata">
+        /// A collection of source attributions for a piece of content.
+        /// </param>
+        /// <param name="continuationToken">
+        /// An optional opaque continuation token returned when `finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent `GenerateContentRequest` to continue generation.
+        /// </param>
+        /// <param name="content">
+        /// The base structured datatype containing multi-part content of a message. A `Content` includes a `role` field designating the producer of the `Content` and a `parts` field containing multi-part data that contains the content of the message turn.
+        /// </param>
         /// <param name="finishMessage">
         /// Optional. Output only. Details the reason why the model stopped generating tokens. This is populated only when `finish_reason` is set.<br/>
         /// Included only in responses
         /// </param>
-        /// <param name="safetyRatings">
-        /// List of ratings for the safety of a response candidate. There is at most one rating per category.
-        /// </param>
         /// <param name="groundingMetadata">
         /// Metadata returned to client when grounding is enabled.
-        /// </param>
-        /// <param name="content">
-        /// The base structured datatype containing multi-part content of a message. A `Content` includes a `role` field designating the producer of the `Content` and a `parts` field containing multi-part data that contains the content of the message turn.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public Candidate(
-            global::System.Collections.Generic.IList<global::Google.Gemini.GroundingAttribution>? groundingAttributions,
             int? tokenCount,
-            byte[]? continuationToken,
-            global::Google.Gemini.CitationMetadata? citationMetadata,
-            global::Google.Gemini.LogprobsResult? logprobsResult,
             double? avgLogprobs,
+            global::System.Collections.Generic.IList<global::Google.Gemini.SafetyRating>? safetyRatings,
             global::Google.Gemini.CandidateFinishReason? finishReason,
             global::Google.Gemini.UrlContextMetadata? urlContextMetadata,
             int? index,
+            global::System.Collections.Generic.IList<global::Google.Gemini.GroundingAttribution>? groundingAttributions,
+            global::Google.Gemini.LogprobsResult? logprobsResult,
+            global::Google.Gemini.CitationMetadata? citationMetadata,
+            byte[]? continuationToken,
+            global::Google.Gemini.Content? content,
             string? finishMessage,
-            global::System.Collections.Generic.IList<global::Google.Gemini.SafetyRating>? safetyRatings,
-            global::Google.Gemini.GroundingMetadata? groundingMetadata,
-            global::Google.Gemini.Content? content)
+            global::Google.Gemini.GroundingMetadata? groundingMetadata)
         {
-            this.GroundingAttributions = groundingAttributions;
             this.TokenCount = tokenCount;
-            this.ContinuationToken = continuationToken;
-            this.CitationMetadata = citationMetadata;
-            this.LogprobsResult = logprobsResult;
             this.AvgLogprobs = avgLogprobs;
+            this.SafetyRatings = safetyRatings;
             this.FinishReason = finishReason;
             this.UrlContextMetadata = urlContextMetadata;
             this.Index = index;
-            this.FinishMessage = finishMessage;
-            this.SafetyRatings = safetyRatings;
-            this.GroundingMetadata = groundingMetadata;
+            this.GroundingAttributions = groundingAttributions;
+            this.LogprobsResult = logprobsResult;
+            this.CitationMetadata = citationMetadata;
+            this.ContinuationToken = continuationToken;
             this.Content = content;
+            this.FinishMessage = finishMessage;
+            this.GroundingMetadata = groundingMetadata;
         }
 
         /// <summary>

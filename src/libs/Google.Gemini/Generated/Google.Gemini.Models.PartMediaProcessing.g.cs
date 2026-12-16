@@ -13,6 +13,10 @@ namespace Google.Gemini
         /// </summary>
         Agentic,
         /// <summary>
+        /// The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
+        /// </summary>
+        Auto,
+        /// <summary>
         /// Defaults to model-specific processing.
         /// </summary>
         MediaProcessingUnspecified,
@@ -35,6 +39,7 @@ namespace Google.Gemini
             return value switch
             {
                 PartMediaProcessing.Agentic => "AGENTIC",
+                PartMediaProcessing.Auto => "AUTO",
                 PartMediaProcessing.MediaProcessingUnspecified => "MEDIA_PROCESSING_UNSPECIFIED",
                 PartMediaProcessing.Static => "STATIC",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -48,6 +53,7 @@ namespace Google.Gemini
             return value switch
             {
                 "AGENTIC" => PartMediaProcessing.Agentic,
+                "AUTO" => PartMediaProcessing.Auto,
                 "MEDIA_PROCESSING_UNSPECIFIED" => PartMediaProcessing.MediaProcessingUnspecified,
                 "STATIC" => PartMediaProcessing.Static,
                 _ => null,
