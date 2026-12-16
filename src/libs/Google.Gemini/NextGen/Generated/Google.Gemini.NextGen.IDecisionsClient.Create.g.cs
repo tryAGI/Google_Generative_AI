@@ -17,7 +17,7 @@ namespace Google.Gemini.NextGen
         ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "gemini-decision-1",<br/>
+        ///     "model": "gemini-decision-2",<br/>
         ///     "input": "Customer message: Hi, I was charged twice for my monthly subscription this morning. Can you refund the duplicate charge?",<br/>
         ///     "questions": {<br/>
         ///       "needs_billing_refund": {<br/>
@@ -49,7 +49,7 @@ namespace Google.Gemini.NextGen
         ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
         ///   -H "Content-Type: application/json" \<br/>
         ///   -d '{<br/>
-        ///     "model": "gemini-decision-1",<br/>
+        ///     "model": "gemini-decision-2",<br/>
         ///     "input": "Customer message: Hi, I was charged twice for my monthly subscription this morning. Can you refund the duplicate charge?",<br/>
         ///     "questions": {<br/>
         ///       "needs_billing_refund": {<br/>
