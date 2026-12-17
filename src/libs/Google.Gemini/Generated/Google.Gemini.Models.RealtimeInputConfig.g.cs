@@ -9,12 +9,6 @@ namespace Google.Gemini
     public sealed partial class RealtimeInputConfig
     {
         /// <summary>
-        /// Optional. Configures interim transcript timestamps.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("interimTranscriptTimestampEnabled")]
-        public bool? InterimTranscriptTimestampEnabled { get; set; }
-
-        /// <summary>
         /// Optional. Defines which input is included in the user's turn.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("turnCoverage")]
@@ -22,17 +16,23 @@ namespace Google.Gemini
         public global::Google.Gemini.RealtimeInputConfigTurnCoverage? TurnCoverage { get; set; }
 
         /// <summary>
-        /// Optional. Defines what effect activity has.
+        /// Optional. Configures interim transcript timestamps.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("activityHandling")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.RealtimeInputConfigActivityHandlingJsonConverter))]
-        public global::Google.Gemini.RealtimeInputConfigActivityHandling? ActivityHandling { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("interimTranscriptTimestampEnabled")]
+        public bool? InterimTranscriptTimestampEnabled { get; set; }
 
         /// <summary>
         /// Configures automatic detection of activity.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("automaticActivityDetection")]
         public global::Google.Gemini.AutomaticActivityDetection? AutomaticActivityDetection { get; set; }
+
+        /// <summary>
+        /// Optional. Defines what effect activity has.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("activityHandling")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.RealtimeInputConfigActivityHandlingJsonConverter))]
+        public global::Google.Gemini.RealtimeInputConfigActivityHandling? ActivityHandling { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -43,31 +43,31 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="RealtimeInputConfig" /> class.
         /// </summary>
-        /// <param name="interimTranscriptTimestampEnabled">
-        /// Optional. Configures interim transcript timestamps.
-        /// </param>
         /// <param name="turnCoverage">
         /// Optional. Defines which input is included in the user's turn.
         /// </param>
-        /// <param name="activityHandling">
-        /// Optional. Defines what effect activity has.
+        /// <param name="interimTranscriptTimestampEnabled">
+        /// Optional. Configures interim transcript timestamps.
         /// </param>
         /// <param name="automaticActivityDetection">
         /// Configures automatic detection of activity.
+        /// </param>
+        /// <param name="activityHandling">
+        /// Optional. Defines what effect activity has.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public RealtimeInputConfig(
-            bool? interimTranscriptTimestampEnabled,
             global::Google.Gemini.RealtimeInputConfigTurnCoverage? turnCoverage,
-            global::Google.Gemini.RealtimeInputConfigActivityHandling? activityHandling,
-            global::Google.Gemini.AutomaticActivityDetection? automaticActivityDetection)
+            bool? interimTranscriptTimestampEnabled,
+            global::Google.Gemini.AutomaticActivityDetection? automaticActivityDetection,
+            global::Google.Gemini.RealtimeInputConfigActivityHandling? activityHandling)
         {
-            this.InterimTranscriptTimestampEnabled = interimTranscriptTimestampEnabled;
             this.TurnCoverage = turnCoverage;
-            this.ActivityHandling = activityHandling;
+            this.InterimTranscriptTimestampEnabled = interimTranscriptTimestampEnabled;
             this.AutomaticActivityDetection = automaticActivityDetection;
+            this.ActivityHandling = activityHandling;
         }
 
         /// <summary>
