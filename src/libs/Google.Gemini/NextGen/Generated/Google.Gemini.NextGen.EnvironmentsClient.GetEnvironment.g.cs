@@ -49,8 +49,12 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X GET https://generativelanguage.googleapis.com/v1beta/environments/env_abc123 \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY"
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Environments.GetEnvironmentAsync(envId);<br/>
+        /// Console.WriteLine(response.EnvironmentResource?.Id);
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.Environment> GetEnvironmentAsync(
             string id,
@@ -73,8 +77,12 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X GET https://generativelanguage.googleapis.com/v1beta/environments/env_abc123 \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY"
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Environments.GetEnvironmentAsync(envId);<br/>
+        /// Console.WriteLine(response.EnvironmentResource?.Id);
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.AutoSDKHttpResponse<global::Google.Gemini.NextGen.Environment>> GetEnvironmentAsResponseAsync(
             string id,

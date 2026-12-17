@@ -50,18 +50,26 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/triggers \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "schedule": "0 9 * * *",<br/>
-        ///     "time_zone": "America/New_York",<br/>
-        ///     "interaction": {<br/>
-        ///       "agent": "antigravity-preview-09-2026",<br/>
-        ///       "input": "Summarize top news stories.",<br/>
-        ///       "environment": "remote"<br/>
-        ///     }<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Agents;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// using Google.GenAI.Interactions.Models.Triggers;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Triggers.CreateAsync(new TriggerCreateParams<br/>
+        /// {<br/>
+        ///     Schedule = "0 9 * * *",<br/>
+        ///     TimeZone = "America/New_York",<br/>
+        ///     Interaction = new CreateAgentInteraction<br/>
+        ///     {<br/>
+        ///         Agent = "antigravity-preview-09-2026",<br/>
+        ///         Input = "Summarize top news stories.",<br/>
+        ///         Environment = "remote",<br/>
+        ///     },<br/>
+        /// });<br/>
+        /// var triggerId = response.Trigger?.Id;<br/>
+        /// Console.WriteLine($"{triggerId} {response.Trigger?.Interaction?.Agent}");
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.Trigger> CreateTriggerAsync(
 
@@ -87,18 +95,26 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/triggers \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "schedule": "0 9 * * *",<br/>
-        ///     "time_zone": "America/New_York",<br/>
-        ///     "interaction": {<br/>
-        ///       "agent": "antigravity-preview-09-2026",<br/>
-        ///       "input": "Summarize top news stories.",<br/>
-        ///       "environment": "remote"<br/>
-        ///     }<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Agents;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// using Google.GenAI.Interactions.Models.Triggers;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Triggers.CreateAsync(new TriggerCreateParams<br/>
+        /// {<br/>
+        ///     Schedule = "0 9 * * *",<br/>
+        ///     TimeZone = "America/New_York",<br/>
+        ///     Interaction = new CreateAgentInteraction<br/>
+        ///     {<br/>
+        ///         Agent = "antigravity-preview-09-2026",<br/>
+        ///         Input = "Summarize top news stories.",<br/>
+        ///         Environment = "remote",<br/>
+        ///     },<br/>
+        /// });<br/>
+        /// var triggerId = response.Trigger?.Id;<br/>
+        /// Console.WriteLine($"{triggerId} {response.Trigger?.Interaction?.Agent}");
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.AutoSDKHttpResponse<global::Google.Gemini.NextGen.Trigger>> CreateTriggerAsResponseAsync(
 

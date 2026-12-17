@@ -45,13 +45,16 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "model": "gemini-4-hydrogen",<br/>
-        ///     "input": "Hello, how are you?"<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// var client = new Client();<br/>
+        /// var response = await client.Interactions.CreateAsync(new CreateModelInteraction<br/>
+        /// {<br/>
+        ///     Model = "gemini-4-hydrogen",<br/>
+        ///     Input = "Hello, how are you?",<br/>
+        /// });<br/>
+        /// Console.WriteLine(response.Interaction?.OutputText);
         /// </remarks>
         public async global::System.Collections.Generic.IAsyncEnumerable<global::Google.Gemini.NextGen.InteractionSSEStreamEvent> CreateAsStreamAsync(
 

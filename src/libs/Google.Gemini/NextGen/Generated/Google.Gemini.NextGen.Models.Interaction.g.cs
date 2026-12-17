@@ -70,7 +70,8 @@ namespace Google.Gemini.NextGen
         /// <summary>
         /// Input only. Request-level prefix caching controls for this turn. When omitted, the<br/>
         /// project or platform default applies. Not stored or inherited across<br/>
-        /// `previous_interaction_id` turns.
+        /// `previous_interaction_id` turns.<br/>
+        /// Included only in requests
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cache_control")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.NextGen.JsonConverters.OneOfJsonConverter<global::Google.Gemini.NextGen.RequestCacheControl, global::Google.Gemini.NextGen.InteractionCacheControl?>))]
@@ -250,7 +251,8 @@ namespace Google.Gemini.NextGen
         /// <param name="cacheControl">
         /// Input only. Request-level prefix caching controls for this turn. When omitted, the<br/>
         /// project or platform default applies. Not stored or inherited across<br/>
-        /// `previous_interaction_id` turns.
+        /// `previous_interaction_id` turns.<br/>
+        /// Included only in requests
         /// </param>
         /// <param name="systemInstruction">
         /// System instruction for the interaction.

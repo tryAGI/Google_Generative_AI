@@ -15,6 +15,10 @@ namespace Google.Gemini.NextGen
         /// <summary>
         ///
         /// </summary>
+        Auto,
+        /// <summary>
+        ///
+        /// </summary>
         Static,
     }
 
@@ -31,6 +35,7 @@ namespace Google.Gemini.NextGen
             return value switch
             {
                 VideoContentProcessing.Agentic => "agentic",
+                VideoContentProcessing.Auto => "auto",
                 VideoContentProcessing.Static => "static",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -43,6 +48,7 @@ namespace Google.Gemini.NextGen
             return value switch
             {
                 "agentic" => VideoContentProcessing.Agentic,
+                "auto" => VideoContentProcessing.Auto,
                 "static" => VideoContentProcessing.Static,
                 _ => null,
             };
