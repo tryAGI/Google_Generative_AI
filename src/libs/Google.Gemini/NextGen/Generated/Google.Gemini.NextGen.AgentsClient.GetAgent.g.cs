@@ -49,8 +49,13 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X GET https://generativelanguage.googleapis.com/v1beta/agents/ag_abc123 \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY"
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Agents;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Agents.GetAsync(agentId);<br/>
+        /// Console.WriteLine(response.Agent?.Id);
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.Agent> GetAgentAsync(
             string agentsId,
@@ -73,8 +78,13 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X GET https://generativelanguage.googleapis.com/v1beta/agents/ag_abc123 \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY"
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Agents;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Agents.GetAsync(agentId);<br/>
+        /// Console.WriteLine(response.Agent?.Id);
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.AutoSDKHttpResponse<global::Google.Gemini.NextGen.Agent>> GetAgentAsResponseAsync(
             string agentsId,

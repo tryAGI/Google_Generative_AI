@@ -161,6 +161,11 @@
             "label": "list",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    res, err := client.Agents.List(ctx, operations.ListAgentsRequest{})\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.AgentListResponse != nil {\n        for _, agent := range res.AgentListResponse.Agents {\n            if agent.ID != nil {\n                fmt.Println(*agent.ID)\n            }\n        }\n    }\n}\n"
+          },
+          {
+            "label": "list",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar response = await client.Agents.ListAsync();\nforeach (var agent in response.AgentListResponse?.Agents ?? [])\n{\n    Console.WriteLine(agent.Id);\n}\n"
           }
         ]
       },
@@ -328,6 +333,21 @@
             "label": "fork_from_env",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"time\"\n    \"google.golang.org/genai\"\n    gaos_agents \"google.golang.org/genai/interactions/models/agents\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    // Step 1: Set up the environment interactively.\n    interactionReq := operations.CreateInteractionRequest{\n        Body: operations.NewCreateInteractionRequestBody(gaos_interactions.CreateAgentInteraction{\n            Agent:       gaos_interactions.AgentOption(\"antigravity-preview-09-2026\"),\n            Input:       genai.Ptr(gaos_interactions.NewInteractionsInput(\"Write a basic Hello World template to /workspace/template.py.\")),\n            Environment: genai.Ptr(gaos_interactions.NewCreateAgentInteractionEnvironment(\"remote\")),\n        }),\n    }\n    interactionRes, err := client.Interactions.Create(ctx, interactionReq)\n    if err != nil {\n        log.Fatal(err)\n    }\n    envID := \"\"\n    if interactionRes.Interaction != nil && interactionRes.Interaction.EnvironmentID != nil {\n        envID = *interactionRes.Interaction.EnvironmentID\n    }\n\n    // Step 2: Fork that environment into a named agent.\n    agentID := fmt.Sprintf(\"my-data-analyst-%d\", time.Now().UnixNano())\n    req := operations.CreateAgentRequest{\n        Body: gaos_agents.Agent{\n            ID:                genai.Ptr(agentID),\n            BaseAgent:         genai.Ptr(\"antigravity-preview-09-2026\"),\n            SystemInstruction: genai.Ptr(\"You are a data analyst. Use the template at /workspace/template.py for all reports.\"),\n            BaseEnvironment:   genai.Ptr(gaos_agents.NewBaseEnvironment(envID)),\n        },\n    }\n    res, err := client.Agents.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n    if res.Agent != nil && res.Agent.ID != nil {\n        fmt.Printf(\"Forked agent: %s\\n\", *res.Agent.ID)\n    }\n}\n"
+          },
+          {
+            "label": "create",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar agentId = $\"research-assistant-{Guid.NewGuid().ToString(\"N\")[..8]}\";\nvar response = await client.Agents.CreateAsync(new Agent\n{\n    Id = agentId,\n    BaseAgent = \"antigravity-preview-09-2026\",\n    Description = \"A helpful research assistant.\",\n    SystemInstruction = \"You are a helpful research assistant.\",\n    BaseEnvironment = \"remote\",\n    Tools = [new GoogleSearch()],\n});\nConsole.WriteLine(response.Agent?.Id);\n"
+          },
+          {
+            "label": "with_sources",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar agentId = $\"data-analyst-{Guid.NewGuid().ToString(\"N\")[..8]}\";\nvar response = await client.Agents.CreateAsync(new Agent\n{\n    Id = agentId,\n    BaseAgent = \"antigravity-preview-09-2026\",\n    SystemInstruction = \"You are a data analyst. Always include visualizations and export results as PDF.\",\n    BaseEnvironment = new EnvironmentConfig\n    {\n        Sources =\n        [\n            new Source\n            {\n                Type = SourceType.Inline,\n                Target = \".agents/AGENTS.md\",\n                Content = \"Always use matplotlib for charts. Include a summary table in every report.\",\n            },\n            new Source\n            {\n                Type = SourceType.Repository,\n                SourceValue = \"https://github.com/my-org/analysis-templates\",\n                Target = \"/workspace/templates\",\n            },\n        ],\n    },\n});\nConsole.WriteLine($\"Created agent: {response.Agent?.Id}\");\n"
+          },
+          {
+            "label": "fork_from_env",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n// Step 1: Set up the environment interactively.\nvar interactionResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = \"antigravity-preview-09-2026\",\n    Input = \"Write a basic Hello World template to /workspace/template.py.\",\n    Environment = \"remote\",\n});\nvar envId = interactionResponse.Interaction?.EnvironmentId\n    ?? throw new InvalidOperationException(\"No environment ID returned.\");\n\n// Step 2: Fork that environment into a named agent.\nvar agentId = $\"my-data-analyst-{Guid.NewGuid().ToString(\"N\")[..8]}\";\nvar agentResponse = await client.Agents.CreateAsync(new Agent\n{\n    Id = agentId,\n    BaseAgent = \"antigravity-preview-09-2026\",\n    SystemInstruction = \"You are a data analyst. Use the template at /workspace/template.py for all reports.\",\n    BaseEnvironment = envId,\n});\nConsole.WriteLine($\"Forked agent: {agentResponse.Agent?.Id}\");\n"
           }
         ]
       }
@@ -573,6 +593,11 @@
             "label": "delete",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    _, err = client.Agents.Delete(ctx, operations.DeleteAgentRequest{ID: agentID})\n    if err != nil {\n        log.Fatal(err)\n    }\n    fmt.Println(\"Agent deleted successfully.\")\n}\n"
+          },
+          {
+            "label": "delete",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nawait client.Agents.DeleteAsync(agentId);\nConsole.WriteLine(\"Agent deleted successfully.\");\n"
           }
         ]
       },
@@ -648,6 +673,11 @@
             "label": "get",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    res, err := client.Agents.Get(ctx, operations.GetAgentRequest{ID: agentID})\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Agent != nil && res.Agent.ID != nil {\n        fmt.Println(*res.Agent.ID)\n    }\n}\n"
+          },
+          {
+            "label": "get",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nvar response = await client.Agents.GetAsync(agentId);\nConsole.WriteLine(response.Agent?.Id);\n"
           }
         ]
       },
@@ -1200,6 +1230,11 @@
             "label": "list",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    res, err := client.Environments.ListEnvironments(ctx, operations.ListEnvironmentsRequest{})\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.ListEnvironmentsResponse != nil {\n        for _, env := range res.ListEnvironmentsResponse.Environments {\n            if env.ID != \"\" {\n                fmt.Println(env.ID)\n            }\n        }\n    }\n}\n"
+          },
+          {
+            "label": "list",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar response = await client.Environments.ListEnvironmentsAsync();\nforeach (var environment in response.ListEnvironmentsResponseValue?.Environments ?? [])\n{\n    Console.WriteLine(environment.Id);\n}\n"
           }
         ]
       },
@@ -1283,6 +1318,16 @@
             "label": "copy",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_environments \"google.golang.org/genai/interactions/models/environments\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    res, err := client.Environments.CreateEnvironment(ctx, operations.CreateEnvironmentRequest{\n        Body: gaos_environments.CreateEnvironmentRequest{\n            FromEnvironment: genai.Ptr(sourceEnvID),\n        },\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Environment != nil && res.Environment.ID != \"\" {\n        fmt.Println(res.Environment.ID)\n\n    }\n}\n"
+          },
+          {
+            "label": "create",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Environments;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar response = await client.Environments.CreateEnvironmentAsync(new CreateEnvironmentRequest\n{\n    Sources =\n    [\n        new Source\n        {\n            Type = SourceType.Inline,\n            Target = \"main.py\",\n            Content = \"print('Hello, World!')\",\n        },\n    ],\n});\nvar envId = response.EnvironmentResource?.Id;\nConsole.WriteLine(envId);\n"
+          },
+          {
+            "label": "copy",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Environments;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nvar response = await client.Environments.CreateEnvironmentAsync(new CreateEnvironmentRequest\n{\n    FromEnvironment = sourceEnvId,\n});\nvar envId = response.EnvironmentResource?.Id;\nConsole.WriteLine(envId);\n"
           }
         ]
       }
@@ -1393,6 +1438,21 @@
             "label": "get_file",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    res, err := client.Environments.Files.List(ctx, operations.GetEnvironmentFilesRequest{\n        Environment: envID,\n        Path:        \"main.py\",\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.GetEnvironmentFilesResponse != nil {\n        for _, file := range res.GetEnvironmentFilesResponse.Files {\n            name := \"\"\n            if file.Name != nil {\n                name = *file.Name\n            }\n            var size int64\n            if file.SizeBytes != nil {\n                size = *file.SizeBytes\n            }\n            fmt.Println(name, size)\n        }\n    }\n}\n"
+          },
+          {
+            "label": "list_files",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nvar response = await client.Environments.Files.ListAsync(\n    envId,\n    new() { Path = \"src\" });\nforeach (var file in response.GetEnvironmentFilesResponseValue?.Files ?? [])\n{\n    Console.WriteLine($\"{file.Name} {file.Type} {file.SizeBytes}\");\n}\n"
+          },
+          {
+            "label": "get_file",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nvar response = await client.Environments.Files.ListAsync(\n    envId,\n    new() { Path = \"main.py\" });\nforeach (var file in response.GetEnvironmentFilesResponseValue?.Files ?? [])\n{\n    Console.WriteLine($\"{file.Name} {file.SizeBytes}\");\n}\n"
+          },
+          {
+            "label": "download_file",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Text;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nbyte[] content = await client.Environments.Files.DownloadAsync(envId, \"src/main.py\");\nConsole.WriteLine(Encoding.UTF8.GetString(content));\n"
           }
         ]
       }
@@ -1452,6 +1512,11 @@
             "label": "delete",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    _, err = client.Environments.DeleteEnvironment(ctx, operations.DeleteEnvironmentRequest{\n        ID: envID,\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n    fmt.Println(\"Environment deleted successfully.\")\n}\n"
+          },
+          {
+            "label": "delete",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nawait client.Environments.DeleteEnvironmentAsync(envId);\nConsole.WriteLine(\"Environment deleted successfully.\");\n"
           }
         ]
       },
@@ -1509,6 +1574,11 @@
             "label": "get",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    res, err := client.Environments.GetEnvironment(ctx, operations.GetEnvironmentRequest{\n        ID: envID,\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Environment != nil && res.Environment.ID != \"\" {\n        fmt.Println(res.Environment.ID)\n    }\n}\n"
+          },
+          {
+            "label": "get",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n\nvar response = await client.Environments.GetEnvironmentAsync(envId);\nConsole.WriteLine(response.EnvironmentResource?.Id);\n"
           }
         ]
       }
@@ -2233,6 +2303,81 @@
             "label": "document_spreadsheet",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"encoding/base64\"\n    \"fmt\"\n    \"log\"\n    \"os\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, &genai.ClientConfig{\n        HTTPOptions: genai.HTTPOptions{APIVersion: \"v1beta\"},\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    data, err := os.ReadFile(\"financials.xlsx\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    contents := []gaos_interactions.Content{\n        gaos_interactions.NewContent(gaos_interactions.TextContent{\n            Text: \"Which country has the highest sales?\",\n        }),\n        gaos_interactions.NewContent(gaos_interactions.DocumentContent{\n            Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),\n            MimeType: gaos_interactions.DocumentContentMimeTypeApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheet.ToPointer(),\n            Processing: genai.Ptr(gaos_interactions.NewDocumentProcessing(\n                gaos_interactions.NewDocumentMediaProcessing(gaos_interactions.DocumentStaticMediaProcessing{\n                    SpreadsheetOptions: &gaos_interactions.SpreadsheetProcessingOptions{\n                        SheetIndex:   genai.Ptr(1),\n                        VisibleCells: genai.Ptr(\"A1:P50\"),\n                        ContentLayers: []gaos_interactions.SpreadsheetProcessingOptionsContentLayer{\n                            gaos_interactions.SpreadsheetProcessingOptionsContentLayerData,\n                            gaos_interactions.SpreadsheetProcessingOptionsContentLayerFormulas,\n                        },\n                    },\n                }),\n            )),\n        }),\n    }\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),\n    })\n\n    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "simple",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = \"Hello, how are you?\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "multi_turn",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nList<Step> history =\n[\n    new UserInputStep\n    {\n        Content = [new TextContent { Text = \"Hello!\" }],\n    },\n    new ModelOutputStep\n    {\n        Content = [new TextContent { Text = \"Hi there! How can I help you today?\" }],\n    },\n    new UserInputStep\n    {\n        Content = [new TextContent { Text = \"What is the capital of France?\" }],\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = history,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "multimodal_image",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar imageData = \"BASE64_ENCODED_IMAGE\";\n\n\nList<Content> contents =\n[\n    new TextContent { Text = \"What is in this picture?\" },\n    new ImageContent\n    {\n        Data = imageData,\n        MimeType = ImageContentMimeType.ImagePng,\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "function_calling",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar function = new Function\n{\n    Name = \"get_weather\",\n    Description = \"Get the current weather in a given location\",\n    Parameters = new Dictionary<string, object>\n    {\n        [\"type\"] = \"object\",\n        [\"properties\"] = new Dictionary<string, object>\n        {\n            [\"location\"] = new Dictionary<string, object>\n            {\n                [\"type\"] = \"string\",\n                [\"description\"] = \"The city and state, e.g. San Francisco, CA\",\n            },\n        },\n        [\"required\"] = new[] { \"location\" },\n    },\n};\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = \"What is the weather like in Boston, MA?\",\n    Tools = [function],\n});\n\nforeach (var step in response.Interaction?.Steps ?? [])\n{\n    if (step.FunctionCallStep is { } call)\n    {\n        Console.WriteLine($\"Function Call: {call.Name}\");\n        Console.WriteLine($\"Arguments: {JsonSerializer.Serialize(call.Arguments)}\");\n    }\n}\n"
+          },
+          {
+            "label": "deep_research",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = \"deep-research-preview-04-2026\",\n    Input = \"find a cure to cancer\",\n    Background = true,\n});\nConsole.WriteLine(response.Interaction?.Status.Value);\n"
+          },
+          {
+            "label": "antigravity",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar response = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = \"antigravity-preview-09-2026\",\n    Input = \"Read Hacker News, summarize the top 5 stories, and save results as a markdown file.\",\n    Environment = \"remote\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "reuse_env",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n// Step 1: Create an interaction with a fresh remote environment.\nvar interaction1 = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = \"antigravity-preview-09-2026\",\n    Input = \"Write a hello world script at /workspace/hello.py.\",\n    Environment = \"remote\",\n});\nvar envId = interaction1.Interaction?.EnvironmentId\n    ?? throw new InvalidOperationException(\"No environment ID returned.\");\nConsole.WriteLine($\"Environment ID: {envId}\");\n\n// Step 2: Reuse the same environment in a follow-up interaction.\nvar interaction2 = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = \"antigravity-preview-09-2026\",\n    Input = \"Modify the script to accept a name argument and greet the user.\",\n    Environment = envId,\n    PreviousInteractionId = interaction1.Interaction?.Id,\n});\nConsole.WriteLine(interaction2.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "with_sources",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar response = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = \"antigravity-preview-09-2026\",\n    Input = \"List all files under /workspace and summarize what you find.\",\n    Environment = new EnvironmentConfig\n    {\n        Sources =\n        [\n            new Source\n            {\n                Type = SourceType.Repository,\n                SourceValue = \"https://github.com/octocat/Spoon-Knife\",\n                Target = \"/workspace/repo\",\n            },\n            new Source\n            {\n                Type = SourceType.Inline,\n                Content = \"Focus on Python files only.\",\n                Target = \"/workspace/notes.txt\",\n            },\n        ],\n    },\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "custom_agent",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\n\n// Step 1: Create a custom agent.\nvar agentId = $\"code-reviewer-{Guid.NewGuid().ToString(\"N\")[..8]}\";\nawait client.Agents.CreateAsync(new Agent\n{\n    Id = agentId,\n    BaseAgent = \"antigravity-preview-09-2026\",\n    SystemInstruction = \"You are a senior code reviewer. Check every file for bugs, style issues, and security vulnerabilities.\",\n    BaseEnvironment = new EnvironmentConfig\n    {\n        Sources =\n        [\n            new Source\n            {\n                Type = SourceType.Repository,\n                SourceValue = \"https://github.com/octocat/Spoon-Knife\",\n                Target = \"/workspace/repo\",\n            },\n        ],\n    },\n});\n\n// Step 2: Use the custom agent.\nvar response = await client.Interactions.CreateAsync(new CreateAgentInteraction\n{\n    Agent = agentId,\n    Input = \"Review the latest changes in /workspace/repo/src and file a summary.\",\n    Environment = \"remote\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "document",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar path = \"report.pdf\";\n\n\nvar data = Convert.ToBase64String(await File.ReadAllBytesAsync(path));\nList<Content> contents =\n[\n    new TextContent { Text = \"Summarize this document.\" },\n    new DocumentContent\n    {\n        Data = data,\n        MimeType = DocumentContentMimeType.ApplicationPdf,\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "document_page_range",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar path = \"report.pdf\";\n\n\nvar data = Convert.ToBase64String(await File.ReadAllBytesAsync(path));\nList<Content> contents =\n[\n    new TextContent { Text = \"Summarize these pages.\" },\n    new DocumentContent\n    {\n        Data = data,\n        MimeType = DocumentContentMimeType.ApplicationPdf,\n        // Only send pages 2 through 3 (1-indexed, inclusive).\n        Processing = new DocumentStaticMediaProcessing\n        {\n            PageOptions = new PageProcessingOptions\n            {\n                StartPage = 2,\n                EndPage = 3,\n            },\n        },\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "document_text_only",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar path = \"report.pdf\";\n\n\nvar data = Convert.ToBase64String(await File.ReadAllBytesAsync(path));\nList<Content> contents =\n[\n    new TextContent { Text = \"List the section headings.\" },\n    new DocumentContent\n    {\n        Data = data,\n        MimeType = DocumentContentMimeType.ApplicationPdf,\n        // Send the extracted page text, without page images.\n        Processing = new DocumentStaticMediaProcessing\n        {\n            PageOptions = new PageProcessingOptions\n            {\n                ContentLayers = [PageProcessingOptionsContentLayer.PageText],\n            },\n        },\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "document_resolution",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar path = \"report.pdf\";\n\n\nvar data = Convert.ToBase64String(await File.ReadAllBytesAsync(path));\nList<Content> contents =\n[\n    new TextContent { Text = \"Which pages contain tables?\" },\n    new DocumentContent\n    {\n        Data = data,\n        MimeType = DocumentContentMimeType.ApplicationPdf,\n        // Skim the page images at low resolution.\n        Resolution = MediaResolution.Low,\n        Processing = new DocumentStaticMediaProcessing\n        {\n            PageOptions = new PageProcessingOptions\n            {\n                ContentLayers = [PageProcessingOptionsContentLayer.PageImage],\n            },\n        },\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "document_office",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar path = \"demo.docx\";\n\n\nvar data = Convert.ToBase64String(await File.ReadAllBytesAsync(path));\nList<Content> contents =\n[\n    new TextContent { Text = \"Summarize the first page.\" },\n    new DocumentContent\n    {\n        Data = data,\n        MimeType = DocumentContentMimeType.ApplicationVndOpenxmlformatsOfficedocumentWordprocessingmlDocument,\n        Processing = new DocumentStaticMediaProcessing\n        {\n            PageOptions = new PageProcessingOptions\n            {\n                StartPage = 1,\n                EndPage = 1,\n            },\n        },\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
+          },
+          {
+            "label": "document_spreadsheet",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar path = \"financials.xlsx\";\n\n\nvar data = Convert.ToBase64String(await File.ReadAllBytesAsync(path));\nList<Content> contents =\n[\n    new TextContent { Text = \"Which country has the highest sales?\" },\n    new DocumentContent\n    {\n        Data = data,\n        MimeType = DocumentContentMimeType.ApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheet,\n        Processing = new DocumentStaticMediaProcessing\n        {\n            SpreadsheetOptions = new SpreadsheetProcessingOptions\n            {\n                SheetIndex = 1,\n                VisibleCells = \"A1:P50\",\n                ContentLayers =\n                [\n                    SpreadsheetProcessingOptionsContentLayer.Data,\n                    SpreadsheetProcessingOptionsContentLayer.Formulas,\n                ],\n            },\n        },\n    },\n];\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = contents,\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       }
@@ -2340,6 +2485,11 @@
             "label": "delete",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    req := operations.DeleteInteractionRequest{\n        ID: interactionID,\n    }\n\n    _, err = client.Interactions.Delete(\n        ctx,\n        req,\n    )\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    fmt.Println(\"Interaction deleted successfully.\")\n}\n"
+          },
+          {
+            "label": "delete",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\n\nvar client = new Client();\n\n\nawait client.Interactions.DeleteAsync(interactionId);\nConsole.WriteLine(\"Interaction deleted successfully.\");\n"
           }
         ]
       },
@@ -2491,6 +2641,11 @@
             "label": "get",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    interaction, err := client.Interactions.Get(ctx, operations.GetInteractionByIDRequest{\n        ID: *created.Interaction.ID,\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if interaction.Interaction != nil {\n        fmt.Println(interaction.Interaction.Status)\n    }\n}\n"
+          },
+          {
+            "label": "get",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\n\nvar client = new Client();\n\n\nvar response = await client.Interactions.GetAsync(interactionId);\nConsole.WriteLine(response.Interaction?.Status.Value);\n"
           }
         ]
       }
@@ -2602,6 +2757,11 @@
             "label": "cancel",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    req := operations.CancelInteractionByIDRequest{\n        ID: interactionID,\n    }\n\n    res, err := client.Interactions.Cancel(\n        ctx,\n        req,\n    )\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil {\n        fmt.Println(res.Interaction.Status)\n    }\n}\n"
+          },
+          {
+            "label": "cancel",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\n\n// Start a background interaction so it stays in-progress.\nvar created = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Input = \"Write a long essay about the history of computing.\",\n    Tools = [new ComputerUse()],\n    Background = true,\n});\nvar interactionId = created.Interaction?.Id\n    ?? throw new InvalidOperationException(\"No interaction ID returned.\");\n\n// Cancel the in-progress interaction.\nvar response = await client.Interactions.CancelAsync(interactionId);\nConsole.WriteLine(response.Interaction?.Status.Value);\n"
           }
         ]
       }
@@ -2703,6 +2863,11 @@
             "label": "create",
             "lang": "java",
             "source": "import com.google.genai.Client;\nimport com.google.genai.gaos.models.interactions.AgentOption;\nimport com.google.genai.gaos.models.interactions.CreateAgentInteraction;\nimport com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;\nimport com.google.genai.gaos.models.interactions.InteractionsInput;\nimport com.google.genai.gaos.models.operations.CreateTriggerResponse;\nimport com.google.genai.gaos.models.triggers.Trigger;\nimport com.google.genai.gaos.models.triggers.TriggerCreateParams;\nimport com.google.genai.types.HttpOptions;\n\nClient client =\n    Client.builder().httpOptions(HttpOptions.builder().apiVersion(\"v1beta\").build()).build();\nCreateAgentInteraction interaction =\n    CreateAgentInteraction.builder()\n        .agent(AgentOption.of(\"antigravity-preview-09-2026\"))\n        .input(InteractionsInput.of(\"Summarize top news stories.\"))\n        .environment(CreateAgentInteractionEnvironment.of(\"remote\"))\n        .build();\nTriggerCreateParams params =\n    TriggerCreateParams.builder()\n        .schedule(\"0 9 * * *\")\n        .timeZone(\"America/New_York\")\n        .interaction(interaction)\n        .build();\nCreateTriggerResponse response = client.triggers.create(params);\nTrigger trigger =\n    response.trigger().orElseThrow(() -> new RuntimeException(\"No trigger returned\"));\nSystem.out.println(\n    trigger.id().orElse(\"\")\n        + \" \"\n        + trigger.interaction().flatMap(CreateAgentInteraction::agent).orElse(null));\n"
+          },
+          {
+            "label": "create",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Agents;\nusing Google.GenAI.Interactions.Models.Interactions;\nusing Google.GenAI.Interactions.Models.Triggers;\nusing HttpOptions = Google.GenAI.Types.HttpOptions;\n\nvar client = new Client(httpOptions: new HttpOptions { ApiVersion = \"v1beta\" });\nvar response = await client.Triggers.CreateAsync(new TriggerCreateParams\n{\n    Schedule = \"0 9 * * *\",\n    TimeZone = \"America/New_York\",\n    Interaction = new CreateAgentInteraction\n    {\n        Agent = \"antigravity-preview-09-2026\",\n        Input = \"Summarize top news stories.\",\n        Environment = \"remote\",\n    },\n});\nvar triggerId = response.Trigger?.Id;\nConsole.WriteLine($\"{triggerId} {response.Trigger?.Interaction?.Agent}\");\n"
           }
         ]
       }
@@ -4227,6 +4392,11 @@
             "label": "code_execution",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    tool := gaos_interactions.NewTool(gaos_interactions.CodeExecution{})\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"Calculate the first 10 Fibonacci numbers\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "code_execution",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [new CodeExecution()],\n    Input = \"Calculate the first 10 Fibonacci numbers\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -4511,6 +4681,11 @@
             "label": "computer_use",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    tool := gaos_interactions.NewTool(gaos_interactions.ComputerUse{})\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"Find a flight to Tokyo\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "computer_use",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [new ComputerUse()],\n    Input = \"Find a flight to Tokyo\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -6078,6 +6253,11 @@
             "label": "file_search",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n\n    tool := gaos_interactions.NewTool(gaos_interactions.FileSearch{\n        FileSearchStoreNames: []string{store.Name},\n    })\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"What documents are available?\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "file_search",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar storeName = \"fileSearchStores/my-file-search-store\";\n\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [new FileSearch { FileSearchStoreNames = [storeName] }],\n    Input = \"What documents are available?\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -6255,6 +6435,11 @@
             "label": "function_calling",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    function := gaos_interactions.Function{\n        Name:        genai.Ptr(\"get_weather\"),\n        Description: genai.Ptr(\"Get the current weather in a given location\"),\n        Parameters: map[string]any{\n            \"type\": \"object\",\n            \"properties\": map[string]any{\n                \"location\": map[string]any{\n                    \"type\":        \"string\",\n                    \"description\": \"The city and state, e.g. San Francisco, CA\",\n                },\n            },\n            \"required\": []string{\"location\"},\n        },\n    }\n\n    tool := gaos_interactions.NewTool(function)\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"What is the weather like in Boston, MA?\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil {\n        for _, step := range res.Interaction.Steps {\n            if step.FunctionCallStep != nil {\n                fmt.Println(\"Function Call:\", step.FunctionCallStep.Name)\n                fmt.Println(\"Arguments:\", step.FunctionCallStep.Arguments)\n            }\n        }\n    }\n}\n"
+          },
+          {
+            "label": "function_calling",
+            "lang": "csharp",
+            "source": "using System;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar function = new Function\n{\n    Name = \"get_weather\",\n    Description = \"Get the current weather in a given location\",\n    Parameters = new Dictionary<string, object>\n    {\n        [\"type\"] = \"object\",\n        [\"properties\"] = new Dictionary<string, object>\n        {\n            [\"location\"] = new Dictionary<string, object>\n            {\n                [\"type\"] = \"string\",\n                [\"description\"] = \"The city and state, e.g. San Francisco, CA\",\n            },\n        },\n        [\"required\"] = new[] { \"location\" },\n    },\n};\n\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [function],\n    Input = \"What is the weather like in Boston?\",\n});\n\nforeach (var step in response.Interaction?.Steps ?? [])\n{\n    if (step.FunctionCallStep is { } call)\n    {\n        Console.WriteLine($\"Function Call: {call.Name}\");\n        Console.WriteLine($\"Arguments: {JsonSerializer.Serialize(call.Arguments)}\");\n    }\n}\n"
           }
         ]
       },
@@ -6607,6 +6792,11 @@
             "label": "google_maps",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    tool := gaos_interactions.NewTool(gaos_interactions.GoogleMaps{\n        Latitude:  genai.Ptr(37.7749),\n        Longitude: genai.Ptr(-122.4194),\n    })\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"What is the best food near me?\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "google_maps",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [new GoogleMaps { Latitude = 37.7749, Longitude = -122.4194 }],\n    Input = \"What is the best food near me?\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -6886,6 +7076,11 @@
             "label": "google_search",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    tool := gaos_interactions.NewTool(gaos_interactions.GoogleSearch{})\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"Who is the current president of France?\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "google_search",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [new GoogleSearch()],\n    Input = \"Who is the current president of France?\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -7670,7 +7865,8 @@
                   "Disables all cache writes for this turn while still allowing cached-read\nlookups."
                 ]
               }
-            ]
+            ],
+            "writeOnly": true
           },
           "system_instruction": {
             "description": "System instruction for the interaction.",
@@ -8368,6 +8564,11 @@
             "label": "mcp_server",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"os\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    mcpServer := gaos_interactions.MCPServer{\n        Name: genai.Ptr(\"weather_service\"),\n        URL:  genai.Ptr(\"https://gemini-api-demos.uc.r.appspot.com/mcp\"),\n    }\n    tool := gaos_interactions.NewTool(mcpServer)\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"Today is 12-05-2025, what is the temperature today in London?\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "mcp_server",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools =\n    [\n        new MCPServer\n        {\n            Name = \"weather_service\",\n            Url = \"https://gemini-api-demos.uc.r.appspot.com/mcp\",\n        },\n    ],\n    Input = \"Today is 12-05-2025, what is the temperature today in London?\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -10951,6 +11152,11 @@
             "label": "url_context",
             "lang": "go",
             "source": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"google.golang.org/genai\"\n    gaos_interactions \"google.golang.org/genai/interactions/models/interactions\"\n    \"google.golang.org/genai/interactions/models/operations\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    client, err := genai.NewClient(ctx, nil)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    tool := gaos_interactions.NewTool(gaos_interactions.URLContext{})\n\n    body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{\n        Model: gaos_interactions.Model(\"gemini-4-hydrogen\"),\n        Input: genai.Ptr(gaos_interactions.NewInteractionsInput(\"Summarize https://www.example.com\")),\n        Tools: []gaos_interactions.Tool{tool},\n    })\n\n    req := operations.CreateInteractionRequest{\n        Body: body,\n    }\n\n    res, err := client.Interactions.Create(ctx, req)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    if res.Interaction != nil && res.Interaction.OutputText != nil {\n        fmt.Println(*res.Interaction.OutputText)\n    }\n}\n"
+          },
+          {
+            "label": "url_context",
+            "lang": "csharp",
+            "source": "using System;\nusing Google.GenAI;\nusing Google.GenAI.Interactions.Models.Interactions;\n\nvar client = new Client();\nvar response = await client.Interactions.CreateAsync(new CreateModelInteraction\n{\n    Model = \"gemini-4-hydrogen\",\n    Tools = [new URLContext()],\n    Input = \"Summarize https://www.example.com\",\n});\nConsole.WriteLine(response.Interaction?.OutputText);\n"
           }
         ]
       },
@@ -11345,11 +11551,13 @@
                 "type": "string",
                 "enum": [
                   "static",
-                  "agentic"
+                  "agentic",
+                  "auto"
                 ],
                 "x-google-enum-descriptions": [
                   "Fixed-rate frame extraction. All frames placed in context.",
-                  "Model-driven dynamic navigation."
+                  "Model-driven dynamic navigation.",
+                  "The server picks STATIC or AGENTIC for each video based on its\nduration. Short videos are processed statically and long videos\nagentically."
                 ]
               }
             ]

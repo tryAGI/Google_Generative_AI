@@ -12,16 +12,26 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/environments \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "sources": [{<br/>
-        ///       "type": "inline",<br/>
-        ///       "target": "main.py",<br/>
-        ///       "content": "print(\"Hello, World!\")"<br/>
-        ///     }]<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Environments;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Environments.CreateEnvironmentAsync(new CreateEnvironmentRequest<br/>
+        /// {<br/>
+        ///     Sources =<br/>
+        ///     [<br/>
+        ///         new Source<br/>
+        ///         {<br/>
+        ///             Type = SourceType.Inline,<br/>
+        ///             Target = "main.py",<br/>
+        ///             Content = "print('Hello, World!')",<br/>
+        ///         },<br/>
+        ///     ],<br/>
+        /// });<br/>
+        /// var envId = response.EnvironmentResource?.Id;<br/>
+        /// Console.WriteLine(envId);
         /// </remarks>
         global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.Environment> CreateEnvironmentAsync(
 
@@ -36,16 +46,26 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/environments \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "sources": [{<br/>
-        ///       "type": "inline",<br/>
-        ///       "target": "main.py",<br/>
-        ///       "content": "print(\"Hello, World!\")"<br/>
-        ///     }]<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Environments;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var response = await client.Environments.CreateEnvironmentAsync(new CreateEnvironmentRequest<br/>
+        /// {<br/>
+        ///     Sources =<br/>
+        ///     [<br/>
+        ///         new Source<br/>
+        ///         {<br/>
+        ///             Type = SourceType.Inline,<br/>
+        ///             Target = "main.py",<br/>
+        ///             Content = "print('Hello, World!')",<br/>
+        ///         },<br/>
+        ///     ],<br/>
+        /// });<br/>
+        /// var envId = response.EnvironmentResource?.Id;<br/>
+        /// Console.WriteLine(envId);
         /// </remarks>
         global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.AutoSDKHttpResponse<global::Google.Gemini.NextGen.Environment>> CreateEnvironmentAsResponseAsync(
 

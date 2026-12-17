@@ -13,17 +13,23 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/agents \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "id": "research-assistant-abc123",<br/>
-        ///     "base_agent": "antigravity-preview-09-2026",<br/>
-        ///     "description": "A helpful research assistant.",<br/>
-        ///     "system_instruction": "You are a helpful research assistant.",<br/>
-        ///     "base_environment": "remote",<br/>
-        ///     "tools": [{"type": "google_search"}]<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Agents;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var agentId = $"research-assistant-{Guid.NewGuid().ToString("N")[..8]}";<br/>
+        /// var response = await client.Agents.CreateAsync(new Agent<br/>
+        /// {<br/>
+        ///     Id = agentId,<br/>
+        ///     BaseAgent = "antigravity-preview-09-2026",<br/>
+        ///     Description = "A helpful research assistant.",<br/>
+        ///     SystemInstruction = "You are a helpful research assistant.",<br/>
+        ///     BaseEnvironment = "remote",<br/>
+        ///     Tools = [new GoogleSearch()],<br/>
+        /// });<br/>
+        /// Console.WriteLine(response.Agent?.Id);
         /// </remarks>
         global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.Agent> CreateAgentAsync(
             string parent,
@@ -40,17 +46,23 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X POST https://generativelanguage.googleapis.com/v1beta/agents \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Content-Type: application/json" \<br/>
-        ///   -d '{<br/>
-        ///     "id": "research-assistant-abc123",<br/>
-        ///     "base_agent": "antigravity-preview-09-2026",<br/>
-        ///     "description": "A helpful research assistant.",<br/>
-        ///     "system_instruction": "You are a helpful research assistant.",<br/>
-        ///     "base_environment": "remote",<br/>
-        ///     "tools": [{"type": "google_search"}]<br/>
-        ///   }'
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// using Google.GenAI.Interactions.Models.Agents;<br/>
+        /// using Google.GenAI.Interactions.Models.Interactions;<br/>
+        /// using HttpOptions = Google.GenAI.Types.HttpOptions;<br/>
+        /// var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });<br/>
+        /// var agentId = $"research-assistant-{Guid.NewGuid().ToString("N")[..8]}";<br/>
+        /// var response = await client.Agents.CreateAsync(new Agent<br/>
+        /// {<br/>
+        ///     Id = agentId,<br/>
+        ///     BaseAgent = "antigravity-preview-09-2026",<br/>
+        ///     Description = "A helpful research assistant.",<br/>
+        ///     SystemInstruction = "You are a helpful research assistant.",<br/>
+        ///     BaseEnvironment = "remote",<br/>
+        ///     Tools = [new GoogleSearch()],<br/>
+        /// });<br/>
+        /// Console.WriteLine(response.Agent?.Id);
         /// </remarks>
         global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.AutoSDKHttpResponse<global::Google.Gemini.NextGen.Agent>> CreateAgentAsResponseAsync(
             string parent,

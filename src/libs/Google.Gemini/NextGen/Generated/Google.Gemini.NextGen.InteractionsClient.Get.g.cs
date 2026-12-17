@@ -61,9 +61,11 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X GET "https://generativelanguage.googleapis.com/v1beta/interactions/$INTERACTION_ID" \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Api-Revision: 2026-05-20"
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// var client = new Client();<br/>
+        /// var response = await client.Interactions.GetAsync(interactionId);<br/>
+        /// Console.WriteLine(response.Interaction?.Status.Value);
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.Interaction> GetAsync(
             string apiVersion,
@@ -98,9 +100,11 @@ namespace Google.Gemini.NextGen
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Google.Gemini.NextGen.ApiException"></exception>
         /// <remarks>
-        /// curl -X GET "https://generativelanguage.googleapis.com/v1beta/interactions/$INTERACTION_ID" \<br/>
-        ///   -H "x-goog-api-key: $GEMINI_API_KEY" \<br/>
-        ///   -H "Api-Revision: 2026-05-20"
+        /// using System;<br/>
+        /// using Google.GenAI;<br/>
+        /// var client = new Client();<br/>
+        /// var response = await client.Interactions.GetAsync(interactionId);<br/>
+        /// Console.WriteLine(response.Interaction?.Status.Value);
         /// </remarks>
         public async global::System.Threading.Tasks.Task<global::Google.Gemini.NextGen.AutoSDKHttpResponse<global::Google.Gemini.NextGen.Interaction>> GetAsResponseAsync(
             string apiVersion,
