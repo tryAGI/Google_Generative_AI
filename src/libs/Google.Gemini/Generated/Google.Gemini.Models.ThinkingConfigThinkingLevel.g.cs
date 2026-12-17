@@ -17,6 +17,10 @@ namespace Google.Gemini
         /// </summary>
         Low,
         /// <summary>
+        /// Maximum thinking level.
+        /// </summary>
+        Max,
+        /// <summary>
         /// Medium thinking level.
         /// </summary>
         Medium,
@@ -48,6 +52,7 @@ namespace Google.Gemini
             {
                 ThinkingConfigThinkingLevel.High => "HIGH",
                 ThinkingConfigThinkingLevel.Low => "LOW",
+                ThinkingConfigThinkingLevel.Max => "MAX",
                 ThinkingConfigThinkingLevel.Medium => "MEDIUM",
                 ThinkingConfigThinkingLevel.Minimal => "MINIMAL",
                 ThinkingConfigThinkingLevel.ThinkingLevelUnspecified => "THINKING_LEVEL_UNSPECIFIED",
@@ -64,6 +69,7 @@ namespace Google.Gemini
             {
                 "HIGH" => ThinkingConfigThinkingLevel.High,
                 "LOW" => ThinkingConfigThinkingLevel.Low,
+                "MAX" => ThinkingConfigThinkingLevel.Max,
                 "MEDIUM" => ThinkingConfigThinkingLevel.Medium,
                 "MINIMAL" => ThinkingConfigThinkingLevel.Minimal,
                 "THINKING_LEVEL_UNSPECIFIED" => ThinkingConfigThinkingLevel.ThinkingLevelUnspecified,
