@@ -9,6 +9,18 @@ namespace Google.Gemini
     public sealed partial class AutomaticActivityDetection
     {
         /// <summary>
+        /// Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("silenceDurationMs")]
+        public int? SilenceDurationMs { get; set; }
+
+        /// <summary>
+        /// Optional. If enabled (the default), detected voice and text input count as activity. If disabled, the client must send activity signals.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+        public bool? Disabled { get; set; }
+
+        /// <summary>
         /// Optional. Determines how likely detected speech is ended.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("endOfSpeechSensitivity")]
@@ -29,18 +41,6 @@ namespace Google.Gemini
         public int? PrefixPaddingMs { get; set; }
 
         /// <summary>
-        /// Optional. If enabled (the default), detected voice and text input count as activity. If disabled, the client must send activity signals.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
-        public bool? Disabled { get; set; }
-
-        /// <summary>
-        /// Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("silenceDurationMs")]
-        public int? SilenceDurationMs { get; set; }
-
-        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -49,6 +49,12 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="AutomaticActivityDetection" /> class.
         /// </summary>
+        /// <param name="silenceDurationMs">
+        /// Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
+        /// </param>
+        /// <param name="disabled">
+        /// Optional. If enabled (the default), detected voice and text input count as activity. If disabled, the client must send activity signals.
+        /// </param>
         /// <param name="endOfSpeechSensitivity">
         /// Optional. Determines how likely detected speech is ended.
         /// </param>
@@ -58,27 +64,21 @@ namespace Google.Gemini
         /// <param name="prefixPaddingMs">
         /// Optional. The duration of audio in milliseconds to include before speech is detected. This look-back ensures the model captures the full onset of speech, including the first syllable, which may start before voice activity detection triggers. A smaller value may cause the beginning of words to be clipped.
         /// </param>
-        /// <param name="disabled">
-        /// Optional. If enabled (the default), detected voice and text input count as activity. If disabled, the client must send activity signals.
-        /// </param>
-        /// <param name="silenceDurationMs">
-        /// Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AutomaticActivityDetection(
+            int? silenceDurationMs,
+            bool? disabled,
             global::Google.Gemini.AutomaticActivityDetectionEndOfSpeechSensitivity? endOfSpeechSensitivity,
             global::Google.Gemini.AutomaticActivityDetectionStartOfSpeechSensitivity? startOfSpeechSensitivity,
-            int? prefixPaddingMs,
-            bool? disabled,
-            int? silenceDurationMs)
+            int? prefixPaddingMs)
         {
+            this.SilenceDurationMs = silenceDurationMs;
+            this.Disabled = disabled;
             this.EndOfSpeechSensitivity = endOfSpeechSensitivity;
             this.StartOfSpeechSensitivity = startOfSpeechSensitivity;
             this.PrefixPaddingMs = prefixPaddingMs;
-            this.Disabled = disabled;
-            this.SilenceDurationMs = silenceDurationMs;
         }
 
         /// <summary>

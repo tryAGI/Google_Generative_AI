@@ -28,18 +28,18 @@ namespace Google.Gemini
         public global::Google.Gemini.Dataset? TrainingData { get; set; }
 
         /// <summary>
-        /// Output only. The timestamp when tuning this model completed.<br/>
-        /// Included only in responses
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("completeTime")]
-        public string? CompleteTime { get; set; }
-
-        /// <summary>
         /// Output only. Metrics collected during tuning.<br/>
         /// Included only in responses
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("snapshots")]
         public global::System.Collections.Generic.IList<global::Google.Gemini.TuningSnapshot>? Snapshots { get; set; }
+
+        /// <summary>
+        /// Output only. The timestamp when tuning this model completed.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("completeTime")]
+        public string? CompleteTime { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -60,12 +60,12 @@ namespace Google.Gemini
         /// <param name="trainingData">
         /// Dataset for training or validation.
         /// </param>
-        /// <param name="completeTime">
-        /// Output only. The timestamp when tuning this model completed.<br/>
-        /// Included only in responses
-        /// </param>
         /// <param name="snapshots">
         /// Output only. Metrics collected during tuning.<br/>
+        /// Included only in responses
+        /// </param>
+        /// <param name="completeTime">
+        /// Output only. The timestamp when tuning this model completed.<br/>
         /// Included only in responses
         /// </param>
 #if NET7_0_OR_GREATER
@@ -75,14 +75,14 @@ namespace Google.Gemini
             string? startTime,
             global::Google.Gemini.Hyperparameters? hyperparameters,
             global::Google.Gemini.Dataset? trainingData,
-            string? completeTime,
-            global::System.Collections.Generic.IList<global::Google.Gemini.TuningSnapshot>? snapshots)
+            global::System.Collections.Generic.IList<global::Google.Gemini.TuningSnapshot>? snapshots,
+            string? completeTime)
         {
             this.StartTime = startTime;
             this.Hyperparameters = hyperparameters;
             this.TrainingData = trainingData;
-            this.CompleteTime = completeTime;
             this.Snapshots = snapshots;
+            this.CompleteTime = completeTime;
         }
 
         /// <summary>

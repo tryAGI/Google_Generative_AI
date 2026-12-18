@@ -9,24 +9,18 @@ namespace Google.Gemini
     public sealed partial class Environment
     {
         /// <summary>
-        /// Network egress mode.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("networkMode")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.EnvironmentNetworkModeJsonConverter))]
-        public global::Google.Gemini.EnvironmentNetworkMode? NetworkMode { get; set; }
-
-        /// <summary>
-        /// Network egress configuration for the environment.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("networkAllowlist")]
-        public global::Google.Gemini.EnvironmentNetworkEgressAllowlist? NetworkAllowlist { get; set; }
-
-        /// <summary>
-        /// Output only. The number of files in the environment, output only.<br/>
+        /// Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.<br/>
         /// Included only in responses
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("fileCount")]
-        public string? FileCount { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("environmentKey")]
+        public string? EnvironmentKey { get; set; }
+
+        /// <summary>
+        /// Required. Output only. The ID of the environment.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("id")]
+        public string? Id { get; set; }
 
         /// <summary>
         /// Output only. The compute lifecycle mode for this environment.<br/>
@@ -35,41 +29,6 @@ namespace Google.Gemini
         [global::System.Text.Json.Serialization.JsonPropertyName("mode")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.EnvironmentModeJsonConverter))]
         public global::Google.Gemini.EnvironmentMode? Mode { get; set; }
-
-        /// <summary>
-        /// Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.<br/>
-        /// Included only in responses
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("environmentKey")]
-        public string? EnvironmentKey { get; set; }
-
-        /// <summary>
-        /// Output only. The total size of the environment files in bytes, output only.<br/>
-        /// Included only in responses
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("sizeBytes")]
-        public string? SizeBytes { get; set; }
-
-        /// <summary>
-        /// Output only. The status of the environment container.<br/>
-        /// Included only in responses
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.EnvironmentStatusJsonConverter))]
-        public global::Google.Gemini.EnvironmentStatus? Status { get; set; }
-
-        /// <summary>
-        /// Sources to be mounted into the environment.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("sources")]
-        public global::System.Collections.Generic.IList<global::Google.Gemini.Source>? Sources { get; set; }
-
-        /// <summary>
-        /// Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).<br/>
-        /// Included only in responses
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("updated")]
-        public string? Updated { get; set; }
 
         /// <summary>
         /// Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).<br/>
@@ -86,11 +45,52 @@ namespace Google.Gemini
         public object? CustomConfig { get; set; }
 
         /// <summary>
-        /// Required. Output only. The ID of the environment.<br/>
+        /// Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).<br/>
         /// Included only in responses
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("id")]
-        public string? Id { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("updated")]
+        public string? Updated { get; set; }
+
+        /// <summary>
+        /// Output only. The number of files in the environment, output only.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("fileCount")]
+        public string? FileCount { get; set; }
+
+        /// <summary>
+        /// Network egress mode.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("networkMode")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.EnvironmentNetworkModeJsonConverter))]
+        public global::Google.Gemini.EnvironmentNetworkMode? NetworkMode { get; set; }
+
+        /// <summary>
+        /// Sources to be mounted into the environment.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sources")]
+        public global::System.Collections.Generic.IList<global::Google.Gemini.Source>? Sources { get; set; }
+
+        /// <summary>
+        /// Output only. The status of the environment container.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("status")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.EnvironmentStatusJsonConverter))]
+        public global::Google.Gemini.EnvironmentStatus? Status { get; set; }
+
+        /// <summary>
+        /// Network egress configuration for the environment.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("networkAllowlist")]
+        public global::Google.Gemini.EnvironmentNetworkEgressAllowlist? NetworkAllowlist { get; set; }
+
+        /// <summary>
+        /// Output only. The total size of the environment files in bytes, output only.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sizeBytes")]
+        public string? SizeBytes { get; set; }
 
         /// <summary>
         /// Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).<br/>
@@ -108,37 +108,16 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="Environment" /> class.
         /// </summary>
-        /// <param name="networkMode">
-        /// Network egress mode.
-        /// </param>
-        /// <param name="networkAllowlist">
-        /// Network egress configuration for the environment.
-        /// </param>
-        /// <param name="fileCount">
-        /// Output only. The number of files in the environment, output only.<br/>
-        /// Included only in responses
-        /// </param>
-        /// <param name="mode">
-        /// Output only. The compute lifecycle mode for this environment.<br/>
-        /// Included only in responses
-        /// </param>
         /// <param name="environmentKey">
         /// Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.<br/>
         /// Included only in responses
         /// </param>
-        /// <param name="sizeBytes">
-        /// Output only. The total size of the environment files in bytes, output only.<br/>
+        /// <param name="id">
+        /// Required. Output only. The ID of the environment.<br/>
         /// Included only in responses
         /// </param>
-        /// <param name="status">
-        /// Output only. The status of the environment container.<br/>
-        /// Included only in responses
-        /// </param>
-        /// <param name="sources">
-        /// Sources to be mounted into the environment.
-        /// </param>
-        /// <param name="updated">
-        /// Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).<br/>
+        /// <param name="mode">
+        /// Output only. The compute lifecycle mode for this environment.<br/>
         /// Included only in responses
         /// </param>
         /// <param name="created">
@@ -149,8 +128,29 @@ namespace Google.Gemini
         /// Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.<br/>
         /// Included only in responses
         /// </param>
-        /// <param name="id">
-        /// Required. Output only. The ID of the environment.<br/>
+        /// <param name="updated">
+        /// Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).<br/>
+        /// Included only in responses
+        /// </param>
+        /// <param name="fileCount">
+        /// Output only. The number of files in the environment, output only.<br/>
+        /// Included only in responses
+        /// </param>
+        /// <param name="networkMode">
+        /// Network egress mode.
+        /// </param>
+        /// <param name="sources">
+        /// Sources to be mounted into the environment.
+        /// </param>
+        /// <param name="status">
+        /// Output only. The status of the environment container.<br/>
+        /// Included only in responses
+        /// </param>
+        /// <param name="networkAllowlist">
+        /// Network egress configuration for the environment.
+        /// </param>
+        /// <param name="sizeBytes">
+        /// Output only. The total size of the environment files in bytes, output only.<br/>
         /// Included only in responses
         /// </param>
         /// <param name="lastAccessed">
@@ -161,32 +161,32 @@ namespace Google.Gemini
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public Environment(
-            global::Google.Gemini.EnvironmentNetworkMode? networkMode,
-            global::Google.Gemini.EnvironmentNetworkEgressAllowlist? networkAllowlist,
-            string? fileCount,
-            global::Google.Gemini.EnvironmentMode? mode,
             string? environmentKey,
-            string? sizeBytes,
-            global::Google.Gemini.EnvironmentStatus? status,
-            global::System.Collections.Generic.IList<global::Google.Gemini.Source>? sources,
-            string? updated,
+            string? id,
+            global::Google.Gemini.EnvironmentMode? mode,
             string? created,
             object? customConfig,
-            string? id,
+            string? updated,
+            string? fileCount,
+            global::Google.Gemini.EnvironmentNetworkMode? networkMode,
+            global::System.Collections.Generic.IList<global::Google.Gemini.Source>? sources,
+            global::Google.Gemini.EnvironmentStatus? status,
+            global::Google.Gemini.EnvironmentNetworkEgressAllowlist? networkAllowlist,
+            string? sizeBytes,
             string? lastAccessed)
         {
-            this.NetworkMode = networkMode;
-            this.NetworkAllowlist = networkAllowlist;
-            this.FileCount = fileCount;
-            this.Mode = mode;
             this.EnvironmentKey = environmentKey;
-            this.SizeBytes = sizeBytes;
-            this.Status = status;
-            this.Sources = sources;
-            this.Updated = updated;
+            this.Id = id;
+            this.Mode = mode;
             this.Created = created;
             this.CustomConfig = customConfig;
-            this.Id = id;
+            this.Updated = updated;
+            this.FileCount = fileCount;
+            this.NetworkMode = networkMode;
+            this.Sources = sources;
+            this.Status = status;
+            this.NetworkAllowlist = networkAllowlist;
+            this.SizeBytes = sizeBytes;
             this.LastAccessed = lastAccessed;
         }
 

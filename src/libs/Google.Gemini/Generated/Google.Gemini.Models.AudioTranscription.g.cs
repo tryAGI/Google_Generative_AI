@@ -9,10 +9,10 @@ namespace Google.Gemini
     public sealed partial class AudioTranscription
     {
         /// <summary>
-        /// Optional. A label identifying the speaker of this audio segment (e.g. "spk_1", "spk_2"). Present when diarization is set.
+        /// Optional. Detailed word-level transcriptions and timing details. Present when word_timestamp is set.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("speakerLabel")]
-        public string? SpeakerLabel { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("words")]
+        public global::System.Collections.Generic.IList<global::Google.Gemini.WordInfo>? Words { get; set; }
 
         /// <summary>
         /// Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
@@ -21,16 +21,16 @@ namespace Google.Gemini
         public string? LanguageCode { get; set; }
 
         /// <summary>
-        /// Optional. Detailed word-level transcriptions and timing details. Present when word_timestamp is set.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("words")]
-        public global::System.Collections.Generic.IList<global::Google.Gemini.WordInfo>? Words { get; set; }
-
-        /// <summary>
         /// Required. The transcription text of this audio segment.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("text")]
         public string? Text { get; set; }
+
+        /// <summary>
+        /// Optional. A label identifying the speaker of this audio segment (e.g. "spk_1", "spk_2"). Present when diarization is set.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("speakerLabel")]
+        public string? SpeakerLabel { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -41,31 +41,31 @@ namespace Google.Gemini
         /// <summary>
         /// Initializes a new instance of the <see cref="AudioTranscription" /> class.
         /// </summary>
-        /// <param name="speakerLabel">
-        /// Optional. A label identifying the speaker of this audio segment (e.g. "spk_1", "spk_2"). Present when diarization is set.
+        /// <param name="words">
+        /// Optional. Detailed word-level transcriptions and timing details. Present when word_timestamp is set.
         /// </param>
         /// <param name="languageCode">
         /// Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
         /// </param>
-        /// <param name="words">
-        /// Optional. Detailed word-level transcriptions and timing details. Present when word_timestamp is set.
-        /// </param>
         /// <param name="text">
         /// Required. The transcription text of this audio segment.
+        /// </param>
+        /// <param name="speakerLabel">
+        /// Optional. A label identifying the speaker of this audio segment (e.g. "spk_1", "spk_2"). Present when diarization is set.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public AudioTranscription(
-            string? speakerLabel,
-            string? languageCode,
             global::System.Collections.Generic.IList<global::Google.Gemini.WordInfo>? words,
-            string? text)
+            string? languageCode,
+            string? text,
+            string? speakerLabel)
         {
-            this.SpeakerLabel = speakerLabel;
-            this.LanguageCode = languageCode;
             this.Words = words;
+            this.LanguageCode = languageCode;
             this.Text = text;
+            this.SpeakerLabel = speakerLabel;
         }
 
         /// <summary>
