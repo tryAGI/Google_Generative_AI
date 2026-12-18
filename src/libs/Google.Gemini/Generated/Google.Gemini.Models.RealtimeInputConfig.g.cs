@@ -22,17 +22,17 @@ namespace Google.Gemini
         public bool? InterimTranscriptTimestampEnabled { get; set; }
 
         /// <summary>
-        /// Configures automatic detection of activity.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("automaticActivityDetection")]
-        public global::Google.Gemini.AutomaticActivityDetection? AutomaticActivityDetection { get; set; }
-
-        /// <summary>
         /// Optional. Defines what effect activity has.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("activityHandling")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Google.Gemini.JsonConverters.RealtimeInputConfigActivityHandlingJsonConverter))]
         public global::Google.Gemini.RealtimeInputConfigActivityHandling? ActivityHandling { get; set; }
+
+        /// <summary>
+        /// Configures automatic detection of activity.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("automaticActivityDetection")]
+        public global::Google.Gemini.AutomaticActivityDetection? AutomaticActivityDetection { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -49,11 +49,11 @@ namespace Google.Gemini
         /// <param name="interimTranscriptTimestampEnabled">
         /// Optional. Configures interim transcript timestamps.
         /// </param>
-        /// <param name="automaticActivityDetection">
-        /// Configures automatic detection of activity.
-        /// </param>
         /// <param name="activityHandling">
         /// Optional. Defines what effect activity has.
+        /// </param>
+        /// <param name="automaticActivityDetection">
+        /// Configures automatic detection of activity.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -61,13 +61,13 @@ namespace Google.Gemini
         public RealtimeInputConfig(
             global::Google.Gemini.RealtimeInputConfigTurnCoverage? turnCoverage,
             bool? interimTranscriptTimestampEnabled,
-            global::Google.Gemini.AutomaticActivityDetection? automaticActivityDetection,
-            global::Google.Gemini.RealtimeInputConfigActivityHandling? activityHandling)
+            global::Google.Gemini.RealtimeInputConfigActivityHandling? activityHandling,
+            global::Google.Gemini.AutomaticActivityDetection? automaticActivityDetection)
         {
             this.TurnCoverage = turnCoverage;
             this.InterimTranscriptTimestampEnabled = interimTranscriptTimestampEnabled;
-            this.AutomaticActivityDetection = automaticActivityDetection;
             this.ActivityHandling = activityHandling;
+            this.AutomaticActivityDetection = automaticActivityDetection;
         }
 
         /// <summary>
