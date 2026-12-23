@@ -1,6 +1,6 @@
 namespace Google.Gemini.IntegrationTests;
 
-[TestClass]
+[LiveApiTestClass]
 public partial class Tests
 {
     private static int _isDotEnvLoaded;
