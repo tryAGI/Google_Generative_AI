@@ -90,8 +90,8 @@ if (decision.GetNoul("urgent").Noul > 0.8)
 - Audio is judged directly, so questions about tone, pacing, or background sound
   need no transcript.
 - `MediaResolution.UltraHigh` is for images only; video and PDFs go up to `High`.
-- Use `ImageUri`, `AudioUri`, `VideoUri`, and `PdfUri` for Files API or HTTPS
-  URLs. `VideoUri` also takes YouTube links.
+- Pass a `Uri` instead of bytes for Files API or HTTPS sources. `Video` also takes
+  YouTube links.
 - Decision 2 is the default. Recalibrate thresholds that were tuned on Decision 1:
   the two models distribute probabilities differently.
 

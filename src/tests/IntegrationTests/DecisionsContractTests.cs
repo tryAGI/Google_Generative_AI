@@ -31,7 +31,7 @@ public partial class Tests
                 DecisionInputs.Text("A support call."),
                 DecisionInputs.Image([1], ImageContentMimeType.ImageWebp, MediaResolution.UltraHigh),
                 DecisionInputs.Audio([2], AudioContentMimeType.AudioWav),
-                DecisionInputs.VideoUri("https://www.youtube.com/watch?v=test", resolution: MediaResolution.Low),
+                DecisionInputs.Video(new Uri("https://www.youtube.com/watch?v=test"), resolution: MediaResolution.Low),
                 DecisionInputs.Pdf([3], MediaResolution.High),
             ],
             new Dictionary<string, Question>

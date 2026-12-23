@@ -28,8 +28,8 @@ public static class DecisionInputs
         new ImageContent { Type = "image", Data = Require(data), MimeType = mimeType, Resolution = resolution };
 
     /// <summary>An image from the Files API or a public HTTPS URL.</summary>
-    public static DecisionInputContent ImageUri(
-        string uri, ImageContentMimeType? mimeType = null, MediaResolution? resolution = null) =>
+    public static DecisionInputContent Image(
+        Uri uri, ImageContentMimeType? mimeType = null, MediaResolution? resolution = null) =>
         new ImageContent { Type = "image", Uri = Require(uri), MimeType = mimeType, Resolution = resolution };
 
     /// <summary>Inline audio. The model hears it directly, so tone and pacing can be judged without a transcript.</summary>
@@ -37,7 +37,7 @@ public static class DecisionInputs
         new AudioContent { Type = "audio", Data = Require(data), MimeType = mimeType };
 
     /// <summary>Audio from the Files API or a public HTTPS URL.</summary>
-    public static DecisionInputContent AudioUri(string uri, AudioContentMimeType? mimeType = null) =>
+    public static DecisionInputContent Audio(Uri uri, AudioContentMimeType? mimeType = null) =>
         new AudioContent { Type = "audio", Uri = Require(uri), MimeType = mimeType };
 
     /// <summary>An inline video. The API does not accept <see cref="MediaResolution.UltraHigh"/> for video.</summary>
@@ -49,8 +49,8 @@ public static class DecisionInputs
         };
 
     /// <summary>A video from the Files API, YouTube or a public HTTPS URL.</summary>
-    public static DecisionInputContent VideoUri(
-        string uri, VideoContentMimeType? mimeType = null, MediaResolution? resolution = null) =>
+    public static DecisionInputContent Video(
+        Uri uri, VideoContentMimeType? mimeType = null, MediaResolution? resolution = null) =>
         new VideoContent
         {
             Type = "video", Uri = Require(uri), MimeType = mimeType, Resolution = RequireUpToHigh(resolution),
@@ -65,7 +65,7 @@ public static class DecisionInputs
         };
 
     /// <summary>A PDF from the Files API or a public HTTPS URL.</summary>
-    public static DecisionInputContent PdfUri(string uri, MediaResolution? resolution = null) =>
+    public static DecisionInputContent Pdf(Uri uri, MediaResolution? resolution = null) =>
         new DocumentContent
         {
             Type = "document", Uri = Require(uri), MimeType = DocumentContentMimeType.ApplicationPdf,
@@ -108,10 +108,10 @@ public static class DecisionInputs
         return data.Length > 0 ? data : throw new ArgumentException("Media must not be empty.", nameof(data));
     }
 
-    private static string Require(string uri)
+    private static string Require(Uri uri)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(uri);
-        return uri;
+        ArgumentNullException.ThrowIfNull(uri);
+        return uri.IsAbsoluteUri ? uri.AbsoluteUri : throw new ArgumentException("A media URI must be absolute.", nameof(uri));
     }
 
     private static MediaResolution? RequireUpToHigh(MediaResolution? resolution) =>
