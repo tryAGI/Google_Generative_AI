@@ -7,14 +7,7 @@ This example assumes `using Google.Gemini;` is in scope and `apiKey` contains yo
 ```csharp
 using var client = new GeminiClient(apiKey);
 
-try
-{
-    var result = await client.GenerateImageAsync(
-        prompt: "A simple red circle on a white background",
-        imageSize: "1K");
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var result = await client.GenerateImageAsync(
+    prompt: "A simple red circle on a white background",
+    imageSize: "1K");
 ```

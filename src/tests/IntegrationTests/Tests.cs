@@ -105,34 +105,5 @@ public partial class Tests
         return null;
     }
 
-    // 429s from Gemini are usually the free-tier daily cap (~10 TTS calls/day
-    // on `gemini-3.1-flash-tts-preview`). Treating them as inconclusive lets
-    // the suite pass once you've exhausted the quota for the day.
-    private static bool IsTransientAvailabilityIssue(ApiException ex)
-    {
-        if (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-        {
-            return true;
-        }
-
-        if (ex.StatusCode is not System.Net.HttpStatusCode.ServiceUnavailable)
-        {
-            return false;
-        }
-
-        return ex.Message.Contains("experiencing high demand", StringComparison.OrdinalIgnoreCase) ||
-               ex.Message.Contains("\"status\": \"UNAVAILABLE\"", StringComparison.OrdinalIgnoreCase) ||
-               ex.Message.Contains("Please try again later", StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static void AssertTransientAvailability(ApiException ex)
-    {
-        var label = ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests
-            ? "Rate limited"
-            : "Temporarily unavailable";
-
-        Assert.Inconclusive($"{label}: {ex.Message[..Math.Min(ex.Message.Length, 200)]}");
-    }
-
     private static GeminiClient CreateTestClient() => new(apiKey: "test-key");
 }

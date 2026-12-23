@@ -38,10 +38,6 @@ public partial class Tests
             response.Text.Should().NotBeNullOrWhiteSpace();
             response.ModelId.Should().NotBeNullOrWhiteSpace();
         }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
         catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                                       ex.Message.Contains("only be used for TTS"))
         {

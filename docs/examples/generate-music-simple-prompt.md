@@ -14,9 +14,6 @@ try
         prompt: "A cheerful acoustic guitar melody with a light percussion beat, major key, 120 BPM");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
 }

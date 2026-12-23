@@ -16,34 +16,27 @@ public partial class Tests
         using var client = GetAuthenticatedClient();
         var modelId = GetGenerateContentModelId();
 
-        try
-        {
-            IChatClient chatClient = client;
-            var updates = chatClient.GetStreamingResponseAsync(
-                messages:
-                [
-                    new ChatMessage(ChatRole.User, "Generate 5 random words.")
-                ],
-                options: new ChatOptions
-                {
-                    ModelId = modelId,
-                });
-
-            var deltas = new List<string>();
-            await foreach (var update in updates)
+        IChatClient chatClient = client;
+        var updates = chatClient.GetStreamingResponseAsync(
+            messages:
+            [
+                new ChatMessage(ChatRole.User, "Generate 5 random words.")
+            ],
+            options: new ChatOptions
             {
-                if (!string.IsNullOrWhiteSpace(update.Text))
-                {
-                    deltas.Add(update.Text);
-                }
-            }
+                ModelId = modelId,
+            });
 
-            deltas.Should().NotBeEmpty("a successful SSE response must contain a text delta");
-            string.Concat(deltas).Should().NotBeNullOrWhiteSpace();
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
+        var deltas = new List<string>();
+        await foreach (var update in updates)
         {
-            AssertTransientAvailability(ex);
+            if (!string.IsNullOrWhiteSpace(update.Text))
+            {
+                deltas.Add(update.Text);
+            }
         }
+
+        deltas.Should().NotBeEmpty("a successful SSE response must contain a text delta");
+        string.Concat(deltas).Should().NotBeNullOrWhiteSpace();
     }
 }

@@ -37,6 +37,9 @@ try
         }
     }
 
+    if (!receivedResponse)
+    {
+    }
 }
 catch (WebSocketException ex)
 {

@@ -13,19 +13,12 @@ public partial class Tests
     {
         using var client = GetAuthenticatedClient();
 
-        try
-        {
-            var result = await client.GenerateImageAsync(
-                prompt: "A landscape with mountains",
-                imageSize: "1K",
-                aspectRatio: "16:9");
+        var result = await client.GenerateImageAsync(
+            prompt: "A landscape with mountains",
+            imageSize: "1K",
+            aspectRatio: "16:9");
 
-            result.HasImage.Should().BeTrue();
-            result.ImageData.Should().NotBeNullOrEmpty();
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        result.HasImage.Should().BeTrue();
+        result.ImageData.Should().NotBeNullOrEmpty();
     }
 }

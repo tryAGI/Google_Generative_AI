@@ -16,22 +16,15 @@ public partial class Tests
         using var client = GetAuthenticatedClient();
         var modelId = GetEmbeddingModelId();
 
-        try
-        {
-            IEmbeddingGenerator<string, Embedding<float>> generator = client;
-            var result = await generator.GenerateAsync(
-                values: ["Hello, world!"],
-                options: new EmbeddingGenerationOptions
-                {
-                    ModelId = modelId,
-                });
+        IEmbeddingGenerator<string, Embedding<float>> generator = client;
+        var result = await generator.GenerateAsync(
+            values: ["Hello, world!"],
+            options: new EmbeddingGenerationOptions
+            {
+                ModelId = modelId,
+            });
 
-            result.Should().ContainSingle();
-            result[0].Vector.Length.Should().BeGreaterThan(0);
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        result.Should().ContainSingle();
+        result[0].Vector.Length.Should().BeGreaterThan(0);
     }
 }

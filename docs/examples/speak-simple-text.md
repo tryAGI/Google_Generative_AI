@@ -9,13 +9,11 @@ using var client = new GeminiClient(apiKey);
 
 try
 {
-    var result = await client.SpeakAsync(
-        text: "Say cheerfully: Hello, this is a test of text to speech. Have a wonderful day!",
-        voiceName: "Puck");
+    var result = await client.SpeakAdvancedAsync(
+        text: "Hello, this is a test of text to speech. Have a wonderful day!",
+        voiceName: "Puck",
+        style: "cheerful and friendly");
 
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                               ex.Message.Contains("only be used for TTS"))

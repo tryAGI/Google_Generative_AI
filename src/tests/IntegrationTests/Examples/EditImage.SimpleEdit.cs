@@ -13,27 +13,20 @@ public partial class Tests
     {
         using var client = GetAuthenticatedClient();
 
-        try
-        {
-            // First generate an image to edit
-            var original = await client.GenerateImageAsync(
-                prompt: "A plain white background",
-                imageSize: "1K");
+        // First generate an image to edit
+        var original = await client.GenerateImageAsync(
+            prompt: "A plain white background",
+            imageSize: "1K");
 
-            original.HasImage.Should().BeTrue("need a source image to edit");
+        original.HasImage.Should().BeTrue("need a source image to edit");
 
-            var edited = await client.EditImageAsync(
-                prompt: "Add a red circle in the center",
-                imageData: original.ImageData!,
-                mimeType: original.MimeType ?? "image/png",
-                imageSize: "1K");
+        var edited = await client.EditImageAsync(
+            prompt: "Add a red circle in the center",
+            imageData: original.ImageData!,
+            mimeType: original.MimeType ?? "image/png",
+            imageSize: "1K");
 
-            edited.HasImage.Should().BeTrue();
-            edited.ImageData.Should().NotBeNullOrEmpty();
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        edited.HasImage.Should().BeTrue();
+        edited.ImageData.Should().NotBeNullOrEmpty();
     }
 }

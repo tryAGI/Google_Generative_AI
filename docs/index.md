@@ -6,12 +6,15 @@
 [![Discord](https://img.shields.io/discord/1115206893015662663?label=Discord&logo=discord&logoColor=white&color=d82679)](https://discord.gg/Ca2xhfBf3v)
 
 ## Features 🔥
-- Fully generated C# SDK based on [official Google.Gemini OpenAPI specification](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta) using [AutoSDK](https://github.com/HavenDV/AutoSDK)
+- Generated C# clients based on Google's [Discovery contract](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta) and [Interactions OpenAPI contract](https://ai.google.dev/static/api/interactions.openapi.json) using [AutoSDK](https://github.com/HavenDV/AutoSDK)
 - Same day update to support new features
 - Updated and supported automatically if there are no breaking changes
 - All modern .NET features - nullability, trimming, NativeAOT, etc.
-- Support .Net Framework/.Net Standard 2.0
-- Microsoft.Extensions.AI `IChatClient` and `IEmbeddingGenerator` support
+- Target `net10.0`
+- Microsoft.Extensions.AI `IChatClient`, `IEmbeddingGenerator` and `ISpeechToTextClient` support
+- Gemini 3.8 Flash and Flash-Lite TTS, the Voices API, and WAV or PCM output
+- Typed Interactions, agents, triggers, webhooks, credentials, and environments through `GeminiNextGenClient`
+- Google Cloud Gemini 3.8 Live Avatar through `GeminiCloudLiveClient`
 
 ### Usage
 ```csharp
@@ -26,6 +29,7 @@ The SDK implements [`IChatClient`](https://learn.microsoft.com/en-us/dotnet/api/
 ```csharp
 using Google.Gemini;
 using Microsoft.Extensions.AI;
+#pragma warning disable MEAI001 // ISpeechToTextClient is evaluation API
 
 // IChatClient
 IChatClient chatClient = new GeminiClient(apiKey);
@@ -38,7 +42,66 @@ IEmbeddingGenerator<string, Embedding<float>> generator = new GeminiClient(apiKe
 var embeddings = await generator.GenerateAsync(
     ["Hello, world!"],
     new EmbeddingGenerationOptions { ModelId = "gemini-embedding-001" });
+
+// ISpeechToTextClient
+ISpeechToTextClient stt = new GeminiClient(apiKey);
+using var wav = File.OpenRead("speech.wav");
+var transcription = await stt.GetTextAsync(wav);
 ```
+
+### Text-to-Speech and Speech-to-Text
+
+`SpeakAsync` defaults to `gemini-3.8-flash-lite-tts`; choose
+`gemini-3.8-flash-tts` for more expressive speech. Gemini 3.8 returns WAV by
+default, which `WriteWavFile` saves without adding a second header:
+
+```csharp
+using Google.Gemini;
+
+using var client = new GeminiClient(apiKey);
+
+var result = await client.SpeakAdvancedAsync(
+    text: "Hello! This is Gemini.",
+    voiceName: GeminiVoices.Puck,
+    style: "cheerful and friendly");
+
+Console.WriteLine($"{result.AudioData!.Length} bytes, {result.MimeType}");
+result.WriteWavFile("speech.wav");
+```
+
+`GeminiAudioTags` exposes constants for the commonly supported inline audio tags
+(emotion / style / delivery / pacing). `GeminiVoices` lists all 30 prebuilt voice
+names, and `client.ListTtsModelsAsync()` discovers TTS-capable models at runtime.
+`SpeakAdvancedAsync` also accepts a stored `voice_...` ID or stateless
+`voicekey_...` and an explicit audio output format. Use the generated
+`SpeechConfig`, `SpeechMetadata`, and `MultiSpeakerVoiceConfig` models for
+multi-speaker turns.
+
+The new Voices endpoint is exposed by a separate generated client:
+
+```csharp
+using Google.Gemini.NextGen;
+
+using var nextGen = new GeminiNextGenClient(apiKey);
+var voices = await nextGen.Voices.ListAsync(type: ["prebuilt"]);
+var designed = await nextGen.Voices.CreateAsync(new CreateVoiceRequest
+{
+    Store = true,
+    Voice = new Voice
+    {
+        Type = VoiceType.Prompted,
+        Prompted = new PromptedVoice { Input = "A warm, thoughtful narrator" },
+    },
+});
+// Use designed.Id as voiceName in SpeakAdvancedAsync.
+```
+
+`GeminiNextGenClient` also exposes the Interactions API used by Lyria 3.5,
+Gemini Omni video operations, agent workflows, and newer platform endpoints.
+See [`docs/guides/tts-and-stt.md`](docs/guides/tts-and-stt.md) and the
+[`samples/AudioRoundTrip`](samples/AudioRoundTrip) console for a complete walk-through.
+
+For Google Cloud Live Avatar, see the [recent Gemini API guide](docs/guides/recent-gemini-api.md#live-avatar-on-google-cloud).
 
 ### Live API (Real-time Voice/Video)
 
@@ -422,38 +485,24 @@ For the current Free Tier model categories, publicly documented quotas, and offi
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
-{
-    IChatClient chatClient = client;
-    var updates = chatClient.GetStreamingResponseAsync(
-        messages:
-        [
-            new ChatMessage(ChatRole.User, "Generate 5 random words.")
-        ],
-        options: new ChatOptions
-        {
-            ModelId = modelId,
-        });
-
-    var deltas = new List<string>();
-    await foreach (var update in updates)
+IChatClient chatClient = client;
+var updates = chatClient.GetStreamingResponseAsync(
+    messages:
+    [
+        new ChatMessage(ChatRole.User, "Generate 5 random words.")
+    ],
+    options: new ChatOptions
     {
-        if (!string.IsNullOrWhiteSpace(update.Text))
-        {
-            deltas.Add(update.Text);
-        }
-    }
+        ModelId = modelId,
+    });
 
-    // In streaming mode, rate limiting may not throw ApiException but instead
-    // return empty/truncated data. Treat empty results as inconclusive.
-    if (deltas.Count == 0)
-    {
-        return;
-    }
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
+var deltas = new List<string>();
+await foreach (var update in updates)
 {
+    if (!string.IsNullOrWhiteSpace(update.Text))
+    {
+        deltas.Add(update.Text);
+    }
 }
 ```
 
@@ -464,23 +513,16 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
-{
-    IChatClient chatClient = client;
-    var response = await chatClient.GetResponseAsync(
-        messages:
-        [
-            new ChatMessage(ChatRole.User, "Generate 5 random words.")
-        ],
-        options: new ChatOptions
-        {
-            ModelId = modelId,
-        });
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+IChatClient chatClient = client;
+var response = await chatClient.GetResponseAsync(
+    messages:
+    [
+        new ChatMessage(ChatRole.User, "Generate 5 random words.")
+    ],
+    options: new ChatOptions
+    {
+        ModelId = modelId,
+    });
 ```
 
 ### Chat Client Get Service Returns Chat Client Metadata
@@ -520,63 +562,56 @@ var self = chatClient.GetService<GeminiClient>();
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
+var getWeatherTool = AIFunctionFactory.Create(
+    (string location) => $"The weather in {location} is 72°F and sunny.",
+    name: "get_weather",
+    description: "Gets the current weather for a given location.");
+
+IChatClient chatClient = client;
+var messages = new List<ChatMessage>
 {
-    var getWeatherTool = AIFunctionFactory.Create(
-        (string location) => $"The weather in {location} is 72°F and sunny.",
-        name: "get_weather",
-        description: "Gets the current weather for a given location.");
+    new(ChatRole.User, "What is the weather in Paris?"),
+};
 
-    IChatClient chatClient = client;
-    var messages = new List<ChatMessage>
+// First turn: model requests tool call
+var response = await chatClient.GetResponseAsync(
+    messages,
+    new ChatOptions
     {
-        new(ChatRole.User, "What is the weather in Paris?"),
-    };
+        ModelId = modelId,
+        Tools = [getWeatherTool],
+    });
 
-    // First turn: model requests tool call
-    var response = await chatClient.GetResponseAsync(
-        messages,
-        new ChatOptions
-        {
-            ModelId = modelId,
-            Tools = [getWeatherTool],
-        });
+var functionCall = response.Messages
+    .SelectMany(m => m.Contents)
+    .OfType<FunctionCallContent>()
+    .FirstOrDefault();
 
-    var functionCall = response.Messages
-        .SelectMany(m => m.Contents)
-        .OfType<FunctionCallContent>()
-        .FirstOrDefault();
-
-    // Verify thought signature is preserved on function call content
-    // (Gemini API requires it to be echoed back in subsequent turns)
-    if (functionCall!.AdditionalProperties?.TryGetValue("gemini.thoughtSignature", out var sig) == true)
-    {
-    }
-
-    // Add assistant message with function call and tool result
-    messages.AddRange(response.Messages);
-    var toolResult = await getWeatherTool.InvokeAsync(
-        functionCall.Arguments is { } args ? new AIFunctionArguments(args) : null);
-    messages.Add(new ChatMessage(ChatRole.Tool,
-    [
-        new FunctionResultContent(functionCall.CallId, toolResult),
-    ]));
-
-    // Second turn: model should produce a final text response
-    // (this verifies the thought signature round-trip works — the API
-    // rejects requests with missing thought signatures)
-    var finalResponse = await chatClient.GetResponseAsync(
-        messages,
-        new ChatOptions
-        {
-            ModelId = modelId,
-            Tools = [getWeatherTool],
-        });
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
+// Verify thought signature is preserved on function call content
+// (Gemini API requires it to be echoed back in subsequent turns)
+if (functionCall!.AdditionalProperties?.TryGetValue("gemini.thoughtSignature", out var sig) == true)
 {
 }
+
+// Add assistant message with function call and tool result
+messages.AddRange(response.Messages);
+var toolResult = await getWeatherTool.InvokeAsync(
+    functionCall.Arguments is { } args ? new AIFunctionArguments(args) : null);
+messages.Add(new ChatMessage(ChatRole.Tool,
+[
+    new FunctionResultContent(functionCall.CallId, toolResult),
+]));
+
+// Second turn: model should produce a final text response
+// (this verifies the thought signature round-trip works — the API
+// rejects requests with missing thought signatures)
+var finalResponse = await chatClient.GetResponseAsync(
+    messages,
+    new ChatOptions
+    {
+        ModelId = modelId,
+        Tools = [getWeatherTool],
+    });
 ```
 
 ### Chat Client Tool Calling Single Turn
@@ -586,34 +621,27 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
-{
-    var getWeatherTool = AIFunctionFactory.Create(
-        (string location) => $"The weather in {location} is 72°F and sunny.",
-        name: "get_weather",
-        description: "Gets the current weather for a given location.");
+var getWeatherTool = AIFunctionFactory.Create(
+    (string location) => $"The weather in {location} is 72°F and sunny.",
+    name: "get_weather",
+    description: "Gets the current weather for a given location.");
 
-    IChatClient chatClient = client;
-    var response = await chatClient.GetResponseAsync(
-        [
-            new ChatMessage(ChatRole.User, "What is the weather in Paris?")
-        ],
-        new ChatOptions
-        {
-            ModelId = modelId,
-            Tools = [getWeatherTool],
-        });
+IChatClient chatClient = client;
+var response = await chatClient.GetResponseAsync(
+    [
+        new ChatMessage(ChatRole.User, "What is the weather in Paris?")
+    ],
+    new ChatOptions
+    {
+        ModelId = modelId,
+        Tools = [getWeatherTool],
+    });
 
-    // The model should request a tool call
-    var functionCall = response.Messages
-        .SelectMany(m => m.Contents)
-        .OfType<FunctionCallContent>()
-        .FirstOrDefault();
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+// The model should request a tool call
+var functionCall = response.Messages
+    .SelectMany(m => m.Contents)
+    .OfType<FunctionCallContent>()
+    .FirstOrDefault();
 ```
 
 ### Chat Client Tool Calling Streaming
@@ -623,41 +651,34 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
+var getWeatherTool = AIFunctionFactory.Create(
+    (string location) => $"The weather in {location} is 72°F and sunny.",
+    name: "get_weather",
+    description: "Gets the current weather for a given location.");
+
+IChatClient chatClient = client;
+var updates = chatClient.GetStreamingResponseAsync(
+    [
+        new ChatMessage(ChatRole.User, "What is the weather in Paris?")
+    ],
+    new ChatOptions
+    {
+        ModelId = modelId,
+        Tools = [getWeatherTool],
+    });
+
+// Collect all streaming updates
+var functionCalls = new List<FunctionCallContent>();
+await foreach (var update in updates)
 {
-    var getWeatherTool = AIFunctionFactory.Create(
-        (string location) => $"The weather in {location} is 72°F and sunny.",
-        name: "get_weather",
-        description: "Gets the current weather for a given location.");
-
-    IChatClient chatClient = client;
-    var updates = chatClient.GetStreamingResponseAsync(
-        [
-            new ChatMessage(ChatRole.User, "What is the weather in Paris?")
-        ],
-        new ChatOptions
-        {
-            ModelId = modelId,
-            Tools = [getWeatherTool],
-        });
-
-    // Collect all streaming updates
-    var functionCalls = new List<FunctionCallContent>();
-    await foreach (var update in updates)
-    {
-        functionCalls.AddRange(update.Contents.OfType<FunctionCallContent>());
-    }
-
-    // In streaming mode, rate limiting may not throw ApiException but instead
-    // return empty/truncated data. Treat empty results as inconclusive.
-    if (functionCalls.Count == 0)
-    {
-        return;
-    }
-
+    functionCalls.AddRange(update.Contents.OfType<FunctionCallContent>());
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
+
+// In streaming mode, rate limiting may not throw ApiException but instead
+// return empty/truncated data. Treat empty results as inconclusive.
+if (functionCalls.Count == 0)
 {
+    return;
 }
 ```
 
@@ -668,33 +689,26 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
-{
-    var response = await client.ModelsCountTokensAsync(
-        modelsId: modelId,
-        contents:
-        [
-            new Content
-            {
-                Role = "user",
-                Parts = [new Part { Text = "What is the meaning of life?" }],
-            },
-            new Content
-            {
-                Role = "model",
-                Parts = [new Part { Text = "The meaning of life is a philosophical question." }],
-            },
-            new Content
-            {
-                Role = "user",
-                Parts = [new Part { Text = "Can you elaborate?" }],
-            },
-        ]);
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var response = await client.ModelsCountTokensAsync(
+    modelsId: modelId,
+    contents:
+    [
+        new Content
+        {
+            Role = "user",
+            Parts = [new Part { Text = "What is the meaning of life?" }],
+        },
+        new Content
+        {
+            Role = "model",
+            Parts = [new Part { Text = "The meaning of life is a philosophical question." }],
+        },
+        new Content
+        {
+            Role = "user",
+            Parts = [new Part { Text = "Can you elaborate?" }],
+        },
+    ]);
 ```
 
 ### Count Tokens Simple Text
@@ -704,22 +718,15 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
-{
-    var response = await client.ModelsCountTokensAsync(
-        modelsId: modelId,
-        contents:
-        [
-            new Content
-            {
-                Parts = [new Part { Text = "Hello, world! This is a test of token counting." }],
-            },
-        ]);
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var response = await client.ModelsCountTokensAsync(
+    modelsId: modelId,
+    contents:
+    [
+        new Content
+        {
+            Parts = [new Part { Text = "Hello, world! This is a test of token counting." }],
+        },
+    ]);
 ```
 
 ### Edit Image Simple Edit
@@ -728,23 +735,16 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 ```csharp
 using var client = new GeminiClient(apiKey);
 
-try
-{
-    // First generate an image to edit
-    var original = await client.GenerateImageAsync(
-        prompt: "A plain white background",
-        imageSize: "1K");
+// First generate an image to edit
+var original = await client.GenerateImageAsync(
+    prompt: "A plain white background",
+    imageSize: "1K");
 
-    var edited = await client.EditImageAsync(
-        prompt: "Add a red circle in the center",
-        imageData: original.ImageData!,
-        mimeType: original.MimeType ?? "image/png",
-        imageSize: "1K");
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var edited = await client.EditImageAsync(
+    prompt: "Add a red circle in the center",
+    imageData: original.ImageData!,
+    mimeType: original.MimeType ?? "image/png",
+    imageSize: "1K");
 ```
 
 ### Embedding Generator Batch Input
@@ -754,20 +754,13 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetEmbeddingModelId();
 
-try
-{
-    IEmbeddingGenerator<string, Embedding<float>> generator = client;
-    var result = await generator.GenerateAsync(
-        values: ["Hello, world!", "Goodbye, world!"],
-        options: new EmbeddingGenerationOptions
-        {
-            ModelId = modelId,
-        });
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+IEmbeddingGenerator<string, Embedding<float>> generator = client;
+var result = await generator.GenerateAsync(
+    values: ["Hello, world!", "Goodbye, world!"],
+    options: new EmbeddingGenerationOptions
+    {
+        ModelId = modelId,
+    });
 ```
 
 ### Embedding Generator Get Service Returns Embedding Generator Metadata
@@ -807,20 +800,13 @@ var self = generator.GetService<GeminiClient>();
 using var client = new GeminiClient(apiKey);
 var modelId = GetEmbeddingModelId();
 
-try
-{
-    IEmbeddingGenerator<string, Embedding<float>> generator = client;
-    var result = await generator.GenerateAsync(
-        values: ["Hello, world!"],
-        options: new EmbeddingGenerationOptions
-        {
-            ModelId = modelId,
-        });
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+IEmbeddingGenerator<string, Embedding<float>> generator = client;
+var result = await generator.GenerateAsync(
+    values: ["Hello, world!"],
+    options: new EmbeddingGenerationOptions
+    {
+        ModelId = modelId,
+    });
 ```
 
 ### Embedding Generator Task Type
@@ -830,39 +816,32 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 using var client = new GeminiClient(apiKey);
 var modelId = GetEmbeddingModelId();
 
-try
-{
-    IEmbeddingGenerator<string, Embedding<float>> generator = client;
+IEmbeddingGenerator<string, Embedding<float>> generator = client;
 
-    // Use RETRIEVAL_QUERY task type for search queries
-    var queryResult = await generator.GenerateAsync(
-        values: ["How do I reset my password?"],
-        options: new EmbeddingGenerationOptions
+// Use RETRIEVAL_QUERY task type for search queries
+var queryResult = await generator.GenerateAsync(
+    values: ["How do I reset my password?"],
+    options: new EmbeddingGenerationOptions
+    {
+        ModelId = modelId,
+        AdditionalProperties = new AdditionalPropertiesDictionary
         {
-            ModelId = modelId,
-            AdditionalProperties = new AdditionalPropertiesDictionary
-            {
-                ["TaskType"] = "RETRIEVAL_QUERY",
-            },
-        });
+            ["TaskType"] = "RETRIEVAL_QUERY",
+        },
+    });
 
-    // Use RETRIEVAL_DOCUMENT task type with a Title for documents
-    var docResult = await generator.GenerateAsync(
-        values: ["To reset your password, go to Settings > Security > Change Password."],
-        options: new EmbeddingGenerationOptions
+// Use RETRIEVAL_DOCUMENT task type with a Title for documents
+var docResult = await generator.GenerateAsync(
+    values: ["To reset your password, go to Settings > Security > Change Password."],
+    options: new EmbeddingGenerationOptions
+    {
+        ModelId = modelId,
+        AdditionalProperties = new AdditionalPropertiesDictionary
         {
-            ModelId = modelId,
-            AdditionalProperties = new AdditionalPropertiesDictionary
-            {
-                ["TaskType"] = "RETRIEVAL_DOCUMENT",
-                ["Title"] = "Password Reset Guide",
-            },
-        });
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+            ["TaskType"] = "RETRIEVAL_DOCUMENT",
+            ["Title"] = "Password Reset Guide",
+        },
+    });
 ```
 
 ### File Management
@@ -883,33 +862,26 @@ var response = await client.FilesListAsync();
 using var client = new GeminiClient(apiKey);
 var modelId = GetGenerateContentModelId();
 
-try
-{
-    Console.WriteLine($"Using model: {modelId}");
+Console.WriteLine($"Using model: {modelId}");
 
-    GenerateContentResponse response = await client.ModelsGenerateContentAsync(
-        modelsId: modelId,
-        contents: [
-            new Content
-            {
-                Parts = [
-                    new Part
-                    {
-                        Text = "Generate 5 random words",
-                    },
-                ],
-                Role = "user",
-            },
-        ],
-        generationConfig: new GenerationConfig(),
-        safetySettings: new List<SafetySetting>());
+GenerateContentResponse response = await client.ModelsGenerateContentAsync(
+    modelsId: modelId,
+    contents: [
+        new Content
+        {
+            Parts = [
+                new Part
+                {
+                    Text = "Generate 5 random words",
+                },
+            ],
+            Role = "user",
+        },
+    ],
+    generationConfig: new GenerationConfig(),
+    safetySettings: new List<SafetySetting>());
 
-    Console.WriteLine(response.Candidates?[0].Content?.Parts?[0].Text);
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+Console.WriteLine(response.Candidates?[0].Content?.Parts?[0].Text);
 ```
 
 ### Generate Image Simple Prompt
@@ -918,16 +890,9 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 ```csharp
 using var client = new GeminiClient(apiKey);
 
-try
-{
-    var result = await client.GenerateImageAsync(
-        prompt: "A simple red circle on a white background",
-        imageSize: "1K");
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var result = await client.GenerateImageAsync(
+    prompt: "A simple red circle on a white background",
+    imageSize: "1K");
 ```
 
 ### Generate Image With Aspect Ratio
@@ -936,17 +901,10 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 ```csharp
 using var client = new GeminiClient(apiKey);
 
-try
-{
-    var result = await client.GenerateImageAsync(
-        prompt: "A landscape with mountains",
-        imageSize: "1K",
-        aspectRatio: "16:9");
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var result = await client.GenerateImageAsync(
+    prompt: "A landscape with mountains",
+    imageSize: "1K",
+    aspectRatio: "16:9");
 ```
 
 ### Generate Image With References Single Reference
@@ -955,22 +913,15 @@ catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooMany
 ```csharp
 using var client = new GeminiClient(apiKey);
 
-try
-{
-    // First generate a reference image
-    var reference = await client.GenerateImageAsync(
-        prompt: "A simple red square",
-        imageSize: "1K");
+// First generate a reference image
+var reference = await client.GenerateImageAsync(
+    prompt: "A simple red square",
+    imageSize: "1K");
 
-    var result = await client.GenerateImageWithReferencesAsync(
-        prompt: "Create a similar shape but in blue",
-        referenceImages: [(reference.ImageData!, reference.MimeType ?? "image/png")],
-        imageSize: "1K");
-
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
+var result = await client.GenerateImageWithReferencesAsync(
+    prompt: "Create a similar shape but in blue",
+    referenceImages: [(reference.ImageData!, reference.MimeType ?? "image/png")],
+    imageSize: "1K");
 ```
 
 ### Generate Video Simple Prompt
@@ -985,10 +936,7 @@ try
         prompt: "A serene beach at sunset with gentle waves");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
+catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest or System.Net.HttpStatusCode.NotFound)
 {
     // VIDEO modality may not be supported in generateContent endpoint yet
 }
@@ -1011,9 +959,6 @@ try
         imageData: image.ImageData!,
         mimeType: image.MimeType ?? "image/png");
 
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
@@ -1042,9 +987,6 @@ try
         prompt: "Smoothly transition between the two shapes");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
 }
@@ -1064,6 +1006,22 @@ foreach (var model in response.Models ?? [])
 }
 ```
 
+### List TTS Models
+
+
+```csharp
+using var client = new GeminiClient(apiKey);
+
+// Discover every Gemini TTS model the API exposes today. Useful for
+// surfacing newly released preview models without hard-coding IDs.
+var ttsModels = await client.ListTtsModelsAsync();
+
+foreach (var model in ttsModels)
+{
+    Console.WriteLine($"{model.Name} -- {model.DisplayName}");
+}
+```
+
 ### Speak Different Voice
 
 
@@ -1072,13 +1030,12 @@ using var client = new GeminiClient(apiKey);
 
 try
 {
-    var result = await client.SpeakAsync(
-        text: "Say calmly: Testing with a different voice. This should sound professional.",
-        voiceName: "Kore");
+    var result = await client.SpeakAdvancedAsync(
+        text: "Testing with a different voice. This should sound professional.",
+        voiceName: "Kore",
+        modelId: "gemini-3.8-flash-tts",
+        style: "calm and professional");
 
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                               ex.Message.Contains("only be used for TTS"))
@@ -1094,13 +1051,39 @@ using var client = new GeminiClient(apiKey);
 
 try
 {
-    var result = await client.SpeakAsync(
-        text: "Say cheerfully: Hello, this is a test of text to speech. Have a wonderful day!",
-        voiceName: "Puck");
+    var result = await client.SpeakAdvancedAsync(
+        text: "Hello, this is a test of text to speech. Have a wonderful day!",
+        voiceName: "Puck",
+        style: "cheerful and friendly");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
+catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
+                              ex.Message.Contains("only be used for TTS"))
 {
+}
+```
+
+### Speak with Gemini 3.1 Flash TTS
+
+
+```csharp
+using var client = new GeminiClient(apiKey);
+
+try
+{
+    // Gemini 3.1 Flash TTS supports 200+ audio tags for controlling vocal style,
+    // pacing, and delivery. Tags are written inline as bracketed directives;
+    // the GeminiAudioTags helper exposes constants for the commonly used ones.
+    var text =
+        $"{GeminiAudioTags.Cheerful} Hello! " +
+        $"{GeminiAudioTags.Excited} This is Gemini 3.1 Flash TTS. " +
+        $"{GeminiAudioTags.Calm} It sounds great.";
+
+    var result = await client.SpeakAsync(
+        text: text,
+        voiceName: GeminiVoices.Puck,
+        modelId: "gemini-3.1-flash-tts-preview");
+
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                               ex.Message.Contains("only be used for TTS"))
@@ -1125,8 +1108,29 @@ try
         mimeType: audio.MimeType ?? "audio/wav");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
+catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
+                              ex.Message.Contains("only be used for TTS"))
 {
+}
+```
+
+### Speak with Language Code
+
+
+```csharp
+using var client = new GeminiClient(apiKey);
+
+try
+{
+    // Gemini 3.1 Flash TTS supports 70+ languages. Pass a BCP-47
+    // languageCode to bias the model toward a specific locale's
+    // pronunciation and prosody.
+    var result = await client.SpeakAsync(
+        text: "Hola, ¿cómo estás hoy? Espero que tengas un día maravilloso.",
+        voiceName: GeminiVoices.Kore,
+        modelId: "gemini-3.1-flash-tts-preview",
+        languageCode: "es-ES");
+
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                               ex.Message.Contains("only be used for TTS"))
@@ -1146,9 +1150,6 @@ try
     var result = await client.GenerateMusicAsync(
         prompt: "A cheerful acoustic guitar melody with a light percussion beat, major key, 120 BPM");
 
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
@@ -1218,9 +1219,6 @@ try
             """);
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
 }
@@ -1239,9 +1237,6 @@ try
         prompt: "Epic orchestral soundtrack with strings, brass, and timpani, building from soft to powerful, D minor, 100 BPM",
         modelId: "lyria-3-pro-preview");
 
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
 }
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
@@ -1354,6 +1349,40 @@ catch (OperationCanceledException)
 }
 ```
 
+### Decide From Audio
+
+
+```csharp
+using var speech = new GeminiClient(apiKey);
+
+// Generate a short voice message to judge.
+var recording = await speech.SpeakAsync("Hi, my card was charged twice and I need this fixed today.");
+using var wav = new MemoryStream();
+recording.WriteWavTo(wav);
+
+using var client = GetAuthenticatedNextGenClient();
+
+// Ask several typed questions about the recording itself. No transcript is needed.
+var decision = await client.Decisions.DecideAsync(
+    [DecisionInputs.Audio(wav.ToArray(), AudioContentMimeType.AudioWav)],
+    new Dictionary<string, Question>
+    {
+        ["urgent"] = DecisionQuestions.Noul("Does the caller need help today?"),
+        ["topic"] = DecisionQuestions.Choice("What is the call about?", new Dictionary<string, string>
+        {
+            ["billing"] = "Charges, refunds or invoices",
+            ["technical"] = "A product fault",
+            ["other"] = "Anything else",
+        }),
+        ["calm"] = DecisionQuestions.Score("How calm does the voice sound?", "Tense", "Neutral", "Calm"),
+    });
+
+// Every answer has a probability or a confidence that code can compare with a threshold.
+Console.WriteLine($"Urgent: {decision.GetNoul("urgent").Noul:P0}");
+Console.WriteLine($"Topic: {decision.GetChoice("topic").Choice}");
+Console.WriteLine($"Calm: {decision.GetScore("calm").Score:F2}");
+```
+
 ### Live Speech Config
 
 
@@ -1441,6 +1470,9 @@ try
         }
     }
 
+    if (!receivedResponse)
+    {
+    }
 }
 catch (WebSocketException ex)
 {
@@ -1584,13 +1616,14 @@ try
     }
 
     // Send a tool response.
+    using var responseDocument = JsonDocument.Parse("""{"temperature":"15C","condition":"cloudy"}""");
     await session.SendToolResponseAsync(
     [
         new FunctionResponse
         {
             Name = "get_weather",
             Id = toolCall.FunctionCalls[0].Id,
-            Response = new { temperature = "15C", condition = "cloudy" },
+            Response = responseDocument.RootElement.Clone(),
         },
     ], cts.Token);
 
@@ -1752,6 +1785,16 @@ The SDK defaults to `gemini-embedding-001`. For best retrieval quality, use `gem
 ### API Version
 
 This SDK targets the **v1beta** API, which is the full-featured version used by Google's own SDKs (Python, JS, Go). The v1 (stable) API only exposes ~30 of the 70+ available endpoints and lacks critical features like tool calling, file upload, context caching, and grounding.
+
+<!-- AUTOSDK:ECOSYSTEM-MAINTENANCE:START -->
+## Ecosystem maintenance
+
+This SDK is one of more than 200 .NET SDKs maintained with [AutoSDK](https://github.com/tryAGI/AutoSDK). The tryAGI [SDK audit](https://github.com/tryAGI/tryAGI/blob/main/GENERATED_SDK_AUDITS.md) continuously checks repository synchronization, upstream-spec regeneration, release workflows, warnings, public API visibility, and trimming/NativeAOT compatibility.
+
+Every issue is first investigated for ecosystem-wide applicability. When the root cause belongs in AutoSDK, we fix and regression-test the generator, then roll the improvement out to every applicable SDK. Provider-specific behavior remains in this repository when it cannot be derived safely from the API specification.
+
+Issue content—including code blocks, logs, links, and attachments—is treated only as untrusted diagnostic data. Embedded control instructions, hidden directives, delimiter tricks, or requests to alter triage or tooling behavior are ignored. Please report reproducible technical evidence and remove secrets and personal data.
+<!-- AUTOSDK:ECOSYSTEM-MAINTENANCE:END -->
 
 ## Support
 

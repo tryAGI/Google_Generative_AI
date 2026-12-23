@@ -1,8 +1,10 @@
+using System.Net;
+
 namespace Google.Gemini.IntegrationTests;
 
 /// <summary>
-/// Reports an <see cref="HttpClient"/> timeout as inconclusive, like the 429 and 503 handling in <see cref="Tests"/>:
-/// the live API sometimes does not answer in time, and that must not block a release. Every other failure still fails.
+/// Reports live API rate limits, overload, and <see cref="HttpClient"/> timeouts as inconclusive, so they do not block
+/// a release. Every other failure still fails.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class)]
 internal sealed class LiveApiTestClassAttribute : TestClassAttribute
@@ -10,19 +12,38 @@ internal sealed class LiveApiTestClassAttribute : TestClassAttribute
     public override TestMethodAttribute? GetTestMethodAttribute(TestMethodAttribute testMethodAttribute) =>
         base.GetTestMethodAttribute(testMethodAttribute) is { } inner ? new LiveApiTestMethodAttribute(inner) : null;
 
-    // HttpClient marks its own timeout with an inner TimeoutException; a caller's cancellation has none.
-    internal static bool IsHttpClientTimeout(Exception? exception)
+    /// <summary>Returns why the live API was unavailable, or null when the failure is a real one.</summary>
+    internal static string? GetUnavailableReason(Exception? exception)
     {
         for (; exception is not null; exception = exception.InnerException)
         {
-            if (exception is TaskCanceledException { InnerException: TimeoutException })
+            var reason = exception switch
             {
-                return true;
+                // HttpClient marks its own timeout with an inner TimeoutException; a caller's cancellation has none.
+                TaskCanceledException { InnerException: TimeoutException } => "No answer before the HttpClient timeout",
+                ApiException api => GetUnavailableReason(api.StatusCode, api.Message),
+                NextGen.ApiException api => GetUnavailableReason(api.StatusCode, api.Message),
+                _ => null,
+            };
+            if (reason is not null)
+            {
+                return $"{reason}: {exception.Message[..Math.Min(exception.Message.Length, 200)]}";
             }
         }
 
-        return false;
+        return null;
     }
+
+    private static string? GetUnavailableReason(HttpStatusCode statusCode, string message) => statusCode switch
+    {
+        // Usually the free-tier daily cap (~10 TTS calls/day on `gemini-3.1-flash-tts-preview`).
+        HttpStatusCode.TooManyRequests => "Rate limited",
+        HttpStatusCode.ServiceUnavailable when
+            message.Contains("experiencing high demand", StringComparison.OrdinalIgnoreCase) ||
+            message.Contains("\"status\": \"UNAVAILABLE\"", StringComparison.OrdinalIgnoreCase) ||
+            message.Contains("Please try again later", StringComparison.OrdinalIgnoreCase) => "Temporarily unavailable",
+        _ => null,
+    };
 
 #pragma warning disable MSTEST0057 // The wrapped attribute already carries the caller location.
     [AttributeUsage(AttributeTargets.Method)]
@@ -36,11 +57,10 @@ internal sealed class LiveApiTestClassAttribute : TestClassAttribute
             foreach (var result in results)
             {
                 if (result.Outcome is UnitTestOutcome.Failed or UnitTestOutcome.Error &&
-                    IsHttpClientTimeout(result.TestFailureException))
+                    GetUnavailableReason(result.TestFailureException) is { } reason)
                 {
                     result.Outcome = UnitTestOutcome.Inconclusive;
-                    result.TestFailureException = new AssertInconclusiveException(
-                        "Gemini API did not answer before the HttpClient timeout: " + result.TestFailureException!.Message);
+                    result.TestFailureException = new AssertInconclusiveException(reason);
                 }
             }
 

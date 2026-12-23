@@ -18,9 +18,6 @@ try
         mimeType: audio.MimeType ?? "audio/wav");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                               ex.Message.Contains("only be used for TTS"))
 {

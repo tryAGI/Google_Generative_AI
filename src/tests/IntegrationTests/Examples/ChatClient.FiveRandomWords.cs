@@ -16,27 +16,20 @@ public partial class Tests
         using var client = GetAuthenticatedClient();
         var modelId = GetGenerateContentModelId();
 
-        try
-        {
-            IChatClient chatClient = client;
-            var response = await chatClient.GetResponseAsync(
-                messages:
-                [
-                    new ChatMessage(ChatRole.User, "Generate 5 random words.")
-                ],
-                options: new ChatOptions
-                {
-                    ModelId = modelId,
-                });
+        IChatClient chatClient = client;
+        var response = await chatClient.GetResponseAsync(
+            messages:
+            [
+                new ChatMessage(ChatRole.User, "Generate 5 random words.")
+            ],
+            options: new ChatOptions
+            {
+                ModelId = modelId,
+            });
 
-            response.Messages.Should().ContainSingle();
-            response.Text.Should().NotBeNullOrWhiteSpace();
-            response.Messages[0].Role.Should().Be(ChatRole.Assistant);
-            response.Messages[0].Text.Should().NotBeNullOrWhiteSpace();
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        response.Messages.Should().ContainSingle();
+        response.Text.Should().NotBeNullOrWhiteSpace();
+        response.Messages[0].Role.Should().Be(ChatRole.Assistant);
+        response.Messages[0].Text.Should().NotBeNullOrWhiteSpace();
     }
 }

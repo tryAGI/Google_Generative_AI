@@ -19,9 +19,6 @@ try
         mimeType: image.MimeType ?? "image/png");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
 }

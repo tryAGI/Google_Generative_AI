@@ -1,3 +1,5 @@
+using System.Net;
+
 namespace Google.Gemini.IntegrationTests;
 
 [TestClass]
@@ -10,20 +12,45 @@ public class LiveApiTestClassTests
 
         var exception = await Capture(client, CancellationToken.None);
 
-        LiveApiTestClassAttribute.IsHttpClientTimeout(exception).Should().BeTrue();
-        LiveApiTestClassAttribute.IsHttpClientTimeout(new InvalidOperationException("wrapped", exception)).Should().BeTrue();
+        LiveApiTestClassAttribute.GetUnavailableReason(exception).Should().StartWith("No answer");
+        LiveApiTestClassAttribute.GetUnavailableReason(new InvalidOperationException("wrapped", exception)).Should().StartWith("No answer");
     }
 
     [TestMethod]
-    public async Task OtherFailuresAreNotTimeouts()
+    [DataRow(HttpStatusCode.TooManyRequests, "Quota exceeded", "Rate limited")]
+    [DataRow(HttpStatusCode.ServiceUnavailable, "The model is experiencing high demand.", "Temporarily unavailable")]
+    [DataRow(HttpStatusCode.ServiceUnavailable, "proxy error", null)]
+    [DataRow(HttpStatusCode.BadRequest, "Please try again later", null)]
+    public void OverloadIsRecognizedForBothClients(HttpStatusCode statusCode, string message, string? expected)
+    {
+        foreach (var exception in new Exception[]
+                 {
+                     new ApiException(message, statusCode),
+                     new NextGen.ApiException(message, statusCode),
+                 })
+        {
+            var reason = LiveApiTestClassAttribute.GetUnavailableReason(exception);
+            if (expected is null)
+            {
+                reason.Should().BeNull();
+            }
+            else
+            {
+                reason.Should().StartWith(expected);
+            }
+        }
+    }
+
+    [TestMethod]
+    public async Task OtherFailuresStillFail()
     {
         using var client = new HttpClient(new SilentHandler());
         using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
 
-        LiveApiTestClassAttribute.IsHttpClientTimeout(await Capture(client, cancellation.Token)).Should().BeFalse();
-        LiveApiTestClassAttribute.IsHttpClientTimeout(new TimeoutException()).Should().BeFalse();
-        LiveApiTestClassAttribute.IsHttpClientTimeout(new AssertFailedException("wrong answer")).Should().BeFalse();
-        LiveApiTestClassAttribute.IsHttpClientTimeout(null).Should().BeFalse();
+        LiveApiTestClassAttribute.GetUnavailableReason(await Capture(client, cancellation.Token)).Should().BeNull();
+        LiveApiTestClassAttribute.GetUnavailableReason(new TimeoutException()).Should().BeNull();
+        LiveApiTestClassAttribute.GetUnavailableReason(new AssertFailedException("wrong answer")).Should().BeNull();
+        LiveApiTestClassAttribute.GetUnavailableReason(null).Should().BeNull();
     }
 
     private static async Task<Exception> Capture(HttpClient client, CancellationToken cancellationToken)
