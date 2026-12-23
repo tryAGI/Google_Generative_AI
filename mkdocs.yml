@@ -39,15 +39,19 @@ nav:
   - Generate Video From Image Simple Animation: examples/generate-video-from-image-simple-animation.md
   - Interpolate Frames Two Images: examples/interpolate-frames-two-images.md
   - List Models: examples/list-models.md
+  - List TTS Models: examples/list-tts-models.md
   - Speak Different Voice: examples/speak-different-voice.md
   - Speak Simple Text: examples/speak-simple-text.md
+  - Speak with Gemini 3.1 Flash TTS: examples/speak-gemini-3-1-flash-tts.md
   - Transcribe Generated Audio: examples/transcribe-generated-audio.md
+  - Speak with Language Code: examples/speak-language-code.md
   - Generate Music Simple Prompt: examples/generate-music-simple-prompt.md
   - Live Text Exchange: examples/live-text-exchange.md
   - Generate Music With Lyrics: examples/generate-music-with-lyrics.md
   - Generate Music Pro Model: examples/generate-music-pro-model.md
   - Live Audio Round Trip: examples/live-audio-round-trip.md
   - Live Output Transcription: examples/live-output-transcription.md
+  - Decide From Audio: examples/decide-from-audio.md
   - Live Speech Config: examples/live-speech-config.md
   - Live System Instruction: examples/live-system-instruction.md
   - Live Multi-Turn Conversation: examples/live-multi-turn-conversation.md
