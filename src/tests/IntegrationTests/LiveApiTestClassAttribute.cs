@@ -24,9 +24,11 @@ internal sealed class LiveApiTestClassAttribute : TestClassAttribute
         return false;
     }
 
+#pragma warning disable MSTEST0057 // The wrapped attribute already carries the caller location.
     [AttributeUsage(AttributeTargets.Method)]
     private sealed class LiveApiTestMethodAttribute(TestMethodAttribute inner)
         : TestMethodAttribute(inner.DeclaringFilePath, inner.DeclaringLineNumber ?? -1)
+#pragma warning restore MSTEST0057
     {
         public override async Task<TestResult[]> ExecuteAsync(ITestMethod testMethod)
         {
