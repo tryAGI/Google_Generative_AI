@@ -13,26 +13,19 @@ public partial class Tests
     {
         using var client = GetAuthenticatedClient();
 
-        try
-        {
-            // First generate a reference image
-            var reference = await client.GenerateImageAsync(
-                prompt: "A simple red square",
-                imageSize: "1K");
+        // First generate a reference image
+        var reference = await client.GenerateImageAsync(
+            prompt: "A simple red square",
+            imageSize: "1K");
 
-            reference.HasImage.Should().BeTrue("need a reference image");
+        reference.HasImage.Should().BeTrue("need a reference image");
 
-            var result = await client.GenerateImageWithReferencesAsync(
-                prompt: "Create a similar shape but in blue",
-                referenceImages: [(reference.ImageData!, reference.MimeType ?? "image/png")],
-                imageSize: "1K");
+        var result = await client.GenerateImageWithReferencesAsync(
+            prompt: "Create a similar shape but in blue",
+            referenceImages: [(reference.ImageData!, reference.MimeType ?? "image/png")],
+            imageSize: "1K");
 
-            result.HasImage.Should().BeTrue();
-            result.ImageData.Should().NotBeNullOrEmpty();
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        result.HasImage.Should().BeTrue();
+        result.ImageData.Should().NotBeNullOrEmpty();
     }
 }

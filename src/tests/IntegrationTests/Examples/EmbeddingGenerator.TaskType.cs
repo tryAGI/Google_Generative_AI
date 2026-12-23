@@ -16,44 +16,37 @@ public partial class Tests
         using var client = GetAuthenticatedClient();
         var modelId = GetEmbeddingModelId();
 
-        try
-        {
-            IEmbeddingGenerator<string, Embedding<float>> generator = client;
+        IEmbeddingGenerator<string, Embedding<float>> generator = client;
 
-            //// Use RETRIEVAL_QUERY task type for search queries
-            var queryResult = await generator.GenerateAsync(
-                values: ["How do I reset my password?"],
-                options: new EmbeddingGenerationOptions
+        //// Use RETRIEVAL_QUERY task type for search queries
+        var queryResult = await generator.GenerateAsync(
+            values: ["How do I reset my password?"],
+            options: new EmbeddingGenerationOptions
+            {
+                ModelId = modelId,
+                AdditionalProperties = new AdditionalPropertiesDictionary
                 {
-                    ModelId = modelId,
-                    AdditionalProperties = new AdditionalPropertiesDictionary
-                    {
-                        ["TaskType"] = "RETRIEVAL_QUERY",
-                    },
-                });
+                    ["TaskType"] = "RETRIEVAL_QUERY",
+                },
+            });
 
-            queryResult.Should().ContainSingle();
-            queryResult[0].Vector.Length.Should().BeGreaterThan(0);
+        queryResult.Should().ContainSingle();
+        queryResult[0].Vector.Length.Should().BeGreaterThan(0);
 
-            //// Use RETRIEVAL_DOCUMENT task type with a Title for documents
-            var docResult = await generator.GenerateAsync(
-                values: ["To reset your password, go to Settings > Security > Change Password."],
-                options: new EmbeddingGenerationOptions
+        //// Use RETRIEVAL_DOCUMENT task type with a Title for documents
+        var docResult = await generator.GenerateAsync(
+            values: ["To reset your password, go to Settings > Security > Change Password."],
+            options: new EmbeddingGenerationOptions
+            {
+                ModelId = modelId,
+                AdditionalProperties = new AdditionalPropertiesDictionary
                 {
-                    ModelId = modelId,
-                    AdditionalProperties = new AdditionalPropertiesDictionary
-                    {
-                        ["TaskType"] = "RETRIEVAL_DOCUMENT",
-                        ["Title"] = "Password Reset Guide",
-                    },
-                });
+                    ["TaskType"] = "RETRIEVAL_DOCUMENT",
+                    ["Title"] = "Password Reset Guide",
+                },
+            });
 
-            docResult.Should().ContainSingle();
-            docResult[0].Vector.Length.Should().BeGreaterThan(0);
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        docResult.Should().ContainSingle();
+        docResult[0].Vector.Length.Should().BeGreaterThan(0);
     }
 }

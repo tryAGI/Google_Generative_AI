@@ -35,10 +35,6 @@ public partial class Tests
             result.HasVideo.Should().BeTrue();
             result.VideoData.Should().NotBeNullOrEmpty();
         }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
         catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
         {
             Assert.Inconclusive("Video generation not supported: " + ex.Message[..Math.Min(ex.Message.Length, 200)]);

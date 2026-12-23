@@ -14,23 +14,16 @@ public partial class Tests
         using var client = GetAuthenticatedClient();
         var modelId = GetGenerateContentModelId();
 
-        try
-        {
-            var response = await client.ModelsCountTokensAsync(
-                modelsId: modelId,
-                contents:
-                [
-                    new Content
-                    {
-                        Parts = [new Part { Text = "Hello, world! This is a test of token counting." }],
-                    },
-                ]);
+        var response = await client.ModelsCountTokensAsync(
+            modelsId: modelId,
+            contents:
+            [
+                new Content
+                {
+                    Parts = [new Part { Text = "Hello, world! This is a test of token counting." }],
+                },
+            ]);
 
-            response.TotalTokens.Should().BeGreaterThan(0);
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        response.TotalTokens.Should().BeGreaterThan(0);
     }
 }

@@ -13,10 +13,7 @@ try
         prompt: "A serene beach at sunset with gentle waves");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
+catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest or System.Net.HttpStatusCode.NotFound)
 {
     // VIDEO modality may not be supported in generateContent endpoint yet
 }

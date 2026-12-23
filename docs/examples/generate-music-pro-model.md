@@ -15,9 +15,6 @@ try
         modelId: "lyria-3-pro-preview");
 
 }
-catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.TooManyRequests)
-{
-}
 catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest)
 {
 }

@@ -13,19 +13,12 @@ public partial class Tests
     {
         using var client = GetAuthenticatedClient();
 
-        try
-        {
-            var result = await client.GenerateImageAsync(
-                prompt: "A simple red circle on a white background",
-                imageSize: "1K");
+        var result = await client.GenerateImageAsync(
+            prompt: "A simple red circle on a white background",
+            imageSize: "1K");
 
-            result.HasImage.Should().BeTrue();
-            result.ImageData.Should().NotBeNullOrEmpty();
-            result.MimeType.Should().NotBeNullOrWhiteSpace();
-        }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
+        result.HasImage.Should().BeTrue();
+        result.ImageData.Should().NotBeNullOrEmpty();
+        result.MimeType.Should().NotBeNullOrWhiteSpace();
     }
 }

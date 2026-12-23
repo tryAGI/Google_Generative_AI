@@ -33,10 +33,6 @@ public partial class Tests
             result.MimeType.Should().NotBeNullOrWhiteSpace();
             result.ModelId.Should().Contain("3.1-flash-tts");
         }
-        catch (ApiException ex) when (IsTransientAvailabilityIssue(ex))
-        {
-            AssertTransientAvailability(ex);
-        }
         catch (ApiException ex) when (ex.StatusCode is System.Net.HttpStatusCode.BadRequest &&
                                       ex.Message.Contains("only be used for TTS"))
         {
