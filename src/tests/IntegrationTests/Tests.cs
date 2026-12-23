@@ -5,19 +5,19 @@ public partial class Tests
 {
     private static int _isDotEnvLoaded;
 
-    private static GeminiClient GetAuthenticatedClient()
+    private static GeminiClient GetAuthenticatedClient() => new(GetApiKey());
+
+    private static NextGen.GeminiNextGenClient GetAuthenticatedNextGenClient() => new(GetApiKey());
+
+    private static string GetApiKey()
     {
         LoadDotEnv();
 
-        var apiKey =
+        return
             System.Environment.GetEnvironmentVariable("API_KEY") is { Length: > 0 } apiKeyValue ? apiKeyValue :
             System.Environment.GetEnvironmentVariable("GOOGLE_GEMINI_API_KEY") is { Length: > 0 } geminiKeyValue ? geminiKeyValue :
             throw new AssertInconclusiveException(
                 "GOOGLE_GEMINI_API_KEY environment variable is not found. Set GOOGLE_GEMINI_API_KEY or API_KEY, or add a repo-root .env file.");
-
-        var client = new GeminiClient(apiKey);
-
-        return client;
     }
 
     private static string GetGenerateContentModelId()

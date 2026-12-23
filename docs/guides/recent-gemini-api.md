@@ -15,6 +15,7 @@ Both clients are generated into this package and accept the same API key.
 | Gemini 3.8 Live and Live Extended Thinking | `GeminiLiveModelCatalog` and `ConnectLiveAsync` select the models and validate thinking configuration. |
 | Gemini 3.8 Live Avatar | `GeminiCloudLiveClient` connects to the regional Google Cloud Live WebSocket with OAuth, configures prebuilt or custom avatars, and exposes MP4 chunks through `LiveServerContent.GetVideoChunks()`. |
 | Gemini 3.8 Flash | Pass `gemini-3.8-flash` to GenerateContent or use `NextGen.Model.Gemini38Flash` with Interactions. |
+| Gemini Decision 1 and 2 | `GeminiNextGenClient.Decisions` answers typed yes/no, choice, and score questions about text, images, audio, video, and PDFs. See [Decisions](#decisions). |
 | Lyria 3.5 and Gemini Omni Flash | Use `GeminiNextGenClient.Interactions`. The generated Interactions models cover audio and video inputs and output controls. Model IDs remain open strings, so newly released IDs work without a package update. |
 | Gemini 3.5 Transcribe and Transcribe Live | Use `Transcribe35FileAsync` or `Transcribe35Async` for unary audio and `gemini-3.5-transcribe-live` with `ConnectLiveAsync` for live audio. Generated `AudioTranscriptionConfig` exposes language, vocabulary, timestamp, diarization, and mode controls. |
 | Antigravity Agent and platform events | `GeminiNextGenClient.Agents`, `.Interactions`, `.Triggers`, `.Webhooks`, `.Credentials`, and `.Environments` expose the published typed operations. |
@@ -52,6 +53,47 @@ Voice replication requires a reference recording and a separate consent
 recording in `ReplicatedVoice.SourceAudio` and `ConsentAudio`. The API validates
 consent during creation; the SDK forwards those fields without synthesizing
 consent or storing recordings locally.
+
+## Decisions
+
+The [Decisions API](https://ai.google.dev/gemini-api/docs/decisions) returns
+probabilities instead of prose. One request combines any mix of text, image,
+audio, video, and PDF inputs with 1 to 1,000 named questions.
+
+```csharp
+using Google.Gemini.NextGen;
+
+using var client = new GeminiNextGenClient(apiKey);
+var decision = await client.Decisions.DecideAsync(
+    [
+        DecisionInputs.Text("Customer plan: Pro"),
+        await DecisionInputs.FromFileAsync("voicemail.m4a"),
+        await DecisionInputs.FromFileAsync("invoice.pdf", MediaResolution.High),
+    ],
+    new Dictionary<string, Question>
+    {
+        ["urgent"] = DecisionQuestions.Noul("Does the caller need help today?"),
+        ["team"] = DecisionQuestions.Choice("Who should handle it?", new Dictionary<string, string>
+        {
+            ["billing"] = "Charges, refunds or invoices",
+            ["technical"] = "A product fault",
+        }),
+        ["calm"] = DecisionQuestions.Score("How calm does the voice sound?", "Tense", "Neutral", "Calm"),
+    });
+
+if (decision.GetNoul("urgent").Noul > 0.8)
+{
+    Console.WriteLine(decision.GetChoice("team").Choice);
+}
+```
+
+- Audio is judged directly, so questions about tone, pacing, or background sound
+  need no transcript.
+- `MediaResolution.UltraHigh` is for images only; video and PDFs go up to `High`.
+- Pass a `Uri` instead of bytes for Files API or HTTPS sources. `Video` also takes
+  YouTube links.
+- Decision 2 is the default. Recalibrate thresholds that were tuned on Decision 1:
+  the two models distribute probabilities differently.
 
 ## Live Avatar on Google Cloud
 
