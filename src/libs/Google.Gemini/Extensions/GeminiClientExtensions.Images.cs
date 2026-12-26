@@ -118,7 +118,7 @@ public static class GeminiClientImageExtensions
     /// Generates an image from a text prompt and writes the decoded image
     /// payload directly into <paramref name="destination"/>, without the SDK
     /// materializing it as a <see cref="byte"/> array. See
-    /// <see cref="GeminiClient.ModelsGenerateContentToAsync"/> for the
+    /// <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, AutoSDKRequestOptions, CancellationToken)"/> for the
     /// allocation, retry and partial-write semantics.
     /// </summary>
     /// <param name="client">The Gemini client.</param>
@@ -159,11 +159,66 @@ public static class GeminiClientImageExtensions
     }
 
     /// <summary>
+    /// Generates an image from a text prompt and writes the decoded image
+    /// payload directly into <paramref name="destination"/>, reporting each
+    /// written chunk to <paramref name="onChunkWritten"/> as soon as it has
+    /// been advanced into the destination, without the SDK materializing the
+    /// payload as a <see cref="byte"/> array. See
+    /// <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, Func{long, int, CancellationToken, ValueTask}, AutoSDKRequestOptions, CancellationToken)"/>
+    /// for the chunk, allocation, retry, error and partial-write semantics:
+    /// the callback is awaited before more of the response is decoded and
+    /// receives <c>(totalBytesWritten, chunkBytes, cancellationToken)</c>, so
+    /// the new bytes are exactly the destination-owned range
+    /// <c>[totalBytesWritten - chunkBytes, totalBytesWritten)</c> and can be
+    /// delivered incrementally without a copy.
+    /// </summary>
+    /// <param name="client">The Gemini client.</param>
+    /// <param name="prompt">The text prompt describing the desired image.</param>
+    /// <param name="destination">Receives the decoded image bytes.</param>
+    /// <param name="onChunkWritten">Invoked and awaited after each chunk is advanced into <paramref name="destination"/>.</param>
+    /// <param name="modelId">The model to use. Defaults to "gemini-2.5-flash-image".</param>
+    /// <param name="imageSize">Image size: "512", "1K", "2K", "4K". Defaults to "1K".</param>
+    /// <param name="aspectRatio">Optional aspect ratio (e.g., "16:9", "1:1", "9:16").</param>
+    /// <param name="includeTextResponse">If true, requests both TEXT and IMAGE modalities.</param>
+    /// <param name="seed">Optional seed for reproducible generation.</param>
+    /// <param name="requestOptions">Per-request overrides such as headers, query parameters and timeout.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Payload metadata, including the number of bytes written and the image MIME type.</returns>
+    public static async Task<GeminiInlineDataResult> GenerateImageToAsync(
+        this GeminiClient client,
+        string prompt,
+        System.Buffers.IBufferWriter<byte> destination,
+        Func<long, int, CancellationToken, ValueTask> onChunkWritten,
+        string modelId = "gemini-2.5-flash-image",
+        string imageSize = "1K",
+        string? aspectRatio = null,
+        bool includeTextResponse = false,
+        int? seed = null,
+        AutoSDKRequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrWhiteSpace(prompt);
+        ArgumentNullException.ThrowIfNull(destination);
+        ArgumentNullException.ThrowIfNull(onChunkWritten);
+
+        var request = CreateGenerateImageRequest(prompt, imageSize, aspectRatio, includeTextResponse, seed);
+
+        return await client.ModelsGenerateContentToAsync(
+            modelsId: modelId,
+            request: request,
+            destination: destination,
+            onChunkWritten: onChunkWritten,
+            requestOptions: requestOptions,
+            cancellationToken: cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Edits an existing image and writes the decoded image payload directly
     /// into <paramref name="destination"/>, without the SDK materializing the
     /// result as a <see cref="byte"/> array. The source image is still passed
     /// as a <see cref="byte"/> array because the request model holds it that
-    /// way. See <see cref="GeminiClient.ModelsGenerateContentToAsync"/>.
+    /// way. See <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, AutoSDKRequestOptions, CancellationToken)"/>.
     /// </summary>
     /// <param name="client">The Gemini client.</param>
     /// <param name="prompt">The text prompt describing the desired edit.</param>
@@ -206,10 +261,70 @@ public static class GeminiClientImageExtensions
     }
 
     /// <summary>
+    /// Edits an existing image and writes the decoded image payload directly
+    /// into <paramref name="destination"/>, reporting each written chunk to
+    /// <paramref name="onChunkWritten"/> as soon as it has been advanced into
+    /// the destination, without the SDK materializing the result as a
+    /// <see cref="byte"/> array. The source image is still passed as a
+    /// <see cref="byte"/> array because the request model holds it that way.
+    /// See
+    /// <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, Func{long, int, CancellationToken, ValueTask}, AutoSDKRequestOptions, CancellationToken)"/>
+    /// for the chunk, allocation, retry, error and partial-write semantics:
+    /// the callback is awaited before more of the response is decoded and
+    /// receives <c>(totalBytesWritten, chunkBytes, cancellationToken)</c>, so
+    /// the new bytes are exactly the destination-owned range
+    /// <c>[totalBytesWritten - chunkBytes, totalBytesWritten)</c> and can be
+    /// delivered incrementally without a copy.
+    /// </summary>
+    /// <param name="client">The Gemini client.</param>
+    /// <param name="prompt">The text prompt describing the desired edit.</param>
+    /// <param name="imageData">The source image bytes.</param>
+    /// <param name="destination">Receives the decoded image bytes.</param>
+    /// <param name="onChunkWritten">Invoked and awaited after each chunk is advanced into <paramref name="destination"/>.</param>
+    /// <param name="mimeType">MIME type of the source image. Defaults to "image/png".</param>
+    /// <param name="modelId">The model to use. Defaults to "gemini-2.5-flash-image".</param>
+    /// <param name="imageSize">Image size: "512", "1K", "2K", "4K". Defaults to "1K".</param>
+    /// <param name="aspectRatio">Optional aspect ratio.</param>
+    /// <param name="seed">Optional seed for reproducible generation.</param>
+    /// <param name="requestOptions">Per-request overrides such as headers, query parameters and timeout.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Payload metadata, including the number of bytes written and the image MIME type.</returns>
+    public static async Task<GeminiInlineDataResult> EditImageToAsync(
+        this GeminiClient client,
+        string prompt,
+        byte[] imageData,
+        System.Buffers.IBufferWriter<byte> destination,
+        Func<long, int, CancellationToken, ValueTask> onChunkWritten,
+        string mimeType = "image/png",
+        string modelId = "gemini-2.5-flash-image",
+        string imageSize = "1K",
+        string? aspectRatio = null,
+        int? seed = null,
+        AutoSDKRequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrWhiteSpace(prompt);
+        ArgumentNullException.ThrowIfNull(imageData);
+        ArgumentNullException.ThrowIfNull(destination);
+        ArgumentNullException.ThrowIfNull(onChunkWritten);
+
+        var request = CreateEditImageRequest(prompt, imageData, mimeType, imageSize, aspectRatio, seed);
+
+        return await client.ModelsGenerateContentToAsync(
+            modelsId: modelId,
+            request: request,
+            destination: destination,
+            onChunkWritten: onChunkWritten,
+            requestOptions: requestOptions,
+            cancellationToken: cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Generates an image using multiple reference images and writes the
     /// decoded image payload directly into <paramref name="destination"/>,
     /// without the SDK materializing the result as a <see cref="byte"/>
-    /// array. See <see cref="GeminiClient.ModelsGenerateContentToAsync"/>.
+    /// array. See <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, AutoSDKRequestOptions, CancellationToken)"/>.
     /// </summary>
     /// <param name="client">The Gemini client.</param>
     /// <param name="prompt">The text prompt describing the desired image.</param>
@@ -245,6 +360,62 @@ public static class GeminiClientImageExtensions
             modelsId: modelId,
             request: request,
             destination: destination,
+            requestOptions: requestOptions,
+            cancellationToken: cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Generates an image using multiple reference images and writes the
+    /// decoded image payload directly into <paramref name="destination"/>,
+    /// reporting each written chunk to <paramref name="onChunkWritten"/> as
+    /// soon as it has been advanced into the destination, without the SDK
+    /// materializing the result as a <see cref="byte"/> array. See
+    /// <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, Func{long, int, CancellationToken, ValueTask}, AutoSDKRequestOptions, CancellationToken)"/>
+    /// for the chunk, allocation, retry, error and partial-write semantics:
+    /// the callback is awaited before more of the response is decoded and
+    /// receives <c>(totalBytesWritten, chunkBytes, cancellationToken)</c>, so
+    /// the new bytes are exactly the destination-owned range
+    /// <c>[totalBytesWritten - chunkBytes, totalBytesWritten)</c> and can be
+    /// delivered incrementally without a copy.
+    /// </summary>
+    /// <param name="client">The Gemini client.</param>
+    /// <param name="prompt">The text prompt describing the desired image.</param>
+    /// <param name="referenceImages">Reference images as (bytes, mimeType) tuples.</param>
+    /// <param name="destination">Receives the decoded image bytes.</param>
+    /// <param name="onChunkWritten">Invoked and awaited after each chunk is advanced into <paramref name="destination"/>.</param>
+    /// <param name="modelId">The model to use. Defaults to "gemini-2.5-flash-image".</param>
+    /// <param name="imageSize">Image size: "512", "1K", "2K", "4K". Defaults to "1K".</param>
+    /// <param name="aspectRatio">Optional aspect ratio.</param>
+    /// <param name="seed">Optional seed for reproducible generation.</param>
+    /// <param name="requestOptions">Per-request overrides such as headers, query parameters and timeout.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Payload metadata, including the number of bytes written and the image MIME type.</returns>
+    public static async Task<GeminiInlineDataResult> GenerateImageWithReferencesToAsync(
+        this GeminiClient client,
+        string prompt,
+        IEnumerable<(byte[] Data, string MimeType)> referenceImages,
+        System.Buffers.IBufferWriter<byte> destination,
+        Func<long, int, CancellationToken, ValueTask> onChunkWritten,
+        string modelId = "gemini-2.5-flash-image",
+        string imageSize = "1K",
+        string? aspectRatio = null,
+        int? seed = null,
+        AutoSDKRequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrWhiteSpace(prompt);
+        ArgumentNullException.ThrowIfNull(referenceImages);
+        ArgumentNullException.ThrowIfNull(destination);
+        ArgumentNullException.ThrowIfNull(onChunkWritten);
+
+        var request = CreateGenerateImageWithReferencesRequest(prompt, referenceImages, imageSize, aspectRatio, seed);
+
+        return await client.ModelsGenerateContentToAsync(
+            modelsId: modelId,
+            request: request,
+            destination: destination,
+            onChunkWritten: onChunkWritten,
             requestOptions: requestOptions,
             cancellationToken: cancellationToken).ConfigureAwait(false);
     }

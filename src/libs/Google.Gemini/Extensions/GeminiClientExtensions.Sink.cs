@@ -79,12 +79,102 @@ public sealed partial class GeminiClient
     /// <returns>Payload metadata; <see cref="GeminiInlineDataResult.BytesWritten"/> is 0 when the response carries no inline data.</returns>
     /// <exception cref="ApiException">The server returned a non-success status code.</exception>
     /// <exception cref="InvalidDataException">The response body is not well-formed JSON or its inline data is not valid base64.</exception>
-    public async Task<GeminiInlineDataResult> ModelsGenerateContentToAsync(
+    public Task<GeminiInlineDataResult> ModelsGenerateContentToAsync(
         string modelsId,
         GenerateContentRequest request,
         IBufferWriter<byte> destination,
         AutoSDKRequestOptions? requestOptions = default,
         CancellationToken cancellationToken = default)
+        => ModelsGenerateContentToCoreAsync(
+            modelsId,
+            request,
+            destination,
+            onChunkWritten: null,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Calls <c>models/{modelsId}:generateContent</c> and writes every
+    /// <c>inlineData.data</c> payload of the response, base64-decoded, directly
+    /// into <paramref name="destination"/> in response order, reporting each
+    /// written chunk to <paramref name="onChunkWritten"/> as soon as it has
+    /// been advanced into the destination.
+    /// </summary>
+    /// <remarks>
+    /// Same allocation, retry and partial-write semantics as
+    /// <see cref="ModelsGenerateContentToAsync(string, GenerateContentRequest, IBufferWriter{byte}, AutoSDKRequestOptions, CancellationToken)"/>,
+    /// plus incremental delivery: <paramref name="onChunkWritten"/> is invoked
+    /// after payload bytes have been advanced into
+    /// <paramref name="destination"/> and is awaited before any further
+    /// response bytes are read or decoded, so it also applies backpressure.
+    /// Invocations are strictly sequential, never concurrent, and in write
+    /// order. The first argument is the total number of payload bytes advanced
+    /// into the destination so far (including this chunk), the second is the
+    /// number of bytes advanced since the previous invocation, and the third
+    /// is the effective cancellation token (the caller's token, linked with
+    /// any request timeout). The new bytes are therefore exactly the
+    /// destination-owned range
+    /// <c>[totalBytesWritten - chunkBytes, totalBytesWritten)</c>: a caller
+    /// that owns the destination buffer (for example a rented lease exposed as
+    /// an <see cref="IBufferWriter{T}"/>) can deliver that range incrementally
+    /// without the SDK copying it, and the SDK never overwrites bytes it has
+    /// already advanced. Consecutive internal advances that happen before the
+    /// callback can run may be reported as one invocation whose chunk is their
+    /// sum; the reported ranges are always contiguous and together cover
+    /// exactly the bytes advanced so far. The callback is never invoked with a
+    /// zero chunk, and never invoked at all when the response carries no
+    /// inline data.
+    /// If the callback throws, the operation aborts with that exception: the
+    /// chunk it was reporting stays advanced in the destination, no further
+    /// bytes are read or written, and the callback is not invoked again. If
+    /// the call itself fails (non-success status, malformed JSON or base64,
+    /// transport error, cancellation) after some chunks were reported, those
+    /// chunks stay in the destination and the destination may additionally
+    /// contain advanced bytes beyond the last reported total; as with the
+    /// overload without a callback, the caller should discard the partial
+    /// payload when this method throws. Cancellation is observed between
+    /// chunks and while reading the response; the callback receives the
+    /// effective token and should observe it while it runs.
+    /// </remarks>
+    /// <param name="modelsId">The model id, without the <c>models/</c> prefix.</param>
+    /// <param name="request">The generate-content request.</param>
+    /// <param name="destination">Receives the decoded inline-data payload bytes.</param>
+    /// <param name="onChunkWritten">
+    /// Invoked and awaited after each chunk is advanced into
+    /// <paramref name="destination"/>, with
+    /// <c>(totalBytesWritten, chunkBytes, cancellationToken)</c>.
+    /// </param>
+    /// <param name="requestOptions">Per-request overrides such as headers, query parameters and timeout. Retry options are ignored, see remarks.</param>
+    /// <param name="cancellationToken">The token to cancel the operation with.</param>
+    /// <returns>Payload metadata; <see cref="GeminiInlineDataResult.BytesWritten"/> is 0 when the response carries no inline data.</returns>
+    /// <exception cref="ApiException">The server returned a non-success status code.</exception>
+    /// <exception cref="InvalidDataException">The response body is not well-formed JSON or its inline data is not valid base64.</exception>
+    public Task<GeminiInlineDataResult> ModelsGenerateContentToAsync(
+        string modelsId,
+        GenerateContentRequest request,
+        IBufferWriter<byte> destination,
+        Func<long, int, CancellationToken, ValueTask> onChunkWritten,
+        AutoSDKRequestOptions? requestOptions = default,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(onChunkWritten);
+
+        return ModelsGenerateContentToCoreAsync(
+            modelsId,
+            request,
+            destination,
+            onChunkWritten,
+            requestOptions,
+            cancellationToken);
+    }
+
+    private async Task<GeminiInlineDataResult> ModelsGenerateContentToCoreAsync(
+        string modelsId,
+        GenerateContentRequest request,
+        IBufferWriter<byte> destination,
+        Func<long, int, CancellationToken, ValueTask>? onChunkWritten,
+        AutoSDKRequestOptions? requestOptions,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(modelsId);
         ArgumentNullException.ThrowIfNull(request);
@@ -220,7 +310,7 @@ public sealed partial class GeminiClient
                 clientOptions: Options,
                 context: HookContext(response: httpResponse, exception: null, retryReason: string.Empty)).ConfigureAwait(false);
 
-            var scanner = new InlineDataJsonScanner();
+            var scanner = new InlineDataJsonScanner(onChunkWritten is not null);
             if (httpResponse.Content is not null)
             {
                 var stream = await httpResponse.Content.ReadAsStreamAsync(effectiveCancellationToken).ConfigureAwait(false);
@@ -234,7 +324,23 @@ public sealed partial class GeminiClient
                             buffer.AsMemory(),
                             effectiveCancellationToken).ConfigureAwait(false)) > 0)
                         {
-                            scanner.Process(buffer.AsSpan(0, read), destination);
+                            // Process pauses after a chunk has been advanced
+                            // into the destination so the callback can be
+                            // awaited before more of the response is decoded.
+                            var offset = 0;
+                            while (offset < read)
+                            {
+                                effectiveCancellationToken.ThrowIfCancellationRequested();
+                                offset += scanner.Process(
+                                    buffer.AsSpan(offset, read - offset),
+                                    destination);
+                                if (onChunkWritten is not null)
+                                {
+                                    await scanner.DeliverPendingChunkAsync(
+                                        onChunkWritten,
+                                        effectiveCancellationToken).ConfigureAwait(false);
+                                }
+                            }
                         }
                     }
                     finally
@@ -263,7 +369,7 @@ public sealed partial class GeminiClient
     /// small metadata strings are captured, as raw UTF-8, and unescaped when
     /// the string closes.
     /// </summary>
-    private sealed class InlineDataJsonScanner
+    private sealed class InlineDataJsonScanner(bool reportChunks)
     {
         private enum CaptureKind
         {
@@ -297,11 +403,18 @@ public sealed partial class GeminiClient
         private int _quantumPadding;
 
         public long BytesWritten { get; private set; }
+
+        // Bytes advanced into the destination, and how many of them the
+        // chunk callback has already been told about. BytesWritten counts
+        // decoded bytes, including ones still buffered in the output cursor
+        // and not yet advanced.
+        private long _advancedBytes;
+        private long _reportedBytes;
         public string? MimeType { get; private set; }
         public string? ModelId { get; private set; }
         public string? TextResponse => _text.Length > 0 ? _text.ToString() : null;
 
-        private ref struct OutputCursor(IBufferWriter<byte> writer)
+        private ref struct OutputCursor(InlineDataJsonScanner scanner, IBufferWriter<byte> writer)
         {
             private Span<byte> _span;
             private int _written;
@@ -325,28 +438,71 @@ public sealed partial class GeminiClient
             {
                 if (_written > 0)
                 {
-                    writer.Advance(_written);
+                    var count = _written;
                     _written = 0;
+                    _span = default;
+                    writer.Advance(count);
+                    scanner._advancedBytes += count;
                 }
-
-                _span = default;
+                else
+                {
+                    _span = default;
+                }
             }
         }
 
-        public void Process(ReadOnlySpan<byte> chunk, IBufferWriter<byte> destination)
+        /// <summary>
+        /// Processes <paramref name="chunk"/> and returns how many bytes were
+        /// consumed. When chunk reporting is on, processing pauses as soon as
+        /// payload bytes have been advanced into the destination (the buffered
+        /// remainder is flushed first), so the caller can await the chunk
+        /// callback before the rest of the chunk is decoded; the caller then
+        /// resumes with the unconsumed remainder. Always consumes at least one
+        /// byte of a non-empty chunk.
+        /// </summary>
+        public int Process(ReadOnlySpan<byte> chunk, IBufferWriter<byte> destination)
         {
-            var output = new OutputCursor(destination);
+            var output = new OutputCursor(this, destination);
             try
             {
-                foreach (var current in chunk)
+                for (var i = 0; i < chunk.Length; i++)
                 {
-                    ProcessByte(current, ref output);
+                    ProcessByte(chunk[i], ref output);
+                    if (reportChunks && _advancedBytes > _reportedBytes)
+                    {
+                        return i + 1;
+                    }
                 }
+
+                return chunk.Length;
             }
             finally
             {
                 output.Flush();
             }
+        }
+
+        /// <summary>
+        /// Reports the bytes advanced since the previous invocation, if any,
+        /// and awaits the callback. The reported total only moves after the
+        /// callback completes, so a throwing callback leaves the chunk
+        /// reported-to-the-caller but not marked as delivered.
+        /// </summary>
+        public async ValueTask DeliverPendingChunkAsync(
+            Func<long, int, CancellationToken, ValueTask> onChunkWritten,
+            CancellationToken cancellationToken)
+        {
+            var chunkBytes = _advancedBytes - _reportedBytes;
+            if (chunkBytes <= 0)
+            {
+                return;
+            }
+
+            await onChunkWritten(
+                _advancedBytes,
+                checked((int)chunkBytes),
+                cancellationToken).ConfigureAwait(false);
+            _reportedBytes = _advancedBytes;
         }
 
         public void Complete()

@@ -65,7 +65,7 @@ public static class GeminiClientAudioExtensions
     /// Generates speech audio from text and writes the decoded audio payload
     /// directly into <paramref name="destination"/>, without the SDK
     /// materializing it as a <see cref="byte"/> array. See
-    /// <see cref="GeminiClient.ModelsGenerateContentToAsync"/> for the
+    /// <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, AutoSDKRequestOptions, CancellationToken)"/> for the
     /// allocation, retry and partial-write semantics.
     /// </summary>
     /// <param name="client">The Gemini client.</param>
@@ -103,6 +103,63 @@ public static class GeminiClientAudioExtensions
             modelsId: modelId,
             request: request,
             destination: destination,
+            requestOptions: requestOptions,
+            cancellationToken: cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Generates speech audio from text and writes the decoded audio payload
+    /// directly into <paramref name="destination"/>, reporting each written
+    /// chunk to <paramref name="onChunkWritten"/> as soon as it has been
+    /// advanced into the destination, without the SDK materializing the
+    /// payload as a <see cref="byte"/> array. See
+    /// <see cref="GeminiClient.ModelsGenerateContentToAsync(string, GenerateContentRequest, System.Buffers.IBufferWriter{byte}, Func{long, int, CancellationToken, ValueTask}, AutoSDKRequestOptions, CancellationToken)"/>
+    /// for the chunk, allocation, retry, error and partial-write semantics:
+    /// the callback is awaited before more of the response is decoded and
+    /// receives <c>(totalBytesWritten, chunkBytes, cancellationToken)</c>, so
+    /// the new audio is exactly the destination-owned range
+    /// <c>[totalBytesWritten - chunkBytes, totalBytesWritten)</c> and can be
+    /// delivered incrementally (for example to start playback) without a copy.
+    /// </summary>
+    /// <param name="client">The Gemini client.</param>
+    /// <param name="text">The verbatim transcript.</param>
+    /// <param name="destination">Receives the decoded audio bytes.</param>
+    /// <param name="onChunkWritten">Invoked and awaited after each chunk is advanced into <paramref name="destination"/>.</param>
+    /// <param name="voiceName">Prebuilt voice name, stored voice ID, or stateless voice key. Defaults to "Puck".</param>
+    /// <param name="modelId">The TTS model. Defaults to "gemini-3.8-flash-lite-tts".</param>
+    /// <param name="languageCode">Optional BCP-47 language code.</param>
+    /// <param name="style">Optional turn-level delivery instruction for Gemini 3.8 TTS.</param>
+    /// <param name="audioFormat">Optional audio output format. Gemini 3.8 TTS defaults to WAV.</param>
+    /// <param name="requestOptions">Per-request overrides such as headers, query parameters and timeout.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Payload metadata, including the number of bytes written and the audio MIME type.</returns>
+    public static async Task<GeminiInlineDataResult> SpeakToAsync(
+        this GeminiClient client,
+        string text,
+        System.Buffers.IBufferWriter<byte> destination,
+        Func<long, int, CancellationToken, ValueTask> onChunkWritten,
+        string voiceName = "Puck",
+        string modelId = "gemini-3.8-flash-lite-tts",
+        string? languageCode = null,
+        string? style = null,
+        AudioResponseFormatMimeType? audioFormat = null,
+        AutoSDKRequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrWhiteSpace(text);
+        ArgumentNullException.ThrowIfNull(destination);
+        ArgumentNullException.ThrowIfNull(onChunkWritten);
+        ArgumentException.ThrowIfNullOrWhiteSpace(voiceName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(modelId);
+
+        var request = CreateSpeakRequest(text, voiceName, modelId, languageCode, style, audioFormat);
+
+        return await client.ModelsGenerateContentToAsync(
+            modelsId: modelId,
+            request: request,
+            destination: destination,
+            onChunkWritten: onChunkWritten,
             requestOptions: requestOptions,
             cancellationToken: cancellationToken).ConfigureAwait(false);
     }
