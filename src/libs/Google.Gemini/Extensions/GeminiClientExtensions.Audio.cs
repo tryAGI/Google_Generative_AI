@@ -265,6 +265,81 @@ public static class GeminiClientAudioExtensions
     }
 
     /// <summary>
+    /// Transcribes audio taken as borrowed memory to text: the audio is
+    /// streamed into the JSON request body as base64 chunk by chunk,
+    /// without the SDK copying it into a <see cref="byte"/> array or
+    /// materializing the whole body or its base64 text as a string.
+    /// </summary>
+    /// <remarks>
+    /// <paramref name="audioData"/> is borrowed: the SDK only reads it while
+    /// the request is being sent, never retains or copies it, so it must
+    /// stay alive and unmodified until the returned task completes,
+    /// including any retries (each attempt re-reads the same memory through
+    /// a fresh request content).
+    /// </remarks>
+    /// <param name="client">The Gemini client.</param>
+    /// <param name="audioData">The borrowed audio bytes to transcribe.</param>
+    /// <param name="mimeType">MIME type of the audio (e.g., "audio/wav", "audio/mp3", "audio/flac").</param>
+    /// <param name="modelId">The model to use. Defaults to "gemini-2.5-flash".</param>
+    /// <param name="prompt">Optional prompt to guide transcription (e.g., "Transcribe this audio in English").</param>
+    /// <param name="requestOptions">Per-request overrides such as headers, query parameters and timeout.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>The transcription text.</returns>
+    public static async Task<string> TranscribeAsync(
+        this GeminiClient client,
+        ReadOnlyMemory<byte> audioData,
+        string mimeType,
+        string modelId = "gemini-2.5-flash",
+        string? prompt = null,
+        AutoSDKRequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrWhiteSpace(mimeType);
+
+        var request = new GenerateContentRequest
+        {
+            Contents =
+            [
+                new Content
+                {
+                    Parts =
+                    [
+                        new Part
+                        {
+                            InlineData = new Blob
+                            {
+                                MimeType = mimeType,
+                                // Skeleton placeholder, spliced with the
+                                // borrowed memory when the body is streamed.
+                                Data = [],
+                            },
+                        },
+                        new Part
+                        {
+                            Text = prompt ?? "Transcribe this audio accurately.",
+                        },
+                    ],
+                },
+            ],
+        };
+
+        // Transcription answers with text, not inline data; the destination
+        // only collects any inline payload the model might still return.
+        var destination = new System.Buffers.ArrayBufferWriter<byte>();
+        var result = await client.ModelsGenerateContentToCoreAsync(
+            modelsId: modelId,
+            request: request,
+            destination: destination,
+            onChunkWritten: null,
+            requestOptions: requestOptions,
+            cancellationToken: cancellationToken,
+            borrowedInlineData: [audioData]).ConfigureAwait(false);
+
+        return result.TextResponse ?? string.Empty;
+    }
+
+    /// <summary>
     /// Transcribes an uploaded audio file with Gemini 3.5 Transcribe. Returns the
     /// complete response so callers can inspect timestamps and speaker metadata.
     /// </summary>

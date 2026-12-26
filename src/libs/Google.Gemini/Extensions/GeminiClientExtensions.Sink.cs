@@ -168,13 +168,14 @@ public sealed partial class GeminiClient
             cancellationToken);
     }
 
-    private async Task<GeminiInlineDataResult> ModelsGenerateContentToCoreAsync(
+    internal async Task<GeminiInlineDataResult> ModelsGenerateContentToCoreAsync(
         string modelsId,
         GenerateContentRequest request,
         IBufferWriter<byte> destination,
         Func<long, int, CancellationToken, ValueTask>? onChunkWritten,
         AutoSDKRequestOptions? requestOptions,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        IReadOnlyList<ReadOnlyMemory<byte>>? borrowedInlineData = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(modelsId);
         ArgumentNullException.ThrowIfNull(request);
@@ -220,10 +221,24 @@ public sealed partial class GeminiClient
         {
             Version = System.Net.HttpVersion.Version11,
             VersionPolicy = HttpVersionPolicy.RequestVersionOrHigher,
-            Content = new StringContent(
-                content: request.ToJson(JsonSerializerContext),
-                encoding: Encoding.UTF8,
-                mediaType: "application/json"),
+            // With borrowed inline data the request is a skeleton whose
+            // inline-data values are empty placeholders; the borrowed
+            // memory is spliced in as streamed base64 instead of the whole
+            // body (and its base64 text) being materialized as a string.
+            Content = borrowedInlineData is null
+                ? new StringContent(
+                    content: request.ToJson(JsonSerializerContext),
+                    encoding: Encoding.UTF8,
+                    mediaType: "application/json")
+                : new BorrowedBase64JsonContent(
+                    skeleton: JsonSerializer.SerializeToUtf8Bytes(
+                        request, typeof(GenerateContentRequest), JsonSerializerContext),
+                    placeholder: "\"data\":\"\"",
+                    inputs: borrowedInlineData,
+                    prefixes: borrowedInlineData
+                        .Select(static _ => "\"data\":\""u8.ToArray())
+                        .ToList(),
+                    suffix: "\""u8.ToArray()),
         };
         AutoSDKRequestOptionsSupport.ApplyHeaders(
             request: httpRequest,
